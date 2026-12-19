@@ -144,7 +144,7 @@ export const data = {
       context: "Personal project, link in my Instagram bio",
       summary:
         "Eleven browser mini games: five score games with weekly leaderboards and a daily challenge, plus chess, a stickman fighter, soccer, a samurai duel, 8-ball and a co-op puzzle platformer for two, all playable online with the server as referee.",
-      result: "Live, installable as a PWA, with other players' scores on the weekly leaderboard.",
+      result: "Live and installable as a PWA. 34 different player names have put 170 scores on the leaderboards since launch in October 2026.",
       tech: ["JavaScript", "Canvas", "Cloudflare Workers", "Supabase", "PWA", "Durable Objects", "WebSocket", "PostgreSQL"],
       github: null, // repo is private
       image: "/previews/sultan-arcade.webp",
@@ -192,7 +192,7 @@ export const data = {
         ],
         result: [
           "Eleven games from one link: five score games, and six that can be played online, plus against a bot or on one phone for most of them.",
-          "Live at sultan-arcade.pages.dev, with other players' scores on the weekly leaderboard.",
+          "Live at sultan-arcade.pages.dev. From launch on 16 October to the end of November 2026, 34 different player names put 170 scores on the leaderboards (counted from the database in December 2026).",
           "Weekly and all-time leaderboards, a daily challenge, score cards sized for Instagram stories, and a link that challenges a friend to beat a score.",
           "20 test files check the simulations, bots, puzzles and progress backups in about 15 seconds without a server, and a second suite starts the game server locally and plays matches against it.",
           "A stamp book of 16 hard achievements that unlock colours, and a backup code for progress that merges instead of overwriting.",
