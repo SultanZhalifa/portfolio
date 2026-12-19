@@ -14,7 +14,7 @@
 - **Experience & Education** — Timeline layout with activities
 - **Skills** — Grouped tags in two columns; a skill used in a project is a button that filters Projects to it
 - **Certifications** — Grouped by issuer
-- **Contact** — EmailJS form (with honeypot) + direct contact links; the Projects section ends with a small live GitHub block
+- **Contact** — EmailJS form (with honeypot) + direct contact links; the Projects section ends with a short note on how many projects have public source
 
 ## Tech Stack
 
@@ -40,6 +40,10 @@ Project fields worth knowing:
 - Screenshots live in `public/previews/<github-repo-name>.webp` (1000×625). Use `image` for a custom path, or `screenshot: false` if there's no real screenshot yet. A featured card without one can show `highlight: { value, label }` instead.
 
 The resume is `public/Sultan_CV.pdf` (English) and `public/Sultan_CV_ID.pdf` (Indonesian); replace the files to update the downloads. Both are linked from the Contact section, and the Hero button opens the English one.
+
+## Prerendering
+
+`npm run build` also renders the home page to HTML at build time (`src/entry-server.jsx`, `scripts/prerender.mjs`), so search engines and slow phones see the content before the JavaScript loads, and `main.jsx` hydrates it. Code that runs while rendering must not touch `window` or `document`; keep that inside effects. A certificate can be `{ name, url }` instead of a plain name to link to its verification page.
 
 ## Contact form setup
 

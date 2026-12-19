@@ -257,7 +257,7 @@ export default function CaseStudyPage({ project }) {
         .cs-back:focus-visible, .cs-toc button:focus-visible { outline: 2px solid #ededed; outline-offset: 4px; border-radius: 4px; }
 
         .cs-eyebrow {
-          font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.14em;
+          font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.14em;
           text-transform: uppercase; color: #808080; margin-bottom: 16px;
         }
         .cs-title {
@@ -269,7 +269,7 @@ export default function CaseStudyPage({ project }) {
 
         .cs-facts { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 0 0 24px; }
         .cs-facts dt {
-          font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+          font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.12em;
           text-transform: uppercase; color: #808080; margin-bottom: 4px;
         }
         .cs-facts dd { margin: 0; color: #e6e6e6; font-size: 0.92rem; }
@@ -286,7 +286,7 @@ export default function CaseStudyPage({ project }) {
         .cs-layout { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: clamp(40px, 6vw, 72px); }
         .cs-toc { display: none; }
         .cs-toc-title {
-          font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+          font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.12em;
           text-transform: uppercase; color: #808080; margin-bottom: 14px;
         }
         .cs-toc ol { list-style: none; margin: 0; padding: 0; }
@@ -304,7 +304,7 @@ export default function CaseStudyPage({ project }) {
 
         .cs-section { padding-top: 28px; margin-bottom: clamp(36px, 5vw, 56px); border-top: 1px solid #212121; scroll-margin-top: 88px; }
         .cs-section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 18px; }
-        .cs-index { font-family: var(--font-mono); font-size: 0.72rem; color: #808080; }
+        .cs-index { font-family: var(--font-mono); font-size: 0.78rem; color: #808080; }
         .cs-section h2 { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; color: #ededed; }
 
         .cs-text { font-size: 0.98rem; line-height: 1.85; color: #b4b4b4; max-width: 68ch; }
@@ -318,7 +318,7 @@ export default function CaseStudyPage({ project }) {
         .cs-step-num {
           flex-shrink: 0; width: 24px; height: 24px; margin-top: 2px; border-radius: 6px; border: 1px solid #323232;
           display: inline-flex; align-items: center; justify-content: center;
-          font-family: var(--font-mono); font-size: 0.72rem; color: #c4c4c4;
+          font-family: var(--font-mono); font-size: 0.78rem; color: #c4c4c4;
         }
 
         .cs-decisions { display: grid; gap: 12px; }
@@ -329,7 +329,7 @@ export default function CaseStudyPage({ project }) {
         .cs-table-wrap { overflow-x: auto; border: 1px solid #272727; border-radius: 10px; }
         .cs-metrics { width: 100%; min-width: 520px; border-collapse: collapse; font-family: var(--font-mono); font-size: 0.78rem; color: #b0b0b0; }
         .cs-metrics th, .cs-metrics td { padding: 10px 14px; border-bottom: 1px solid #232323; white-space: nowrap; }
-        .cs-metrics thead th { color: #8a8a8a; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.72rem; background: #141414; }
+        .cs-metrics thead th { color: #8a8a8a; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.78rem; background: #141414; }
         .cs-metrics tbody th { color: #ededed; font-weight: 600; }
         .cs-metrics tbody tr:last-child th, .cs-metrics tbody tr:last-child td { border-bottom: none; }
         .cs-caption { font-size: 0.76rem; color: #8a8a8a; margin-top: 10px; font-family: var(--font-mono); }
@@ -344,7 +344,7 @@ export default function CaseStudyPage({ project }) {
         .cs-more a:last-child { text-align: right; align-items: flex-end; }
         .cs-more-label {
           display: inline-flex; align-items: center; gap: 6px; margin-bottom: 6px;
-          font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: #808080;
+          font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: #808080;
         }
         .cs-more-title { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: #ededed; }
         .cs-more-sub { font-size: 0.85rem; color: #8a8a8a; }

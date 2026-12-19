@@ -148,7 +148,7 @@ export default function Contact() {
               >
                 <div className="contact-icon-box"><FiFileText size={14} /></div>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: '#808080', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '2px' }}>{label}</div>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem', color: '#808080', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '2px' }}>{label}</div>
                   <div lang={lang} style={{ fontSize: '0.85rem', color: '#ededed', fontWeight: 600 }}>{text}</div>
                 </div>
               </a>
@@ -169,7 +169,7 @@ export default function Contact() {
                     >
                       <div className="contact-icon-box"><Icon size={14} /></div>
                       <div style={{ flex: 1, minWidth: 0 }}>
-                        <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: '#808080', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '2px' }}>{label}</div>
+                        <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem', color: '#808080', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '2px' }}>{label}</div>
                         <div style={{ fontSize: '0.84rem', color: '#b0b0b0', overflowWrap: 'break-word' }}>{value}</div>
                       </div>
                     </a>
@@ -182,7 +182,7 @@ export default function Contact() {
                         style={{ color: copied === label ? '#ededed' : '#a0a0a0' }}
                       >
                         {copied === label ? (
-                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '0.72rem', fontFamily: 'var(--font-mono)', color: '#ededed' }}>
+                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '0.78rem', fontFamily: 'var(--font-mono)', color: '#ededed' }}>
                             <FiCheck size={13} />
                           </span>
                         ) : (
@@ -195,7 +195,7 @@ export default function Contact() {
                   <div className="contact-item">
                     <div className="contact-icon-box"><Icon size={14} /></div>
                     <div>
-                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: '#808080', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '2px' }}>{label}</div>
+                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem', color: '#808080', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '2px' }}>{label}</div>
                       <div style={{ fontSize: '0.84rem', color: '#888888' }}>{value}</div>
                     </div>
                   </div>
@@ -253,7 +253,7 @@ export default function Contact() {
                   <label htmlFor="contact-name" style={{
                     display: 'block',
                     fontFamily: 'var(--font-mono)',
-                    fontSize: '0.72rem',
+                    fontSize: '0.78rem',
                     color: '#808080',
                     letterSpacing: '0.1em',
                     textTransform: 'uppercase',
@@ -278,7 +278,7 @@ export default function Contact() {
                   <label htmlFor="contact-email" style={{
                     display: 'block',
                     fontFamily: 'var(--font-mono)',
-                    fontSize: '0.72rem',
+                    fontSize: '0.78rem',
                     color: '#808080',
                     letterSpacing: '0.1em',
                     textTransform: 'uppercase',
@@ -303,7 +303,7 @@ export default function Contact() {
                   <label htmlFor="contact-message" style={{
                     display: 'block',
                     fontFamily: 'var(--font-mono)',
-                    fontSize: '0.72rem',
+                    fontSize: '0.78rem',
                     color: '#808080',
                     letterSpacing: '0.1em',
                     textTransform: 'uppercase',

@@ -51,7 +51,7 @@ export default function SideNav() {
             {/* Hover Tooltip Label */}
             <div style={{
               fontFamily: 'var(--font-mono)',
-              fontSize: '0.72rem',
+              fontSize: '0.78rem',
               color: isActive ? '#ededed' : '#888888',
               letterSpacing: '0.08em',
               textTransform: 'uppercase',

@@ -59,7 +59,7 @@ function TimelineItem({ item, index, type, isLast }) {
           <div className="exp-meta" style={{ textAlign: 'right', flexShrink: 0 }}>
             <div style={{
               fontFamily: 'var(--font-mono)',
-              fontSize: '0.72rem',
+              fontSize: '0.78rem',
               color: '#808080',
               letterSpacing: '0.04em',
               marginBottom: '2px',
@@ -68,7 +68,7 @@ function TimelineItem({ item, index, type, isLast }) {
             </div>
             <div style={{
               fontFamily: 'var(--font-mono)',
-              fontSize: '0.72rem',
+              fontSize: '0.78rem',
               color: '#808080',
               letterSpacing: '0.02em',
             }}>
@@ -87,7 +87,7 @@ function TimelineItem({ item, index, type, isLast }) {
         }}>
           {(item.points || []).map((pt, pi) => (
             <li key={pi} style={{ display: 'flex', gap: '10px', fontSize: '0.94rem', color: '#9a9a9a', lineHeight: 1.75 }}>
-              <span style={{ color: '#808080', flexShrink: 0, marginTop: '3px', fontFamily: 'var(--font-mono)', fontSize: '0.72rem' }}>—</span>
+              <span style={{ color: '#808080', flexShrink: 0, marginTop: '3px', fontFamily: 'var(--font-mono)', fontSize: '0.78rem' }}>—</span>
               <span className="text-break">{pt}</span>
             </li>
           ))}
@@ -142,7 +142,7 @@ export default function Experience() {
               <FiBriefcase size={14} style={{ color: '#888888' }} />
               <span style={{
                 fontFamily: 'var(--font-mono)',
-                fontSize: '0.72rem',
+                fontSize: '0.78rem',
                 color: '#a0a0a0',
                 letterSpacing: '0.12em',
                 textTransform: 'uppercase',
@@ -169,7 +169,7 @@ export default function Experience() {
               <FiBook size={14} style={{ color: '#888888' }} />
               <span style={{
                 fontFamily: 'var(--font-mono)',
-                fontSize: '0.72rem',
+                fontSize: '0.78rem',
                 color: '#a0a0a0',
                 letterSpacing: '0.12em',
                 textTransform: 'uppercase',
@@ -198,7 +198,7 @@ export default function Experience() {
               <FiUsers size={14} style={{ color: '#888888' }} />
               <span style={{
                 fontFamily: 'var(--font-mono)',
-                fontSize: '0.72rem',
+                fontSize: '0.78rem',
                 color: '#a0a0a0',
                 letterSpacing: '0.12em',
                 textTransform: 'uppercase',
@@ -256,7 +256,7 @@ export default function Experience() {
                     <div className="exp-meta" style={{ textAlign: 'right', flexShrink: 0 }}>
                       <div style={{
                         fontFamily: 'var(--font-mono)',
-                        fontSize: '0.72rem',
+                        fontSize: '0.78rem',
                         color: '#808080',
                         letterSpacing: '0.04em',
                       }}>
@@ -274,7 +274,7 @@ export default function Experience() {
                   }}>
                     {(act.points || []).map((pt, pi) => (
                       <li key={pi} style={{ display: 'flex', gap: '10px', fontSize: '0.94rem', color: '#9a9a9a', lineHeight: 1.75 }}>
-                        <span style={{ color: '#808080', flexShrink: 0, marginTop: '3px', fontFamily: 'var(--font-mono)', fontSize: '0.72rem' }}>—</span>
+                        <span style={{ color: '#808080', flexShrink: 0, marginTop: '3px', fontFamily: 'var(--font-mono)', fontSize: '0.78rem' }}>—</span>
                         <span className="text-break">{pt}</span>
                       </li>
                     ))}

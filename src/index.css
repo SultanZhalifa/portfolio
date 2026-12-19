@@ -248,7 +248,7 @@ body {
   padding: 4px 10px;
   border-radius: var(--radius-xs);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 400;
   background: var(--bg-3);
   border: 1px solid var(--border-2);
@@ -309,7 +309,7 @@ body {
 /* ─── Utility ────────────────────────────────────────── */
 .mono {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   letter-spacing: 0.04em;
 }
 
@@ -354,7 +354,7 @@ body {
 @media (max-width: 480px) {
   .container { padding: 0 16px; }
   .btn { padding: 9px 16px; font-size: 0.8rem; }
-  .tag { font-size: 0.72rem; padding: 3px 8px; }
+  .tag { font-size: 0.78rem; padding: 3px 8px; }
   /* 16px keeps iOS from zooming the page when a field gets focus. */
   .input-field { padding: 11px 13px; font-size: 1rem; }
 }
@@ -366,15 +366,16 @@ body {
 
 
 /* ─── Reveal on scroll (components/Reveal.jsx) ───────── */
-.reveal {
+/* Visible by default (the page is prerendered); hidden only once armed below the screen. */
+.reveal.is-armed {
   opacity: 0;
   transform: translateY(16px);
   transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
 }
-.reveal.is-in {
+.reveal.is-armed.is-in {
   opacity: 1;
   transform: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .reveal.is-armed { opacity: 1; transform: none; transition: none; }
 }

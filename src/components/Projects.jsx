@@ -270,7 +270,7 @@ export default function Projects() {
             <p style={{ color: '#a0a0a0', fontFamily: 'var(--font-mono)', fontSize: '0.82rem', marginBottom: '12px' }}>
               No projects match that filter.
             </p>
-            <button type="button" onClick={() => { setFilter('All'); setSearchQuery(''); setSkill(null); }} className="btn btn-ghost" style={{ padding: '6px 14px', fontSize: '0.74rem' }}>
+            <button type="button" onClick={() => { setFilter('All'); setSearchQuery(''); setSkill(null); }} className="btn btn-ghost" style={{ padding: '6px 14px', fontSize: '0.78rem' }}>
               Reset filters and search
             </button>
           </div>
@@ -324,7 +324,7 @@ export default function Projects() {
         }
         .projects-filter-btn {
           font-family: var(--font-mono);
-          font-size: 0.72rem;
+          font-size: 0.78rem;
           letter-spacing: 0.04em;
           padding: 6px 14px;
           border-radius: 6px;
@@ -339,7 +339,7 @@ export default function Projects() {
         }
         .projects-filter-btn:hover { border-color: #404040; color: #e0e0e0; }
         .projects-filter-btn.is-selected { border-color: #5a5a5a; background: #1e1e1e; color: #ededed; }
-        .projects-filter-count { font-size: 0.72rem; color: #808080; }
+        .projects-filter-count { font-size: 0.78rem; color: #808080; }
         .projects-filter-btn.is-selected .projects-filter-count { color: #ededed; }
 
         .projects-skill-active {
@@ -373,7 +373,7 @@ export default function Projects() {
           outline: none;
           color: #ededed;
           font-family: var(--font-mono);
-          font-size: 0.74rem;
+          font-size: 0.78rem;
           width: 100%;
         }
         .projects-search-input::placeholder { color: #808080; }
@@ -454,7 +454,7 @@ export default function Projects() {
           gap: 12px;
           flex-wrap: wrap;
           font-family: var(--font-mono);
-          font-size: 0.72rem;
+          font-size: 0.78rem;
           color: #8a8a8a;
           letter-spacing: 0.08em;
           text-transform: uppercase;
@@ -464,7 +464,7 @@ export default function Projects() {
         .project-result { color: #b0b0b0; font-size: 0.94rem; line-height: 1.7; max-width: 680px; }
         .project-result-label {
           font-family: var(--font-mono);
-          font-size: 0.72rem;
+          font-size: 0.78rem;
           color: #8a8a8a;
           letter-spacing: 0.1em;
           text-transform: uppercase;
@@ -504,7 +504,7 @@ export default function Projects() {
         }
         .project-highlight-label {
           font-family: var(--font-mono);
-          font-size: 0.74rem;
+          font-size: 0.78rem;
           letter-spacing: 0.1em;
           text-transform: uppercase;
           color: #a0a0a0;
@@ -512,7 +512,7 @@ export default function Projects() {
         .project-highlight-stack {
           margin-top: 14px;
           font-family: var(--font-mono);
-          font-size: 0.72rem;
+          font-size: 0.78rem;
           color: #808080;
         }
         .project-preview-img {
@@ -535,7 +535,7 @@ export default function Projects() {
           gap: 12px;
           margin-bottom: 16px;
           font-family: var(--font-mono);
-          font-size: 0.72rem;
+          font-size: 0.78rem;
           color: #a0a0a0;
           letter-spacing: 0.12em;
           text-transform: uppercase;
@@ -559,7 +559,7 @@ export default function Projects() {
         .project-row-trigger:hover .project-row-title { color: #ededed !important; }
         .project-row-num {
           font-family: var(--font-mono);
-          font-size: 0.72rem;
+          font-size: 0.78rem;
           color: #808080;
           letter-spacing: 0.06em;
           flex-shrink: 0;
@@ -583,7 +583,7 @@ export default function Projects() {
         .project-row-subtitle { font-size: 0.9rem; color: #8a8a8a; }
         .project-row-period {
           font-family: var(--font-mono);
-          font-size: 0.72rem;
+          font-size: 0.78rem;
           color: #8a8a8a;
           white-space: nowrap;
           flex: 0 0 9.5rem;

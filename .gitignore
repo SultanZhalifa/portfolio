@@ -32,3 +32,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Server build used only by scripts/prerender.mjs
+dist-ssr

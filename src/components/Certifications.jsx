@@ -1,3 +1,4 @@
+import { FiArrowUpRight } from 'react-icons/fi';
 import Reveal from './Reveal';
 import { data } from '../data';
 
@@ -43,7 +44,7 @@ export default function Certifications() {
                 </div>
                 <div style={{
                   fontFamily: 'var(--font-mono)',
-                  fontSize: '0.72rem',
+                  fontSize: '0.78rem',
                   color: '#808080',
                   letterSpacing: '0.06em',
                 }}>
@@ -53,9 +54,19 @@ export default function Certifications() {
 
               {/* Items, inline so 17 certificates don't take a whole screen */}
               <ul className="cert-right">
-                {cert.items.map((item) => (
-                  <li key={item} className="cert-item">{item}</li>
-                ))}
+                {cert.items.map((item) => {
+                  // An item is a name, or { name, url } when the certificate has a public verification page.
+                  const { name, url } = typeof item === 'string' ? { name: item } : item;
+                  return (
+                    <li key={name} className="cert-item">
+                      {url ? (
+                        <a href={url} target="_blank" rel="noreferrer" className="cert-link" aria-label={`${name}: verify the certificate`}>
+                          {name} <FiArrowUpRight size={11} aria-hidden="true" />
+                        </a>
+                      ) : name}
+                    </li>
+                  );
+                })}
               </ul>
             </Reveal>
           ))}
@@ -63,6 +74,14 @@ export default function Certifications() {
       </div>
 
       <style>{`
+        .cert-link {
+          color: inherit;
+          text-decoration: none;
+          display: inline-flex;
+          align-items: center;
+          gap: 4px;
+        }
+        .cert-link:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
         .cert-row {
           display: flex;
           align-items: flex-start;
