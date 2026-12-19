@@ -103,28 +103,8 @@ export default function Hero() {
 
             {/* Role & Bio Overview */}
             <div className="hero-role-row hero-rise" style={{ '--d': '0.12s', '--rise': '14px' }}>
-              <div className="hero-role-badge">
-                <div style={{
-                  fontSize: '0.72rem', fontFamily: 'JetBrains Mono',
-                  color: '#808080', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: '4px',
-                }}>
-                  Role
-                </div>
-                <div style={{ fontSize: '0.92rem', color: '#ededed', fontWeight: 600 }}>
-                  {data.subtitle}
-                </div>
-              </div>
-              <div className="hero-role-desc">
-                <div style={{
-                  fontSize: '0.72rem', fontFamily: 'JetBrains Mono',
-                  color: '#808080', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: '4px',
-                }}>
-                  About
-                </div>
-                <p style={{ color: '#9a9a9a', fontSize: 'clamp(0.95rem, 1.2vw, 1rem)', lineHeight: 1.75 }}>
-                  {data.summary}
-                </p>
-              </div>
+              <p className="hero-role">{data.subtitle}</p>
+              <p className="hero-summary">{data.summary}</p>
             </div>
 
             {/* Action Buttons & Social Links */}
@@ -226,7 +206,7 @@ export default function Hero() {
         .hero-name { font-size: clamp(2.6rem, 6vw, 5.8rem); }
         .hero-main-grid {
           display: flex;
-          align-items: flex-start;
+          align-items: center;
           justify-content: space-between;
           gap: clamp(28px, 4.5vw, 60px);
         }
@@ -299,14 +279,20 @@ export default function Hero() {
           display: block;
         }
         .hero-role-row {
-          display: flex;
-          align-items: flex-start;
-          gap: 32px;
-          margin-bottom: clamp(28px, 4vw, 44px);
-          flex-wrap: wrap;
+          max-width: 620px;
+          margin-bottom: clamp(28px, 4vw, 40px);
         }
-        .hero-role-badge { flex-shrink: 0; }
-        .hero-role-desc { flex: 1; min-width: 240px; max-width: 520px; }
+        .hero-role {
+          font-size: clamp(1.02rem, 1.4vw, 1.15rem);
+          color: #ededed;
+          font-weight: 600;
+          margin-bottom: 12px;
+        }
+        .hero-summary {
+          color: #a0a0a0;
+          font-size: clamp(0.95rem, 1.2vw, 1.02rem);
+          line-height: 1.75;
+        }
 
         .hero-actions {
           display: flex;
@@ -368,9 +354,7 @@ export default function Hero() {
           .hero-actions { gap: 10px; width: 100%; }
           .hero-actions .btn { flex: 1 1 calc(50% - 6px); }
           .hero-social-group { width: 100%; justify-content: flex-start; margin-top: 6px; }
-          .hero-role-row { gap: 16px; margin-bottom: 24px; }
-          .hero-role-badge { flex: 1 1 100%; min-width: 0; }
-          .hero-role-desc { min-width: 100%; }
+          .hero-role-row { margin-bottom: 24px; }
         }
 
         @media (max-width: 380px) {

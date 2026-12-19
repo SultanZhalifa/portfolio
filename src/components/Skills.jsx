@@ -1,50 +1,42 @@
-import { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
 import { data } from '../data';
+import Reveal from './Reveal';
+import { projectsUsing, showProjectsFor } from '../lib/projectSearch';
 
-const groups = [...data.skills, { category: 'Languages', items: data.languages }];
+const groups = [...data.skills, { category: 'Languages', items: data.languages, plain: true }];
+
+function SkillChip({ item, plain }) {
+  const used = plain ? [] : projectsUsing(item);
+  if (used.length === 0) return <span className="tag">{item}</span>;
+  return (
+    <button
+      type="button"
+      className="tag skill-link"
+      onClick={() => showProjectsFor(item)}
+      title={`Used in ${used.map(p => p.title).join(', ')}`}
+      aria-label={`${item}: show the ${used.length} project${used.length === 1 ? '' : 's'} that use it`}
+    >
+      {item}<span className="skill-link-count" aria-hidden="true">{used.length}</span>
+    </button>
+  );
+}
 
 export default function Skills() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-60px' });
-
   return (
-    <section
-      id="skills"
-      aria-label="Technical Skills"
-      className="section"
-      ref={ref}
-      style={{ zIndex: 1, position: 'relative' }}
-    >
+    <section id="skills" aria-label="Skills" className="section" style={{ zIndex: 1, position: 'relative' }}>
       <div className="container">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
-        >
-          <div className="section-eyebrow">
-            <span className="section-label">Technical Skills</span>
-          </div>
-          <h2 className="section-title">What I Work With</h2>
-          <p className="section-sub">What I use for web, mobile, AI, and security work.</p>
-        </motion.div>
+        <Reveal>
+          <h2 className="section-title">Skills</h2>
+          <p className="section-sub">The number is how many projects above use it. Click one to see them.</p>
+        </Reveal>
 
         <div className="skills-grid">
           {groups.map((group, i) => (
-            <motion.div
-              key={group.category}
-              initial={{ opacity: 0, y: 14 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.4, delay: i * 0.05 }}
-              className="skill-group"
-            >
+            <Reveal delay={i * 0.05} key={group.category} className="skill-group">
               <h3 className="skill-cat-name">{group.category}</h3>
               <div className="skill-tags">
-                {group.items.map(item => (
-                  <span key={item} className="tag">{item}</span>
-                ))}
+                {group.items.map(item => <SkillChip key={item} item={item} plain={group.plain} />)}
               </div>
-            </motion.div>
+            </Reveal>
           ))}
         </div>
       </div>
@@ -72,6 +64,24 @@ export default function Skills() {
           display: flex;
           flex-wrap: wrap;
           gap: 7px;
+        }
+        .skill-link {
+          cursor: pointer;
+          display: inline-flex;
+          align-items: center;
+          gap: 7px;
+          color: #d6d6d6;
+          border-color: #343434;
+          transition: border-color 0.2s, color 0.2s, background 0.2s;
+        }
+        .skill-link:hover, .skill-link:focus-visible {
+          border-color: #6a6a6a;
+          color: #ffffff;
+          background: #1c1c1c;
+        }
+        .skill-link-count {
+          font-size: 0.68em;
+          color: #8a8a8a;
         }
         @media (max-width: 768px) {
           .skills-grid { grid-template-columns: minmax(0, 1fr); }

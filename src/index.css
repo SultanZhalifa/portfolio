@@ -151,22 +151,6 @@ body {
 }
 
 /* ─── Section Header ─────────────────────────────────── */
-.section-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 18px;
-}
-
-.section-label {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-3);
-}
-
 .section-title {
   font-family: var(--font-display);
   font-size: clamp(2.1rem, 5vw, 3.5rem);
@@ -380,3 +364,17 @@ body {
   .btn { padding: 8px 14px; font-size: 0.76rem; gap: 5px; }
 }
 
+
+/* ─── Reveal on scroll (components/Reveal.jsx) ───────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}

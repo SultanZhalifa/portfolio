@@ -1,5 +1,4 @@
 import { useLayoutEffect } from 'react';
-import { MotionConfig } from 'framer-motion';
 import './index.css';
 import Navbar         from './components/Navbar';
 import Hero           from './components/Hero';
@@ -33,8 +32,7 @@ export default function App() {
   }, [project]);
 
   return (
-    // reducedMotion="user": skip transform/layout animations for people who ask the OS for less motion
-    <MotionConfig reducedMotion="user">
+    <>
       {/* Moves focus instead of changing the hash, which would leave an open case study. */}
       <a
         href="#main-content"
@@ -59,6 +57,6 @@ export default function App() {
         </div>
       </main>
       <Footer />
-    </MotionConfig>
+    </>
   );
 }

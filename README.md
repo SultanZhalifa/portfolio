@@ -1,6 +1,6 @@
 # Portfolio — Sultan Zhalifunnas Musyaffa
 
-> Personal portfolio website built with React + Framer Motion. Monochrome, modern, fully responsive.
+> Personal portfolio website built with React and Vite. Monochrome, fully responsive, no animation library.
 
 **Live:** [sultanzhalifunnas.pages.dev](https://sultanzhalifunnas.pages.dev) &nbsp;|&nbsp; **CV:** [Download PDF](https://sultanzhalifunnas.pages.dev/Sultan_CV.pdf)
 
@@ -12,7 +12,7 @@
 - **Now** — Current status band
 - **Projects** — Featured projects as cards with screenshots, the rest in a compact list; filters, search, and a case-study page per project
 - **Experience & Education** — Timeline layout with activities
-- **Skills** — Grouped tags in two columns
+- **Skills** — Grouped tags in two columns; a skill used in a project is a button that filters Projects to it
 - **Certifications** — Grouped by issuer
 - **Contact** — EmailJS form (with honeypot) + direct contact links; the Projects section ends with a small live GitHub block
 
@@ -21,11 +21,11 @@
 | Layer | Tech |
 |-------|------|
 | Framework | React 19 + Vite 8 |
-| Animations | Framer Motion |
+| Animations | CSS (`.reveal` in `src/index.css`, driven by `components/Reveal.jsx`) |
 | Icons | React Icons (Feather) |
 | Email | EmailJS (`@emailjs/browser`) |
 | Fonts | Inter · Space Grotesk · JetBrains Mono |
-| Deploy | Vercel |
+| Deploy | Cloudflare Pages (GitHub Actions) |
 
 ## Content
 
@@ -43,7 +43,7 @@ The resume is `public/Sultan_CV.pdf` (English) and `public/Sultan_CV_ID.pdf` (In
 
 ## Contact form setup
 
-The form only works if these are set in Vercel (Project Settings → Environment Variables) and the site is redeployed. Without them the form says it can't send and shows the email address instead.
+The form only works if these are set as repository secrets in GitHub (Settings → Secrets and variables → Actions), because the site is built in GitHub Actions. The deploy workflow stops with an error if any of them is missing. Without them the form says it can't send and shows the email address instead.
 
 ```
 VITE_EMAILJS_SERVICE_ID
@@ -64,10 +64,14 @@ Open `http://localhost:5173`
 
 ## Deploy
 
-```bash
-npm run build
-# Push to GitHub, then import on vercel.com
+Every push to `main` runs `.github/workflows/deploy.yml`: lint, build, then upload `dist/` to Cloudflare Pages (project `sultanzhalifunnas`). Besides the three EmailJS values above, it needs two more repository secrets:
+
 ```
+CLOUDFLARE_API_TOKEN
+CLOUDFLARE_ACCOUNT_ID
+```
+
+`vercel.json` only redirects the old Vercel address to the Cloudflare one, so old links keep working.
 
 ---
 
