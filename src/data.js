@@ -1,9 +1,13 @@
+// The PANRB internship ends in January 2027. From February the page switches to the
+// after-internship wording by itself, so nothing goes stale if nobody edits it in time.
+const internshipOver = new Date() >= new Date('2027-02-01T00:00:00+07:00');
+
 export const data = {
   name: "Sultan Zhalifunnas Musyaffa",
   nameShort: "Sultan",
   location: "Kab. Bekasi, Jawa Barat",
   title: "Full-Stack & AI Developer",
-  subtitle: "Software Engineer Intern · Full-Stack & AI Developer",
+  subtitle: internshipOver ? "Full-Stack & AI Developer" : "Software Engineer Intern · Full-Stack & AI Developer",
   availability: "Open to part-time & remote roles",
   summary:
     "I build web, mobile, and AI apps from planning to deployment, mostly on my own. Recent work: a warehouse pest detector selected in Kawan Lama Group's AI challenge, an open-source hoax checker with about 200 automated tests, eleven browser games (six playable online), and a habit tracker for iPhone and Mac.",
@@ -13,7 +17,9 @@ export const data = {
 
   // The strip under the hero: what a recruiter checks first.
   glance: [
-    { label: "Now", value: "Software Engineer Intern", detail: "Kementerian PANRB, Jul 2026 to Jan 2027" },
+    internshipOver
+      ? { label: "Now", value: "Freelance developer", detail: "After an internship at Kementerian PANRB, Jul 2026 to Jan 2027" }
+      : { label: "Now", value: "Software Engineer Intern", detail: "Kementerian PANRB, Jul 2026 to Jan 2027" },
     { label: "Education", value: "Informatics, Cyber Security", detail: "President University, graduating Dec 2027" },
     { label: "Main stack", value: "TypeScript, React, Next.js", detail: "Also Node.js, Python, Kotlin and Swift" },
     { label: "Available", value: "Part-time or remote", detail: "Full-time after Dec 2027" },
@@ -688,12 +694,19 @@ export const data = {
     {
       company: "Kementerian PANRB",
       role: "Software Engineer Intern, Government Digital Transformation Division",
-      period: "Jul 2026 — Jan 2027 (expected)",
+      period: internshipOver ? "Jul 2026 — Jan 2027" : "Jul 2026 — Jan 2027 (expected)",
       location: "Jakarta",
-      points: [
-        "Help develop and maintain internal web apps used to evaluate and monitor government digital transformation.",
-        "Work on frontend and backend, database design, REST API integration, and testing and bug fixing on existing systems.",
-      ],
+      points: internshipOver
+        ? [
+            "Helped develop and maintain internal web apps used to evaluate and monitor government digital transformation.",
+            "Worked on frontend and backend, database design, REST API integration, and testing and bug fixing on existing systems.",
+            "Built a profile site for government digital work (Pemerintah Digital) in React and TypeScript, on the national INA Digital Design System.",
+          ]
+        : [
+            "Help develop and maintain internal web apps used to evaluate and monitor government digital transformation.",
+            "Work on frontend and backend, database design, REST API integration, and testing and bug fixing on existing systems.",
+            "Building a profile site for government digital work (Pemerintah Digital) in React and TypeScript, on the national INA Digital Design System.",
+          ],
     },
     {
       company: "Freelance",
