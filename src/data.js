@@ -7,7 +7,7 @@ export const data = {
   subtitle: "Software Engineer Intern · Full-Stack & AI Developer",
   availability: "Open to part-time & remote roles",
   summary:
-    "I build web, mobile, and AI apps from planning to deployment, mostly on my own. Recent work: a warehouse pest detector selected in Kawan Lama Group's AI challenge, an open-source hoax checker with about 200 automated tests, and ten browser games, five of them playable online.",
+    "I build web, mobile, and AI apps from planning to deployment, mostly on my own. Recent work: a warehouse pest detector selected in Kawan Lama Group's AI challenge, an open-source hoax checker with about 200 automated tests, eleven browser games (six playable online), and a habit tracker for iPhone and Mac.",
   email: "sultanzhalifunnasmusyaffa@gmail.com",
   github: "https://github.com/SultanZhalifa",
   linkedin: "https://linkedin.com/in/sultanzhalifunnasmusyaffa",
@@ -16,7 +16,7 @@ export const data = {
   glance: [
     { label: "Now", value: "Software Engineer Intern", detail: "Kementerian PANRB, Jul 2026 to Jan 2027" },
     { label: "Education", value: "Informatics, Cyber Security", detail: "President University, graduating Dec 2027" },
-    { label: "Main stack", value: "TypeScript, React, Next.js", detail: "Also Node.js, Python and Kotlin" },
+    { label: "Main stack", value: "TypeScript, React, Next.js", detail: "Also Node.js, Python, Kotlin and Swift" },
     { label: "Available", value: "Part-time or remote", detail: "Full-time after Dec 2027" },
   ],
 
@@ -36,13 +36,13 @@ export const data = {
   skills: [
     {
       category: "Programming",
-      items: ["TypeScript", "JavaScript", "Python", "Kotlin", "Dart", "Java", "SQL"],
+      items: ["TypeScript", "JavaScript", "Python", "Kotlin", "Swift", "Dart", "Java", "SQL"],
     },
     {
       category: "Web & Mobile",
       items: [
         "React", "Next.js", "Node.js", "Express", "FastAPI", "Tailwind CSS", "REST API",
-        "Android (MVVM, Room, Coroutines)", "Flutter", "PWA",
+        "Android (MVVM, Room, Coroutines)", "SwiftUI", "Flutter", "PWA",
       ],
     },
     {
@@ -137,7 +137,7 @@ export const data = {
       period: "Oct 2026 — Present",
       context: "Personal project, link in my Instagram bio",
       summary:
-        "Ten browser mini games: five score games with weekly leaderboards and a daily challenge, plus chess, a stickman fighter, soccer, a samurai duel and 8-ball that can be played online with the server as referee.",
+        "Eleven browser mini games: five score games with weekly leaderboards and a daily challenge, plus chess, a stickman fighter, soccer, a samurai duel, 8-ball and a co-op puzzle platformer for two, all playable online with the server as referee.",
       result: "Live, installable as a PWA, with other players' scores on the weekly leaderboard.",
       tech: ["JavaScript", "Canvas", "Cloudflare Workers", "Supabase", "PWA", "Durable Objects", "WebSocket", "PostgreSQL"],
       github: null, // repo is private
@@ -145,7 +145,7 @@ export const data = {
       demo: "https://sultan-arcade.pages.dev",
       // Case study sourced from the sultan-arcade repo: README, supabase/setup.sql, server/worker.js,
       // server/shared.js, server/realtime-room.js, server/wrangler.toml, keepalive/worker.js,
-      // scripts/check-precache.mjs, public/_headers, public/sw.js and the commit history (Oct 2026).
+      // scripts/check-precache.mjs, public/_headers, public/sw.js, docs/games.md, tests/ and the commit history (Oct to Dec 2026).
       caseStudy: {
         problem:
           "The games sit behind a link in an Instagram bio, so they have to open at once, work on a phone with nothing to install, and give people a reason to come back. Leaderboards reset every Monday, so everyone starts from zero each week.",
@@ -155,6 +155,7 @@ export const data = {
           "Names are claimed per phone: the first phone to use a name keeps it, proven by a random token that only exists on that phone. The database stores a hash of the token.",
           "Each day one of the five games is the daily challenge. The date seeds the level, so everyone gets the same one, and the database decides which game counts for that day.",
           "Chess, the stickman fighter, soccer, the samurai duel and 8-ball can be played against a bot, online, or (all but the samurai duel) on one phone. In the real-time games the server runs the match at 60 simulation steps a second and sends snapshots 30 times a second, and phones only send their inputs. Chess moves and 8-ball shots are run on the server too.",
+          "Gotong, added in November, is a puzzle platformer for two: a light character that jumps high and a heavy one that pushes crates and breaks weak floors, and both have to reach the exit. It has five levels and can be played online, by two people on one phone, or alone by switching between them.",
           "The site can be installed and works offline for the score games and for chess against a bot or on one phone. Scores and online play need a connection.",
         ],
         decisions: [
@@ -184,14 +185,15 @@ export const data = {
           },
         ],
         result: [
-          "Ten games from one link: five score games, and five that can be played against a bot, online or, for most of them, on one phone.",
+          "Eleven games from one link: five score games, and six that can be played online, plus against a bot or on one phone for most of them.",
           "Live at sultan-arcade.pages.dev, with other players' scores on the weekly leaderboard.",
           "Weekly and all-time leaderboards, a daily challenge, score cards sized for Instagram stories, and a link that challenges a friend to beat a score.",
-          "The repository's 19 commits run from 17 to 19 October 2026.",
+          "20 test files check the simulations, bots, puzzles and progress backups in about 15 seconds without a server, and a second suite starts the game server locally and plays matches against it.",
+          "A stamp book of 16 hard achievements that unlock colours, and a backup code for progress that merges instead of overwriting.",
         ],
         limits: [
           "Scores come from the player's phone, so someone technical can still submit a fake score under their own name. The database caps the score per game and limits submissions, but it can't replay the game.",
-          "There are no automated tests. The simulations are deterministic, so they would be easy to test, but nothing does it yet.",
+          "The tests cover game logic and the server, not what is drawn on screen, so layout problems on unusual phone sizes are still found by hand.",
           "Name ownership is only checked for the leaderboard. In chess and the real-time games anyone can use any name.",
           "Online matches draw the server's picture without prediction on the phone, so a weak connection shows up as a short delay or the opponent jumping.",
           "Moderation is manual: removing a score or freeing a name means running SQL in the Supabase dashboard.",
@@ -481,6 +483,39 @@ export const data = {
       },
     },
     {
+      id: 15,
+      title: "Streaky",
+      subtitle: "Habit Tracker for iPhone and Mac",
+      period: "Dec 2026",
+      context: "Personal project",
+      summary:
+        "Native habit tracker in SwiftUI and SwiftData, one codebase for iPhone, iPad and Mac. Streaks that respect chosen weekdays, a month calendar to fix missed days, statistics with Swift Charts, reminders, and Home Screen widgets with a check button.",
+      result: "30 unit tests (Swift Testing) on the streak and schedule logic. Version 1.0 released, open source (MIT).",
+      tech: ["Swift", "SwiftUI", "SwiftData", "Swift Charts", "WidgetKit", "App Intents", "Swift Testing"],
+      github: "https://github.com/SultanZhalifa/Streaky",
+      demo: null,
+      // Case study sourced from the Streaky repo: README, CHANGELOG (1.0.0) and StreakyTests/.
+      caseStudy: {
+        problem:
+          "Most habit apps break your streak on a day the habit wasn't even due, and the widget is only a picture: you still open the app to check something off. Streaky is a small native app where streaks follow the days you chose and the widget itself has the button.",
+        approach: [
+          "SwiftUI and SwiftData from one codebase, running natively on iPhone, iPad and Mac. All data stays on the device.",
+          "The streak logic is a pure Swift type, separate from SwiftData and the UI. A habit can repeat every day or on chosen weekdays, and days it isn't due never break the streak. A streak stays alive until the day ends.",
+          "Check-ins are matched by calendar day, so they stay on the right day across time zone and daylight saving changes.",
+          "The widget reads the same store through an App Group, and its check button runs an App Intent, so a habit can be checked off from the Home Screen.",
+        ],
+        result: [
+          "Home Screen widgets (small and medium, with check buttons) and Lock Screen widgets.",
+          "Statistics for 7, 30 or 90 days, a 12-week chart and a month calendar per habit, and optional reminders only on the days a habit is due.",
+          "30 unit tests with Swift Testing for streaks, schedules, day keys, check-ins and statistics.",
+        ],
+        limits: [
+          "Not on the App Store. It runs from Xcode, and a real iPhone needs your own signing team.",
+          "No iCloud sync yet. The models are ready for CloudKit, but it isn't switched on.",
+        ],
+      },
+    },
+    {
       id: 13,
       title: "UMKM Order Pages",
       subtitle: "WhatsApp Ordering Pages for Small Businesses",
@@ -691,7 +726,7 @@ export const data = {
     {
       issuer: "Google for Education",
       date: "2026",
-      items: ["Gemini Certified Faculty", "Gemini Certified Student"],
+      items: ["Gemini Certified Educator", "Gemini Certified Faculty", "Gemini Certified Student"],
     },
     {
       issuer: "IBM",
@@ -715,6 +750,11 @@ export const data = {
         "Memulai Pemrograman dengan Haskell",
         "Belajar Dasar Manajemen Proyek",
       ],
+    },
+    {
+      issuer: "ASEAN Foundation (with LinkedIn)",
+      date: "2026",
+      items: ["AI Career Readiness Training (aseanAHEAD)"],
     },
     {
       issuer: "RevoU",

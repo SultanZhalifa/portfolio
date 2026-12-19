@@ -193,7 +193,7 @@ const CATEGORIES = [
   { id: 'All', label: 'All', match: () => true },
   { id: 'AI & Vision', label: 'AI & Vision', match: (p) => Boolean(p.ai) },
   { id: 'Web & Full-Stack', label: 'Web & Full-Stack', match: (p) => p.tech.some(t => /Next\.js|React|Node\.js|Express|FastAPI|HTML|Vite/i.test(t)) },
-  { id: 'Mobile', label: 'Mobile Apps', match: (p) => p.tech.some(t => /Kotlin|Flutter|Android|Dart/i.test(t)) },
+  { id: 'Mobile', label: 'Mobile Apps', match: (p) => p.tech.some(t => /Kotlin|Flutter|Android|Dart|Swift/i.test(t)) },
   { id: 'TypeScript', label: 'TypeScript', match: (p) => p.tech.some(t => /TypeScript/i.test(t)) },
   { id: 'Python', label: 'Python', match: (p) => p.tech.some(t => /Python/i.test(t)) },
 ];
