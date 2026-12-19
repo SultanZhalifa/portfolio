@@ -13,7 +13,7 @@ import BackToTop      from './components/BackToTop';
 import CaseStudyPage  from './components/CaseStudyPage';
 import { useCaseStudy, savedOrigin } from './lib/route';
 
-const siteTitle = document.title;
+const siteTitle = typeof document !== 'undefined' ? document.title : '';
 
 export default function App() {
   const project = useCaseStudy();

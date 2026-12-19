@@ -43,7 +43,7 @@ export default function Footer() {
         }}>
           <span style={{
             fontFamily: 'var(--font-mono)',
-            fontSize: '0.72rem',
+            fontSize: '0.78rem',
             color: '#808080',
             letterSpacing: '0.06em',
           }}>

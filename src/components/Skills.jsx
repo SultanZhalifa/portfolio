@@ -53,7 +53,7 @@ export default function Skills() {
         }
         .skill-cat-name {
           font-family: var(--font-mono);
-          font-size: 0.72rem;
+          font-size: 0.78rem;
           color: #c4c4c4;
           letter-spacing: 0.1em;
           text-transform: uppercase;
@@ -80,8 +80,8 @@ export default function Skills() {
           background: #1c1c1c;
         }
         .skill-link-count {
-          font-size: 0.68em;
-          color: #8a8a8a;
+          font-size: 0.9em;
+          color: #9a9a9a;
         }
         @media (max-width: 768px) {
           .skills-grid { grid-template-columns: minmax(0, 1fr); }

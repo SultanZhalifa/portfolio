@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/share-pages.mjs",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/share-pages.mjs && node scripts/prerender.mjs",
     "og-images": "node scripts/og-images.mjs",
     "lint": "eslint .",
     "preview": "vite preview"

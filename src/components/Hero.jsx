@@ -7,7 +7,7 @@ function GlanceItem({ label, value, detail }) {
     <div className="hero-stat-cell">
       <div style={{
         fontFamily: 'JetBrains Mono',
-        fontSize: '0.72rem',
+        fontSize: '0.78rem',
         color: '#888888',
         letterSpacing: '0.08em',
         textTransform: 'uppercase',
@@ -225,7 +225,7 @@ export default function Hero() {
           gap: 8px;
           padding: 6px 14px;
           border-radius: 6px;
-          font-size: 0.72rem;
+          font-size: 0.78rem;
           font-family: var(--font-mono);
           font-weight: 500;
           background: #121212;
