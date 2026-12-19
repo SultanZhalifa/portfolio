@@ -463,7 +463,6 @@ export const data = {
       summary:
         "Offline-first book management app with reading progress, ISBN auto-fill from the Google Books API, and PDF/JSON export.",
       result: "Works without a connection; only the ISBN lookup needs internet. Tested with JUnit 4, MockK and Turbine.",
-      screenshot: false,
       tech: ["Kotlin", "MVVM", "Room", "Coroutines", "Flow", "JUnit 4", "MockK", "Turbine", "GitHub Actions CI"],
       github: "https://github.com/SultanZhalifa/MiniBookLibrary",
       demo: null,
@@ -624,7 +623,7 @@ export const data = {
         "Flutter companion app for Naik Kelas. Merchants can see their AstraScore, manage working capital (Modal Jalan), and redeem points to lower fees, with charts and an audit log.",
       tech: ["Flutter", "Dart", "fl_chart", "google_fonts", "smooth_page_indicator", "flutter_svg"],
       github: null, // repo is no longer public
-      screenshot: false,
+      image: "/previews/astrapay-nk.webp",
       demo: "https://astrapay-naik-kelas.vercel.app",
     },
     {
