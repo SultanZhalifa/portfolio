@@ -1,6 +1,6 @@
 import { useState, useRef, useCallback, useEffect } from 'react';
-import { motion, useInView } from 'framer-motion';
-import { FiSend, FiGithub, FiLinkedin, FiMail, FiCheck, FiCopy, FiFileText, FiLoader, FiMessageSquare } from 'react-icons/fi';
+import Reveal from './Reveal';
+import { FiSend, FiGithub, FiLinkedin, FiMail, FiCheck, FiCopy, FiFileText, FiLoader } from 'react-icons/fi';
 import emailjs from '@emailjs/browser';
 import { data } from '../data';
 
@@ -22,17 +22,15 @@ const limitStorage = {
   remove: async (key) => { try { localStorage.removeItem(key); } catch { /* storage blocked */ } },
 };
 
-// WhatsApp and phone are the same number, so they share one row. Location is in the intro text.
+// The phone number is left off the page on purpose (scrapers pick it up); it is in the CV.
+// Location is in the intro text.
 const contacts = [
   { Icon: FiMail,          label: 'Email',            value: data.email,                     href: `mailto:${data.email}`,                           copy: data.email },
-  { Icon: FiMessageSquare, label: 'WhatsApp / Phone', value: data.phone,                     href: `https://wa.me/${data.phone.replace(/\D/g, '')}`, copy: data.phone },
   { Icon: FiLinkedin,      label: 'LinkedIn',         value: 'in/sultanzhalifunnasmusyaffa', href: data.linkedin },
   { Icon: FiGithub,        label: 'GitHub',           value: 'github.com/SultanZhalifa',     href: data.github },
 ];
 
 export default function Contact() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-60px' });
   const [form, setForm]       = useState({ name: '', email: '', message: '', website: '' });
   const [sent, setSent]       = useState(false);
   const [loading, setLoading] = useState(false);
@@ -116,7 +114,6 @@ export default function Contact() {
       id="contact"
       aria-label="Contact Information and Inquiries"
       className="section"
-      ref={ref}
       style={{
         borderTop: '1px solid #212121',
         background: '#0c0c0c',
@@ -126,26 +123,15 @@ export default function Contact() {
     >
       <div className="container">
         {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
-        >
-          <div className="section-eyebrow">
-            <span className="section-label">Get In Touch</span>
-          </div>
-          <h2 className="section-title">Let's Connect</h2>
+        <Reveal>
+          <h2 className="section-title">Contact</h2>
           <p className="section-sub">Open to part-time and remote roles, and to working on projects together. Full-time after I graduate (Dec 2027). Based in Kab. Bekasi, Jawa Barat (UTC+7).</p>
-        </motion.div>
+        </Reveal>
 
         <div className="contact-grid">
           {/* Contact Direct Links Column */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.45 }}
-            style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}
-          >
+          <Reveal
+            style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
             {/* CV downloads: English and Indonesian */}
             {[
               { href: '/Sultan_CV.pdf', label: 'Curriculum Vitae · EN', text: 'Download CV (English)', lang: 'en' },
@@ -216,15 +202,11 @@ export default function Contact() {
                 )}
               </div>
             ))}
-          </motion.div>
+          </Reveal>
 
           {/* Interactive Contact Form Column */}
-          <motion.div
-            className="card contact-form-card"
-            initial={{ opacity: 0, x: 20 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.45, delay: 0.1 }}
-          >
+          <Reveal delay={0.1}
+            className="card contact-form-card">
             {sent ? (
               <div style={{ textAlign: 'center', padding: ' clamp(32px, 6vh, 48px) 0' }}>
                 <div style={{
@@ -378,7 +360,7 @@ export default function Contact() {
                 </button>
               </form>
             )}
-          </motion.div>
+          </Reveal>
         </div>
       </div>
 

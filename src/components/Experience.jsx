@@ -1,17 +1,12 @@
-import { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
+import Reveal from './Reveal';
 import { FiBriefcase, FiBook, FiUsers, FiExternalLink } from 'react-icons/fi';
 import { data } from '../data';
 
-function TimelineItem({ item, index, inView, type, isLast }) {
+function TimelineItem({ item, index, type, isLast }) {
   const Icon = type === 'work' ? FiBriefcase : FiBook;
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 18 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.45, delay: index * 0.08 }}
-      style={{ display: 'flex', gap: '18px' }}
-    >
+    <Reveal delay={index * 0.08}
+      style={{ display: 'flex', gap: '18px' }}>
       {/* Timeline indicator */}
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', flexShrink: 0 }}>
         <div style={{
@@ -115,20 +110,17 @@ function TimelineItem({ item, index, inView, type, isLast }) {
           </div>
         )}
       </div>
-    </motion.div>
+    </Reveal>
   );
 }
 
 export default function Experience() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-60px' });
 
   return (
     <section
       id="experience"
       aria-label="Experience and Education Background"
       className="section"
-      ref={ref}
       style={{
         borderTop: '1px solid #212121',
         borderBottom: '1px solid #212121',
@@ -138,17 +130,10 @@ export default function Experience() {
       }}
     >
       <div className="container">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
-        >
-          <div className="section-eyebrow">
-            <span className="section-label">Background</span>
-          </div>
+        <Reveal>
           <h2 className="section-title">Experience & Education</h2>
-          <p className="section-sub">Where I work, where I study, and what I help out with.</p>
-        </motion.div>
+          <p className="section-sub">An internship at Kementerian PANRB, freelance work since 2025, and Informatics at President University.</p>
+                  </Reveal>
 
         <div className="exp-grid">
           {/* Work Experience */}
@@ -172,7 +157,6 @@ export default function Experience() {
                 key={i}
                 item={exp}
                 index={i}
-                inView={inView}
                 type="work"
                 isLast={i === data.experience.length - 1}
               />
@@ -200,7 +184,6 @@ export default function Experience() {
                 key={i}
                 item={edu}
                 index={i}
-                inView={inView}
                 type="edu"
                 isLast={i === data.education.length - 1}
               />
@@ -226,13 +209,9 @@ export default function Experience() {
               <div style={{ flex: 1, height: '1px', background: '#212121' }} />
             </div>
             {data.activities.map((act, i) => (
-              <motion.div
+              <Reveal delay={i * 0.1}
                 key={i}
-                initial={{ opacity: 0, y: 18 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.45, delay: i * 0.1 }}
-                style={{ display: 'flex', gap: '18px', marginBottom: i === data.activities.length - 1 ? 0 : '28px' }}
-              >
+                style={{ display: 'flex', gap: '18px', marginBottom: i === data.activities.length - 1 ? 0 : '28px' }}>
                 <div style={{ flexShrink: 0 }}>
                   <div style={{
                     width: '34px',
@@ -301,7 +280,7 @@ export default function Experience() {
                     ))}
                   </ul>
                 </div>
-              </motion.div>
+              </Reveal>
             ))}
           </div>
         )}

@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { FiMenu, FiX, FiGithub } from 'react-icons/fi';
 import { data } from '../data';
 import { sections, useActiveSection } from '../hooks/useActiveSection';
@@ -39,13 +38,10 @@ export default function Navbar() {
   }, [menuOpen]);
 
   return (
-    <motion.nav
+    <nav
       id="navbar"
-      role="navigation"
       aria-label="Main Navigation"
-      initial={{ y: -60, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+      className="nav-enter"
       style={{
         position: 'fixed',
         top: 0,
@@ -93,8 +89,8 @@ export default function Navbar() {
                 >
                   {label}
                   {isActive && (
-                    <motion.span
-                      layoutId="active-nav-underline"
+                    <span
+                      className="nav-underline"
                       style={{
                         position: 'absolute',
                         bottom: 0,
@@ -104,7 +100,6 @@ export default function Navbar() {
                         background: '#ededed',
                         borderRadius: '2px',
                       }}
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                     />
                   )}
                 </a>
@@ -142,14 +137,10 @@ export default function Navbar() {
       </div>
 
       {/* Mobile Drawer Menu */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
+      {menuOpen && (
+          <div
             id="mobile-menu-drawer"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            className="mobile-drawer"
             style={{
               background: '#101010',
               borderTop: '1px solid #232323',
@@ -207,11 +198,19 @@ export default function Navbar() {
                 </div>
               </div>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+      )}
 
       <style>{`
+        .nav-enter { animation: nav-in 0.5s var(--ease-out); }
+        @keyframes nav-in { from { transform: translateY(-60px); opacity: 0; } }
+        .nav-underline { animation: underline-in 0.25s var(--ease-out); transform-origin: left; }
+        @keyframes underline-in { from { transform: scaleX(0); } }
+        .mobile-drawer { animation: drawer-in 0.25s var(--ease-out); }
+        @keyframes drawer-in { from { opacity: 0; transform: translateY(-8px); } }
+        @media (prefers-reduced-motion: reduce) {
+          .nav-enter, .nav-underline, .mobile-drawer { animation: none; }
+        }
         .mobile-nav-actions {
           display: none;
         }
@@ -237,6 +236,6 @@ export default function Navbar() {
           .mobile-nav-actions { display: inline-flex !important; }
         }
       `}</style>
-    </motion.nav>
+    </nav>
   );
 }

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import Reveal from './Reveal';
 import { FiGithub, FiStar, FiArrowUpRight } from 'react-icons/fi';
 import { data } from '../data';
 
@@ -110,13 +110,8 @@ export default function GitHubActivity() {
   const summary = stats ? 'Recently updated' : 'Loading…';
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-50px' }}
-      transition={{ duration: 0.4 }}
-      style={{ marginTop: 'clamp(40px, 6vw, 56px)' }}
-    >
+    <Reveal
+      style={{ marginTop: 'clamp(40px, 6vw, 56px)' }}>
       <div className="gh-compact-row">
         <a href={data.github} target="_blank" rel="noreferrer" className="gh-plain-link">
           <FiGithub size={13} /> @{GH_USER} <FiArrowUpRight size={11} />
@@ -221,6 +216,6 @@ export default function GitHubActivity() {
           .gh-repo-meta { gap: 8px; }
         }
       `}</style>
-    </motion.div>
+    </Reveal>
   );
 }

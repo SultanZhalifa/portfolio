@@ -47,7 +47,7 @@ export default function Footer() {
             color: '#808080',
             letterSpacing: '0.06em',
           }}>
-            &copy; {year} Sultan Zhalifunnas Musyaffa · Built with React 19 + Framer Motion
+            &copy; {year} Sultan Zhalifunnas Musyaffa · Built with React 19 and Vite
           </span>
 
           <div style={{ display: 'flex', gap: '8px' }}>

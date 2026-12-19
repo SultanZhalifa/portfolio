@@ -2,7 +2,6 @@ export const data = {
   name: "Sultan Zhalifunnas Musyaffa",
   nameShort: "Sultan",
   location: "Kab. Bekasi, Jawa Barat",
-  phone: "+62 851 1051 1140",
   title: "Full-Stack & AI Developer",
   subtitle: "Software Engineer Intern · Full-Stack & AI Developer",
   availability: "Open to part-time & remote roles",
@@ -746,8 +745,6 @@ export const data = {
       items: [
         "Belajar Prinsip Pemrograman SOLID",
         "Memulai Pemrograman dengan Java",
-        "Memulai Pemrograman dengan C",
-        "Memulai Pemrograman dengan Haskell",
         "Belajar Dasar Manajemen Proyek",
       ],
     },

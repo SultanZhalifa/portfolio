@@ -1,17 +1,13 @@
-import { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
+import Reveal from './Reveal';
 import { data } from '../data';
 
 export default function Certifications() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-60px' });
 
   return (
     <section
       id="certifications"
       aria-label="Certifications"
       className="section"
-      ref={ref}
       style={{
         borderTop: '1px solid #212121',
         borderBottom: '1px solid #212121',
@@ -22,28 +18,17 @@ export default function Certifications() {
     >
       <div className="container">
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
-        >
-          <div className="section-eyebrow">
-            <span className="section-label">Credentials</span>
-          </div>
+        <Reveal>
           <h2 className="section-title">Certifications</h2>
-          <p className="section-sub">Courses and certificates I have completed.</p>
-        </motion.div>
+          <p className="section-sub">Courses and certificates I have finished.</p>
+        </Reveal>
 
         {/* Credentials Table / List */}
         <div style={{ borderTop: '1px solid #212121' }}>
           {data.certifications.map((cert, i) => (
-            <motion.div
+            <Reveal delay={i * 0.06}
               key={i}
-              initial={{ opacity: 0, y: 14 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.4, delay: i * 0.06 }}
-              className="cert-row"
-            >
+              className="cert-row">
               {/* Issuer + Date Column */}
               <div className="cert-left">
                 <div style={{
@@ -72,7 +57,7 @@ export default function Certifications() {
                   <li key={item} className="cert-item">{item}</li>
                 ))}
               </ul>
-            </motion.div>
+            </Reveal>
           ))}
         </div>
       </div>

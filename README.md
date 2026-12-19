@@ -1,6 +1,6 @@
 # Portfolio — Sultan Zhalifunnas Musyaffa
 
-> Personal portfolio website built with React + Framer Motion. Monochrome, modern, fully responsive.
+> Personal portfolio website built with React and Vite. Monochrome, fully responsive, no animation library.
 
 **Live:** [sultanzhalifunnas.pages.dev](https://sultanzhalifunnas.pages.dev) &nbsp;|&nbsp; **CV:** [Download PDF](https://sultanzhalifunnas.pages.dev/Sultan_CV.pdf)
 
@@ -12,7 +12,7 @@
 - **Now** — Current status band
 - **Projects** — Featured projects as cards with screenshots, the rest in a compact list; filters, search, and a case-study page per project
 - **Experience & Education** — Timeline layout with activities
-- **Skills** — Grouped tags in two columns
+- **Skills** — Grouped tags in two columns; a skill used in a project is a button that filters Projects to it
 - **Certifications** — Grouped by issuer
 - **Contact** — EmailJS form (with honeypot) + direct contact links; the Projects section ends with a small live GitHub block
 
@@ -21,7 +21,7 @@
 | Layer | Tech |
 |-------|------|
 | Framework | React 19 + Vite 8 |
-| Animations | Framer Motion |
+| Animations | CSS (`.reveal` in `src/index.css`, driven by `components/Reveal.jsx`) |
 | Icons | React Icons (Feather) |
 | Email | EmailJS (`@emailjs/browser`) |
 | Fonts | Inter · Space Grotesk · JetBrains Mono |

@@ -1,10 +1,11 @@
-import { useState, useRef } from 'react';
-import { motion, AnimatePresence, useInView } from 'framer-motion';
+import { useState, useEffect } from 'react';
 import { FiGithub, FiExternalLink, FiChevronDown, FiLayers, FiSearch, FiX } from 'react-icons/fi';
 import { data } from '../data';
 import GitHubActivity from './GitHubActivity';
 import { previewOf } from '../lib/preview';
 import { caseHref, rememberOrigin } from '../lib/route';
+import { matchesQuery, usesSkill, SHOW_PROJECTS_EVENT } from '../lib/projectSearch';
+import Reveal from './Reveal';
 
 const MAX_CARD_TAGS = 5;
 
@@ -76,14 +77,9 @@ function Preview({ project, className, allowHighlight = false }) {
 function FeaturedCard({ project, index, lead }) {
   const extra = project.tech.length - MAX_CARD_TAGS;
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.45, delay: (index % 2) * 0.06 }}
+    <Reveal as="article" delay={(index % 2) * 0.06}
       className={`featured-card ${lead ? 'featured-card--lead' : ''}`}
-      aria-labelledby={`project-title-${project.id}`}
-    >
+      aria-labelledby={`project-title-${project.id}`}>
       <Preview project={project} className="featured-preview" allowHighlight />
 
       <div className="featured-body">
@@ -93,10 +89,7 @@ function FeaturedCard({ project, index, lead }) {
         </div>
 
         <h3 id={`project-title-${project.id}`} className="featured-title">{project.title}</h3>
-        <p className="featured-subtitle">
-          {project.subtitle}
-          {project.role && <span className="featured-role"> · {project.role}</span>}
-        </p>
+        <p className="featured-subtitle">{project.subtitle}</p>
 
         <p className="project-summary">{project.summary}</p>
         {project.result && (
@@ -113,7 +106,7 @@ function FeaturedCard({ project, index, lead }) {
 
         <ProjectLinks project={project} size="sm" />
       </div>
-    </motion.article>
+    </Reveal>
   );
 }
 
@@ -151,23 +144,18 @@ function ProjectRow({ project, index }) {
       </button>
       </h3>
 
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
+      {open && (
+          <div
             id={`project-content-${project.id}`}
             role="region"
             aria-labelledby={`project-card-${project.id}`}
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            style={{ overflow: 'hidden' }}
+            className="project-row-panel"
           >
             <div className="project-expanded-body">
               <Preview project={project} className="row-preview" />
               <div>
                 <div className="project-meta-line">
-                  <span>{[project.context, project.role].filter(Boolean).join(' · ')}</span>
+                  <span>{project.context}</span>
                 </div>
                 <p className="project-summary">{project.summary}</p>
                 {project.result && (
@@ -182,9 +170,8 @@ function ProjectRow({ project, index }) {
               </div>
               <ProjectLinks project={project} />
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+      )}
     </div>
   );
 }
@@ -198,46 +185,36 @@ const CATEGORIES = [
   { id: 'Python', label: 'Python', match: (p) => p.tech.some(t => /Python/i.test(t)) },
 ];
 
-const matchesQuery = (p, q) =>
-  [p.title, p.subtitle, p.summary, p.result, p.role, p.context, ...p.tech]
-    .filter(Boolean)
-    .some(s => s.toLowerCase().includes(q));
-
 export default function Projects() {
-  const ref    = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-60px' });
   const [filter, setFilter] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
+  // Set by a skill chip in the Skills section: show only projects that use that skill.
+  const [skill, setSkill] = useState(null);
+
+  useEffect(() => {
+    const onShow = (e) => { setSkill(e.detail); setFilter('All'); setSearchQuery(''); };
+    window.addEventListener(SHOW_PROJECTS_EVENT, onShow);
+    return () => window.removeEventListener(SHOW_PROJECTS_EVENT, onShow);
+  }, []);
 
   const activeCategory = CATEGORIES.find(c => c.id === filter) || CATEGORIES[0];
   const query = searchQuery.trim().toLowerCase();
-  const visible = data.projects.filter(p => activeCategory.match(p) && (!query || matchesQuery(p, query)));
+  const visible = data.projects.filter(p => activeCategory.match(p) && (!query || matchesQuery(p, query)) && (!skill || usesSkill(p, skill)));
   const featured = visible.filter(p => p.featured);
   const others = visible.filter(p => !p.featured);
-  const filtering = filter !== 'All' || query !== '';
+  const filtering = filter !== 'All' || query !== '' || skill !== null;
 
   return (
-    <section id="projects" aria-label="Projects" className="section" ref={ref} style={{ zIndex: 1, position: 'relative' }}>
+    <section id="projects" aria-label="Projects" className="section" style={{ zIndex: 1, position: 'relative' }}>
       <div className="container">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
-        >
-          <div className="section-eyebrow">
-            <span className="section-label">Portfolio</span>
-          </div>
-          <h2 className="section-title">Selected Projects</h2>
-          <p className="section-sub">AI, fintech, web, and mobile projects, from hackathons and competitions to personal builds.</p>
-        </motion.div>
+        <Reveal>
+          <h2 className="section-title">Projects</h2>
+          <p className="section-sub">I build these on my own, with AI coding tools along the way. Where a project had a team, its case study says so.</p>
+        </Reveal>
 
         {/* Filters + search apply to both the cards and the list */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.4, delay: 0.1 }}
-          className="projects-toolbar"
-        >
+        <Reveal delay={0.1}
+          className="projects-toolbar">
           <div className="projects-filter-track" role="group" aria-label="Filter projects">
             {CATEGORIES.map(({ id, label, match }) => {
               const count = data.projects.filter(match).length;
@@ -246,7 +223,7 @@ export default function Projects() {
                 <button
                   key={id}
                   type="button"
-                  onClick={() => setFilter(id)}
+                  onClick={() => { setFilter(id); setSkill(null); }}
                   aria-pressed={isSelected}
                   className={`projects-filter-btn ${isSelected ? 'is-selected' : ''}`}
                 >
@@ -273,7 +250,16 @@ export default function Projects() {
               </button>
             )}
           </div>
-        </motion.div>
+        </Reveal>
+
+        {skill && (
+          <div className="projects-skill-active">
+            <span>Projects that use <strong>{skill}</strong></span>
+            <button type="button" onClick={() => setSkill(null)} className="projects-search-clear-btn" aria-label={`Stop showing only ${skill} projects`}>
+              <FiX size={12} />
+            </button>
+          </div>
+        )}
 
         <p className="sr-only" aria-live="polite">
           {filtering ? `${visible.length} project${visible.length === 1 ? '' : 's'} shown` : ''}
@@ -284,7 +270,7 @@ export default function Projects() {
             <p style={{ color: '#a0a0a0', fontFamily: 'var(--font-mono)', fontSize: '0.82rem', marginBottom: '12px' }}>
               No projects match that filter.
             </p>
-            <button type="button" onClick={() => { setFilter('All'); setSearchQuery(''); }} className="btn btn-ghost" style={{ padding: '6px 14px', fontSize: '0.74rem' }}>
+            <button type="button" onClick={() => { setFilter('All'); setSearchQuery(''); setSkill(null); }} className="btn btn-ghost" style={{ padding: '6px 14px', fontSize: '0.74rem' }}>
               Reset filters and search
             </button>
           </div>
@@ -356,6 +342,19 @@ export default function Projects() {
         .projects-filter-count { font-size: 0.72rem; color: #808080; }
         .projects-filter-btn.is-selected .projects-filter-count { color: #ededed; }
 
+        .projects-skill-active {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          margin: -8px 0 24px;
+          font-family: var(--font-mono);
+          font-size: 0.78rem;
+          color: #a0a0a0;
+        }
+        .projects-skill-active strong { color: #ededed; font-weight: 500; }
+        .project-row-panel { animation: row-open 0.3s var(--ease-out); }
+        @keyframes row-open { from { opacity: 0; transform: translateY(-6px); } }
+        @media (prefers-reduced-motion: reduce) { .project-row-panel { animation: none; } }
         .projects-search-box {
           display: inline-flex;
           align-items: center;
@@ -430,7 +429,6 @@ export default function Projects() {
           line-height: 1.15;
         }
         .featured-subtitle { font-size: 0.92rem; color: #a0a0a0; margin-top: -6px; }
-        .featured-role { color: #808080; }
 
         /* Lead card: screenshot beside the text on wide screens */
         .featured-card--lead { grid-column: 1 / -1; }
