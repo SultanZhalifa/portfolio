@@ -741,6 +741,21 @@ export const data = {
       items: ["Gemini Certified Educator", "Gemini Certified Faculty", "Gemini Certified Student"],
     },
     {
+      issuer: "OPSWAT",
+      date: "2026",
+      items: [
+        "Cybersecurity Fundamentals Associate (OCFA)",
+        "Introduction to Critical Infrastructure Protection (ICIP)",
+      ],
+    },
+    {
+      issuer: "EF SET",
+      date: "2026",
+      items: [
+        { name: "English Certificate: 60/100, B2 Upper Intermediate", url: "https://cert.efset.org/dH8kZm" },
+      ],
+    },
+    {
       issuer: "IBM",
       date: "2025 — 2026",
       items: [
