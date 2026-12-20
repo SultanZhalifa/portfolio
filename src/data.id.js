@@ -43,7 +43,7 @@ export const idText = {
   subtitle: internshipOver ? 'Full-Stack & AI Developer' : 'Magang Software Engineer · Full-Stack & AI Developer',
   availability: 'Terbuka untuk part-time & remote',
   summary:
-    'Saya membangun aplikasi web, mobile, dan AI dari perencanaan sampai rilis, kebanyakan sendiri. Yang terbaru: pendeteksi hama gudang yang terpilih di AI challenge Kawan Lama Group, pengecek hoaks open source dengan sekitar 200 tes otomatis, sebelas game browser (enam bisa dimainkan online), dan habit tracker untuk iPhone dan Mac.',
+    'Saya membuat aplikasi web, mobile, dan AI dari perencanaan sampai rilis, sebagian besar sendiri. Yang terbaru: pendeteksi hama gudang yang terpilih di AI challenge Kawan Lama Group, pengecek hoaks open source dengan sekitar 200 tes otomatis, sebelas game browser (enam bisa dimainkan online), dan habit tracker untuk iPhone dan Mac.',
 
   glance: [
     internshipOver
@@ -78,14 +78,14 @@ export const idText = {
   projects: {
     7: {
       subtitle: 'Deteksi Hama Gudang Secara Real-Time',
-      role: 'Developer tunggal (dibantu AI)',
+      role: 'Dikerjakan sendiri (dibantu AI)',
       summary:
-        'Deteksi hama gudang dengan model YOLO11 yang dilatih sendiri. Mengirim notifikasi lewat WebSocket dalam kurang dari 1 detik, menangani rekaman gelap dengan CLAHE, dan punya asisten RAG berbasis Gemini.',
+        'Deteksi hama gudang dengan model YOLO11 yang saya latih sendiri. Notifikasi masuk lewat WebSocket dalam waktu kurang dari 1 detik, rekaman gelap diperjelas dengan CLAHE, dan ada asisten RAG berbasis Gemini.',
       result: 'Proyek terpilih di AI Open Innovation Challenge 2026 (PT Kawan Lama Group).',
     },
     14: {
       subtitle: 'Mini Game dengan Leaderboard Mingguan',
-      role: 'Developer tunggal (dibantu AI)',
+      role: 'Dikerjakan sendiri (dibantu AI)',
       context: 'Proyek pribadi, link ada di bio Instagram saya',
       summary:
         'Sebelas mini game di browser: lima game skor dengan leaderboard mingguan dan tantangan harian, plus catur, stickman fighter, sepak bola, duel samurai, biliar 8-ball dan puzzle platformer co-op untuk berdua. Semuanya bisa dimainkan online, dengan server sebagai wasit.',
@@ -94,30 +94,30 @@ export const idText = {
     },
     10: {
       subtitle: 'Pengecek Hoaks untuk Grup Chat Keluarga',
-      role: 'Developer tunggal (dibantu AI)',
+      role: 'Dikerjakan sendiri (dibantu AI)',
       context: 'Karya lomba #JuaraVibeCoding 2026',
       summary:
-        'PWA yang mengecek teks, screenshot, dan link dari hoaks dengan Gemini, lalu menyiapkan balasan sopan dalam 4 bahasa daerah (Jawa, Sunda, Minang, Batak) untuk grup chat keluarga.',
+        'PWA yang mengecek apakah teks, screenshot, atau link itu hoaks dengan Gemini, lalu menyiapkan balasan sopan dalam 4 bahasa daerah (Jawa, Sunda, Minang, Batak) untuk grup chat keluarga.',
       result:
         'Sekitar 120 unit dan integration test plus 80 tes browser di CI. Open source (MIT), dengan satu kontribusi dari luar yang sudah di-merge.',
     },
     2: {
       subtitle: 'Credit Scoring untuk Pedagang Kecil',
-      role: 'Developer tunggal (dibantu AI)',
+      role: 'Dikerjakan sendiri (dibantu AI)',
       summary:
-        'Prototipe credit scoring yang bisa dijelaskan: riwayat transaksi QRIS diubah jadi skor (AstraScore) dan pinjaman mikro berjenjang untuk pedagang kecil, yang dicicil otomatis dari penjualan.',
+        'Prototipe credit scoring yang transparan: riwayat transaksi QRIS diubah jadi skor (AstraScore) dan pinjaman mikro berjenjang untuk pedagang kecil, yang dicicil otomatis dari penjualan.',
       result: '41 tes (20 unit test, 21 edge case), dijalankan pada 5 persona uji.',
     },
     15: {
       subtitle: 'Habit Tracker untuk iPhone dan Mac',
       context: 'Proyek pribadi',
       summary:
-        'Habit tracker native dengan SwiftUI dan SwiftData, satu codebase untuk iPhone, iPad dan Mac. Streak yang mengikuti hari yang dipilih, kalender bulanan untuk membetulkan hari yang terlewat, statistik dengan Swift Charts, pengingat, dan widget Home Screen dengan tombol centang.',
+        'Habit tracker native dengan SwiftUI dan SwiftData, satu codebase untuk iPhone, iPad dan Mac. Streak yang mengikuti hari yang dipilih, kalender bulanan untuk mengisi hari yang terlewat, statistik dengan Swift Charts, pengingat, dan widget Home Screen dengan tombol centang.',
       result: '30 unit test (Swift Testing) untuk logika streak dan jadwal. Versi 1.0 sudah rilis, open source (MIT).',
     },
     4: {
       subtitle: 'Alat Risk Assessment OCTAVE Allegro',
-      role: 'Developer tunggal (dibantu AI)',
+      role: 'Dikerjakan sendiri (dibantu AI)',
       context: 'Mini project mata kuliah Security Risk Management',
       summary:
         'Platform web untuk menjalankan risk assessment OCTAVE Allegro langkah demi langkah. Bisa jalan dalam mode cloud (autentikasi Supabase dengan row-level security) atau sepenuhnya offline (IndexedDB).',
@@ -125,10 +125,10 @@ export const idText = {
     },
     6: {
       subtitle: 'Aplikasi Buku Android yang Offline-First',
-      role: 'Developer tunggal (dibantu AI)',
+      role: 'Dikerjakan sendiri (dibantu AI)',
       context: 'Aplikasi Android',
       summary:
-        'Aplikasi pengelola buku yang offline-first, dengan progres membaca, isi otomatis dari ISBN lewat Google Books API, dan ekspor PDF/JSON.',
+        'Aplikasi pengelola buku offline-first, dengan progres membaca, isi otomatis dari ISBN lewat Google Books API, dan ekspor PDF/JSON.',
       result: 'Jalan tanpa koneksi; cuma pencarian ISBN yang butuh internet. Dites dengan JUnit 4, MockK dan Turbine.',
     },
     13: {
@@ -136,7 +136,7 @@ export const idText = {
       subtitle: 'Halaman Pesan via WhatsApp untuk Usaha Kecil',
       context: 'Jasa freelance, Cikarang',
       summary:
-        'Situs satu halaman untuk usaha kecil yang masih terima pesanan lewat chat. Pembeli bisa lihat harga lalu pilih menu atau jadwal, dan halaman membuka WhatsApp dengan satu pesan pesanan lengkap, termasuk totalnya. Tidak perlu instal aplikasi.',
+        'Situs satu halaman untuk usaha kecil yang masih terima pesanan lewat chat. Pembeli lihat harga, pilih menu atau jadwal, lalu WhatsApp terbuka dengan pesan pesanan lengkap beserta totalnya. Tidak perlu instal aplikasi.',
       result:
         '5 halaman demo yang berfungsi: warung mi, warung makan, bengkel motor, laundry, dan kos-kosan, plus kalkulator harga jual gratis. Nama usahanya fiktif, tapi semua tombol pesan berfungsi.',
     },
@@ -171,14 +171,14 @@ export const idText = {
       context: 'Proyek pribadi',
       summary:
         'Aplikasi keuangan pribadi yang sepenuhnya jalan di browser, tanpa backend dan tanpa akun. Ada skor kesehatan finansial 0–100, perkiraan uang aman dibelanjakan dan saldo akhir bulan, serta insight Gemini opsional.',
-      result: 'PWA yang bisa diinstal dan jalan offline. Tanpa API key, aplikasi bilang terus terang, bukan pura-pura kasih saran.',
+      result: 'PWA yang bisa diinstal dan jalan offline. Tanpa API key, aplikasi bilang apa adanya, tidak pura-pura memberi saran.',
     },
     9: {
       subtitle: 'Pencatat Keuangan Lintas Platform',
       context: 'Proyek pribadi',
       summary:
         'Aplikasi keuangan Flutter yang offline-first dengan kode yang sama untuk Android dan web. Mendukung banyak dompet dan mata uang, anggaran, transaksi berulang, dan backup JSON.',
-      result: '17 tes otomatis dan tanpa isu dari flutter analyze.',
+      result: '17 tes otomatis, flutter analyze bersih.',
     },
     8: {
       subtitle: 'Task Manager dengan Vanilla JS',
@@ -224,7 +224,7 @@ export const idText = {
       title: 'HACKSPHERE 2025, Hackathon Nasional 48 Jam',
       role: 'Panitia Acara',
       points: [
-        'Bagian dari panitia hackathon nasional 48 jam yang diikuti mahasiswa, siswa SMA, dan profesional industri dalam tim bertiga. Membantu operasional peserta dan logistik acara.',
+        'Panitia hackathon nasional 48 jam untuk mahasiswa, siswa SMA, dan profesional industri yang bertanding dalam tim bertiga. Mengurus operasional peserta dan logistik acara.',
       ],
     },
     1: {

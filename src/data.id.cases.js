@@ -7,7 +7,7 @@ export const idCases = {
       'Ular, kucing, dan cicak yang masuk ke gudang membawa risiko keselamatan dan kontaminasi. Pengecekan manual tidak sanggup menjangkau gudang yang besar, dan tidak bisa berjalan 24 jam.',
     flow: [
       'Setiap zona kamera (webcam, stream RTSP, atau file video) dibaca di thread-nya sendiri sekitar 30 fps. Kalau stream putus, worker menyambung ulang sendiri.',
-      'Setiap frame ke-3 dikirim ke thread inferensi terpisah. Antreannya cuma muat satu frame, jadi kalau model masih sibuk, frame baru dibuang alih-alih menumpuk.',
+      'Setiap frame ke-3 dikirim ke thread inferensi terpisah. Antreannya cuma muat satu frame, jadi kalau model masih sibuk, frame baru langsung dibuang, tidak menumpuk.',
       'Sebelum inferensi, CLAHE mencerahkan kanal lightness (clip limit 2,5, tile 8×8) supaya rekaman malam yang gelap lebih mudah dibaca. Lalu YOLO11-Nano berjalan di 320 px, dengan half precision kalau ada GPU.',
       'Deteksi di atas ambang keyakinan (default 50%) digambar di stream live. Tiap kelas punya jeda 10 detik per zona, jadi satu cicak yang lewat tidak memicu belasan notifikasi.',
       'Deteksi baru disimpan ke SQLite beserta snapshot, dikirim ke dashboard lewat WebSocket, dikirim ke Telegram, dan dibacakan dengan text-to-speech bahasa Indonesia. Deteksi ular (DANGER) juga membunyikan alarm di browser.',
@@ -36,7 +36,7 @@ export const idCases = {
     ],
     limits: [
       'Ular adalah kelas yang paling berbahaya kalau terlewat, dan recall-nya paling rendah: 76,5%, jadi sekitar 1 dari 4 ular di gambar validasi tidak terdeteksi.',
-      'Semua angka model berasal dari split validasi (data publik Roboflow plus rekaman sendiri), bukan dari kamera di gudang sungguhan.',
+      'Semua angka model berasal dari split validasi (data publik Roboflow plus rekaman sendiri), bukan dari kamera di gudang asli.',
       'Angka biaya di proposal (sekitar Rp 3 juta per bulan dibanding Rp 15–30 juta untuk pest control manual, balik modal dalam 4–6 bulan) adalah perkiraan, bukan hasil pengukuran.',
     ],
   },
@@ -48,7 +48,7 @@ export const idCases = {
     flow: [
       'Lima game skor (menumpuk balok, game ala piano tiles, gravity flipper, pelari lintasan, dan tepuk nyamuk) berjalan di canvas browser. Suara dibuat dengan Web Audio, jadi tidak ada file suara.',
       'Saat satu ronde selesai, skor dikirim ke database lewat pemanggilan fungsi. Fungsi itu mengecek game, rentang skor, dan pemilik nama sebelum menyimpan apa pun.',
-      'Nama diklaim per HP: HP pertama yang memakai sebuah nama yang memilikinya, dibuktikan dengan token acak yang cuma ada di HP itu. Database menyimpan hash dari token tersebut.',
+      'Nama diklaim per HP: HP pertama yang memakai sebuah nama jadi pemiliknya, dibuktikan dengan token acak yang cuma ada di HP itu. Database hanya menyimpan hash token-nya.',
       'Setiap hari salah satu dari lima game jadi tantangan harian. Tanggal dipakai sebagai seed level, jadi semua orang dapat level yang sama, dan database yang menentukan game mana yang dihitung hari itu.',
       'Catur, stickman fighter, sepak bola, duel samurai, dan biliar 8-ball bisa dimainkan melawan bot, online, atau (semua kecuali duel samurai) berdua di satu HP. Di game real-time, server menjalankan pertandingan 60 langkah simulasi per detik dan mengirim snapshot 30 kali per detik, sementara HP hanya mengirim input. Langkah catur dan pukulan biliar juga dijalankan di server.',
       'Gotong, yang ditambahkan bulan November, adalah puzzle platformer untuk berdua: karakter ringan yang lompat tinggi dan karakter berat yang mendorong peti dan memecah lantai rapuh, dan keduanya harus sampai ke pintu keluar. Ada lima level, dan bisa dimainkan online, berdua di satu HP, atau sendirian dengan bergantian mengendalikan keduanya.',
@@ -104,15 +104,15 @@ export const idCases = {
     flow: [
       'Kamu menempelkan pesan, mengunggah screenshot, gambar, atau video (maksimal 5 MB), atau menempelkan link. Teks juga bisa didikte dengan fitur suara di browser.',
       'Server mengecek tipe dan panjang setiap field. Server membaca byte pertama file yang diunggah untuk tahu tipe aslinya, bukan percaya pada kata browser, dan tidak pernah membuka link yang ditempelkan.',
-      'Input dikirim ke Gemini di dalam blok bertanda, dengan system prompt yang menyebut bahwa isinya adalah data untuk dianalisis, bukan perintah.',
-      'Jawaban JSON dari Gemini dianggap tidak tepercaya. Setiap field dipaksa ke tipe dan panjang yang diharapkan, dan kalau label risikonya bukan salah satu dari tiga yang diizinkan, label dihitung dari skor (di bawah 30 aman, di bawah 70 waspada).',
+      'Input dikirim ke Gemini dalam blok khusus, dengan system prompt yang menegaskan isinya data untuk dianalisis, bukan perintah.',
+      'Jawaban JSON dari Gemini tidak langsung dipercaya. Setiap field dipaksa ke tipe dan panjang yang diharapkan, dan kalau label risikonya bukan salah satu dari tiga yang diizinkan, label dihitung dari skor (di bawah 30 aman, di bawah 70 waspada).',
       'Hasilnya menampilkan skor risiko, setiap klaim dengan penjelasan singkat, dan tiga draf balasan: sopan, santai, dan lucu. Slider mengubah nada, dan balasan bisa diubah ke bahasa Jawa Krama, Sunda Halus, Minang, atau Batak. Hasil bisa diekspor sebagai PNG atau PDF, atau dibagikan ke WhatsApp.',
-      'Secara default, potongan teks maksimal 110 karakter ditambahkan ke feed komunitas demo yang disimpan di file JSON lokal, dengan nomor HP, email, dan deretan angka panjang disamarkan sebisanya. COMMUNITY_AUTO_PUBLISH=false mematikan fitur ini.',
+      'Kalau tidak diubah, potongan teks maksimal 110 karakter masuk ke feed komunitas demo di file JSON lokal. Nomor HP, email, dan deretan angka panjang disamarkan, tapi tidak dijamin semuanya kena. COMMUNITY_AUTO_PUBLISH=false mematikan fitur ini.',
     ],
     decisions: [
       {
-        title: 'Anggap jawaban model tidak tepercaya',
-        text: 'Output Gemini bisa rusak, atau diarahkan oleh teks di dalam pesan yang diberikan. Setiap field dipaksa menjadi teks biasa dengan batas panjang sebelum disimpan atau ditampilkan, dan pesan pengguna dibungkus sebagai data bertanda. README menyebut ini hanya sebagian melindungi dari prompt injection.',
+        title: 'Jawaban model tidak langsung dipercaya',
+        text: 'Output Gemini bisa rusak, atau diarahkan oleh teks di dalam pesan yang diberikan. Setiap field dipaksa menjadi teks biasa dengan batas panjang sebelum disimpan atau ditampilkan, dan pesan pengguna dibungkus sebagai data. README menyebut ini hanya sebagian melindungi dari prompt injection.',
       },
       {
         title: 'Jangan pernah membuka link yang ditempelkan',
@@ -142,8 +142,8 @@ export const idCases = {
     limits: [
       'Tidak ada pencarian sumber dan tidak ada kutipan. Skornya adalah angka dari model sendiri, bukan probabilitas yang dikalibrasi, dan pengecekan deepfake serta link adalah tebakan model, bukan pemeriksaan forensik atau keamanan.',
       'Akurasi output AI belum diukur. Tes memakai Gemini palsu, jadi yang dites adalah kode di sekitar model, bukan apa yang dikatakan model.',
-      'Angka komunitas, leaderboard, peta, dan aktivitas live adalah data demo, bukan pengguna sungguhan.',
-      'Feed disimpan di file JSON lokal dan rate limiter ada di memori, jadi keduanya per instance. Di disk sementara Cloud Run, feed bisa hilang, jadi ini belum siap untuk trafik sungguhan.',
+      'Angka komunitas, leaderboard, peta, dan aktivitas live adalah data demo, bukan pengguna asli.',
+      'Feed disimpan di file JSON lokal dan rate limiter ada di memori, jadi keduanya per instance. Di disk sementara Cloud Run, feed bisa hilang, jadi ini belum siap untuk trafik asli.',
       'Saat ini tidak ada demo publik. README menjelaskan cara menjalankannya secara lokal dengan API key Gemini.',
       'Aksesibilitas belum diaudit terhadap WCAG.',
     ],
@@ -192,9 +192,9 @@ export const idCases = {
     limits: [
       'Tidak ada data asli. Transaksi berasal dari generator dengan seed, dan tiap profil diatur supaya jatuh di tingkat tertentu. Tes mengecek hal itu, jadi tes membuktikan kodenya konsisten, bukan bahwa skornya bisa memprediksi siapa yang akan membayar.',
       'Biaya, plafon, dan potongan 20% hanya ilustrasi. Angka-angka itu belum dikalibrasi bersama pemberi pinjaman.',
-      'Pinjaman yang lunas terhitung dua kali: sebagai cicilan tepat waktu di faktor FIF dan lagi sebagai bonus pelunasan, jadi pinjaman dari aplikasi ini sendiri menaikkan skor dua kali. Itu tidak masalah untuk demo, tapi penilai sungguhan harus memisahkan keduanya.',
-      'Server memercayai snapshot state yang dikirim browser, dan begitulah demo bertahan dari cold start serverless. Klien bisa memalsukan skor atau batasnya sendiri, jadi ini hanya untuk demo.',
-      'Adapter AstraPay Sandbox sudah ditulis, tapi repo tidak menunjukkan adapter itu berjalan dengan Sandbox sungguhan. Demonya berjalan di mock lokal.',
+      'Pinjaman yang lunas dihitung dua kali: sebagai cicilan tepat waktu di faktor FIF dan lagi sebagai bonus pelunasan, jadi pinjaman dari aplikasi ini sendiri menaikkan skor dua kali. Itu tidak masalah untuk demo, tapi penilai sungguhan harus memisahkan keduanya.',
+      'Server percaya saja pada snapshot state yang dikirim browser. Cara ini dipakai supaya demo tetap jalan setelah cold start serverless. Klien bisa memalsukan skor atau batasnya sendiri, jadi ini hanya untuk demo.',
+      'Adapter AstraPay Sandbox sudah ditulis, tapi repo tidak menunjukkan adapter itu berjalan dengan Sandbox yang asli. Demonya berjalan di mock lokal.',
       'Tidak ada CI dan tidak ada link demo publik di repo. Tes dijalankan manual, dan skrip API serta browser butuh server yang sedang jalan.',
     ],
   },
@@ -215,7 +215,7 @@ export const idCases = {
       '30 unit test dengan Swift Testing untuk streak, jadwal, kunci hari, check-in, dan statistik.',
     ],
     limits: [
-      'Belum ada di App Store. Aplikasi dijalankan dari Xcode, dan untuk iPhone sungguhan butuh signing team sendiri.',
+      'Belum ada di App Store. Aplikasi dijalankan dari Xcode, dan untuk dipasang di iPhone butuh signing team sendiri.',
       'Belum ada sinkronisasi iCloud. Modelnya sudah siap untuk CloudKit, tapi belum diaktifkan.',
     ],
   },
@@ -236,15 +236,15 @@ export const idCases = {
     decisions: [
       {
         title: 'Dua backend penyimpanan di balik satu interface',
-        text: 'Aplikasi berbicara dengan interface penyimpanan yang punya dua versi: Supabase (login sungguhan, tabel per pengguna, dan penyimpanan file) dan versi lokal di IndexedDB. Konfigurasi memilih salah satunya saat start, dan kode Supabase dimuat belakangan supaya build lokal tidak membawanya. Catatan keputusannya menyebut bahwa akun Supabase yang asli sempat hilang, jadi aplikasi tidak boleh menganggap cloud pasti tersedia.',
+        text: 'Aplikasi berbicara dengan interface penyimpanan yang punya dua versi: Supabase (login, tabel per pengguna, dan penyimpanan file) dan versi lokal di IndexedDB. Konfigurasi memilih salah satunya saat start, dan kode Supabase dimuat belakangan supaya build lokal tidak membawanya. Catatan keputusannya menyebut bahwa akun Supabase yang asli sempat hilang, jadi aplikasi tidak boleh menganggap cloud pasti tersedia.',
       },
       {
         title: 'Simpan perhitungan di fungsi murni',
-        text: 'Mesin risiko, kepatuhan, eksposur, dan temuan adalah fungsi biasa tanpa akses jaringan dan halaman. Di situlah perhitungannya, dan di situ juga sebagian besar unit test-nya.',
+        text: 'Mesin risiko, kepatuhan, eksposur, dan temuan adalah fungsi biasa tanpa akses jaringan dan halaman. Semua perhitungan ada di sana, begitu juga sebagian besar unit test-nya.',
       },
       {
-        title: 'Escape semuanya secara default',
-        text: 'Halaman dibangun dengan template tag html yang meng-escape setiap nilai yang disisipkan. Markup tepercaya harus memilih sendiri lewat raw(). Klik dan input lewat event delegation (data-action), bukan handler onclick inline.',
+        title: 'Semua di-escape dari awal',
+        text: 'Halaman dibangun dengan template tag html yang meng-escape setiap nilai yang disisipkan. Markup yang memang aman harus ditandai sendiri dengan raw(). Klik dan input lewat event delegation (data-action), bukan handler onclick inline.',
       },
       {
         title: 'Lapisan satu arah',
@@ -260,7 +260,7 @@ export const idCases = {
       },
       {
         title: 'Quality gate di setiap push',
-        text: 'TypeScript strict, ESLint tanpa satu warning pun, pengecekan Prettier, tes, dan build semuanya berjalan di CI di setiap push dan pull request. Build tetap jalan dengan variabel Supabase kosong, dan begitulah mode lokal dibangun.',
+        text: 'TypeScript strict, ESLint tanpa satu warning pun, pengecekan Prettier, tes, dan build semuanya berjalan di CI di setiap push dan pull request. Build tetap jalan dengan variabel Supabase kosong, dan begitu juga cara build mode lokal.',
       },
     ],
     result: [
@@ -275,8 +275,8 @@ export const idCases = {
       'Risiko dipilih dari katalog tetap berisi 19 kerentanan aplikasi web, bukan disusun dari skenario ancaman bebas, jadi alat ini mengikuti ide asset-first OCTAVE Allegro, bukan metodenya secara utuh.',
       'Role hanya mengubah apa yang ditampilkan antarmuka. Database memisahkan pengguna berdasarkan login, bukan role, dan tidak punya kolom role.',
       'Setiap akun punya workspace private sendiri, jadi satu penilaian tidak bisa dibagi ke beberapa akun. Halaman Pengguna adalah daftar di dalam satu workspace.',
-      'Di mode lokal, data di browser tidak dienkripsi, jadi akunnya hanya kunci kenyamanan untuk browser itu.',
-      'Mode cloud, termasuk bucket private dan signed link, baru dites dengan klien Supabase palsu, belum dengan project sungguhan.',
+      'Di mode lokal, data di browser tidak dienkripsi, jadi akunnya cuma pengunci sederhana untuk browser itu.',
+      'Mode cloud, termasuk bucket private dan signed link, baru dites dengan klien Supabase palsu, belum dengan project Supabase asli.',
     ],
   },
 
@@ -294,8 +294,8 @@ export const idCases = {
     ],
     decisions: [
       {
-        title: 'Room sebagai sumber kebenaran',
-        text: 'Room memancarkan data, ViewModel mengubahnya menjadi StateFlow berisi state UI, dan fragment mengumpulkannya. Tidak ada yang didorong ke layar; semua yang ditampilkan diturunkan dari database.',
+        title: 'Room jadi satu-satunya sumber data',
+        text: 'Room mengalirkan data, ViewModel mengubahnya jadi StateFlow berisi state UI, dan fragment membacanya. Layar tidak pernah diisi manual; semua yang tampil berasal dari database.',
       },
       {
         title: 'Hanya repository yang tahu soal Room',
@@ -315,7 +315,7 @@ export const idCases = {
       },
       {
         title: 'Jujur soal sejauh mana hashing password-nya',
-        text: 'Hasher memakai salt acak per pengguna dengan SHA-256, dan komentar di kodenya menjelaskan alasannya: bcrypt atau Argon2 akan menambah dependency, dan ini aplikasi offline di mana ancaman realistisnya adalah file database yang bocor. Komentar yang sama menyebut kode produksi sungguhan seharusnya memakai fungsi memory-hard.',
+        text: 'Hasher memakai salt acak per pengguna dengan SHA-256, dan komentar di kodenya menjelaskan alasannya: bcrypt atau Argon2 akan menambah dependency, dan ini aplikasi offline di mana ancaman realistisnya adalah file database yang bocor. Komentar yang sama menyebut kode produksi seharusnya memakai fungsi memory-hard.',
       },
     ],
     result: [
@@ -335,7 +335,7 @@ export const idCases = {
   // Obsidian
   1: {
     problem:
-      'Alat kripto untuk retail biasanya menyembunyikan perhitungannya atau tidak bisa dipercaya untuk uang sungguhan. Indikator berbeda antar platform, dan P&L paper trading diam-diam melenceng.',
+      'Alat kripto untuk retail biasanya menyembunyikan perhitungannya atau tidak bisa dipercaya untuk uang asli. Indikator berbeda antar platform, dan P&L paper trading diam-diam melenceng.',
     approach: [
       'Satu koneksi WebSocket jangka panjang ke feed live Binance. Indikator (RSI, MACD, Bollinger Bands, dan lainnya) dihitung di server dan dicek terhadap deret referensi.',
       'Mesin paper trading yang melacak average cost untuk kasus buka, tambah, tutup sebagian, balik posisi, dan biaya. Price alert dievaluasi di server.',
@@ -403,7 +403,7 @@ export const idCases = {
       'Banyak dompet dan mata uang dengan kurs sendiri, anggaran per kategori dengan peringatan, grafik, kunci biometrik, dan backup/restore JSON.',
     ],
     result: [
-      '17 tes otomatis dan tanpa isu dari flutter analyze.',
+      '17 tes otomatis, flutter analyze bersih.',
       'Live di sultanzhalifa.github.io/Duitku.',
     ],
   },
