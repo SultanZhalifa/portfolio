@@ -3,6 +3,7 @@ import Reveal from './Reveal';
 import { FiSend, FiGithub, FiLinkedin, FiMail, FiCheck, FiCopy, FiFileText, FiLoader } from 'react-icons/fi';
 import emailjs from '@emailjs/browser';
 import { data } from '../data';
+import { t } from '../lib/lang';
 
 const EMAILJS_SERVICE_ID  = import.meta.env.VITE_EMAILJS_SERVICE_ID;
 const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
@@ -56,12 +57,12 @@ export default function Contact() {
     e.preventDefault();
     // The form is noValidate, so check here and say what's wrong instead of doing nothing.
     if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
-      setError('Please fill in your name, email and message.');
+      setError(t('Please fill in your name, email and message.', 'Isi dulu nama, email, dan pesan kamu.'));
       return;
     }
     // The address becomes the Reply-To of the email, so a typo means I can't answer.
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
-      setError("That email address doesn't look right. Please check it so I can reply.");
+      setError(t("That email address doesn't look right. Please check it so I can reply.", 'Alamat email itu sepertinya salah. Cek lagi ya, supaya saya bisa membalas.'));
       return;
     }
 
@@ -78,7 +79,7 @@ export default function Contact() {
     // Without EmailJS credentials nothing can be delivered. Say so,
     // instead of showing a fake "sent" screen and losing the message.
     if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY) {
-      setError(`The form isn't set up right now, so your message was not sent. Please email me directly at ${data.email}.`);
+      setError(t(`The form isn't set up right now, so your message was not sent. Please email me directly at ${data.email}.`, `Formulir ini sedang tidak aktif, jadi pesan kamu belum terkirim. Silakan email langsung ke ${data.email}.`));
       setLoading(false);
       return;
     }
@@ -98,11 +99,11 @@ export default function Contact() {
       setSent(true);
     } catch (err) {
       if (err?.status === 429) {
-        setError(`You just sent a message. Please wait a minute before sending another, or email me directly at ${data.email}.`);
+        setError(t(`You just sent a message. Please wait a minute before sending another, or email me directly at ${data.email}.`, `Kamu baru saja mengirim pesan. Tunggu satu menit sebelum mengirim lagi, atau email langsung ke ${data.email}.`));
       } else {
         // The SDK records the time before sending, so clear it: only a delivered message should count.
         await limitStorage.remove(RATE_LIMIT_ID);
-        setError(`Your message was not sent. Please try again, or email me directly at ${data.email}.`);
+        setError(t(`Your message was not sent. Please try again, or email me directly at ${data.email}.`, `Pesan kamu belum terkirim. Coba lagi, atau email langsung ke ${data.email}.`));
       }
     } finally {
       setLoading(false);
@@ -112,7 +113,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      aria-label="Contact Information and Inquiries"
+      aria-label={t('Contact', 'Kontak')}
       className="section"
       style={{
         borderTop: '1px solid #212121',
@@ -124,8 +125,8 @@ export default function Contact() {
       <div className="container">
         {/* Header */}
         <Reveal>
-          <h2 className="section-title">Contact</h2>
-          <p className="section-sub">Open to part-time and remote roles, and to working on projects together. Full-time after I graduate (Dec 2027). Based in Kab. Bekasi, Jawa Barat (UTC+7).</p>
+          <h2 className="section-title">{t('Contact', 'Kontak')}</h2>
+          <p className="section-sub">{t('Open to part-time and remote roles, and to working on projects together. Full-time after I graduate (Dec 2027). Based in Kab. Bekasi, Jawa Barat (UTC+7).', 'Terbuka untuk kerja paruh waktu dan remote, juga untuk kolaborasi proyek. Full-time setelah saya lulus (Des 2027). Domisili Kab. Bekasi, Jawa Barat (WIB).')}</p>
         </Reveal>
 
         <div className="contact-grid">
@@ -176,8 +177,8 @@ export default function Contact() {
                     {copy && (
                       <button
                         onClick={() => copyToClipboard(copy, label)}
-                        title={`Copy ${label} to clipboard`}
-                        aria-label={`Copy ${label} to clipboard`}
+                        title={t(`Copy ${label} to clipboard`, `Salin ${label}`)}
+                        aria-label={t(`Copy ${label} to clipboard`, `Salin ${label}`)}
                         className="contact-copy-btn"
                         style={{ color: copied === label ? '#ededed' : '#a0a0a0' }}
                       >
@@ -230,10 +231,10 @@ export default function Contact() {
                   marginBottom: '8px',
                   color: '#ededed',
                 }}>
-                  Message sent
+                  {t('Message sent', 'Pesan terkirim')}
                 </h3>
                 <p style={{ color: '#888888', fontSize: '0.88rem', maxWidth: '320px', margin: '0 auto 24px', lineHeight: 1.6 }}>
-                  Thanks for writing. I'll reply as soon as I can.
+                  {t("Thanks for writing. I'll reply as soon as I can.", 'Terima kasih sudah menulis. Saya akan balas secepatnya.')}
                 </p>
                 <button
                   type="button"
@@ -244,7 +245,7 @@ export default function Contact() {
                   className="btn btn-ghost"
                   style={{ padding: '8px 18px', fontSize: '0.78rem' }}
                 >
-                  Send another message
+                  {t('Send another message', 'Kirim pesan lain')}
                 </button>
               </div>
             ) : (
@@ -259,7 +260,7 @@ export default function Contact() {
                     textTransform: 'uppercase',
                     marginBottom: '8px',
                   }}>
-                    Your Name
+                    {t('Your Name', 'Nama')}
                   </label>
                   <input
                     id="contact-name"
@@ -269,7 +270,7 @@ export default function Contact() {
                     maxLength={100}
                     value={form.name}
                     onChange={handleChange}
-                    placeholder="Your name"
+                    placeholder={t('Your name', 'Nama kamu')}
                     className="input-field"
                   />
                 </div>
@@ -284,7 +285,7 @@ export default function Contact() {
                     textTransform: 'uppercase',
                     marginBottom: '8px',
                   }}>
-                    Email Address
+                    {t('Email Address', 'Alamat Email')}
                   </label>
                   <input
                     id="contact-email"
@@ -294,7 +295,7 @@ export default function Contact() {
                     maxLength={254}
                     value={form.email}
                     onChange={handleChange}
-                    placeholder="your@email.com"
+                    placeholder={t('your@email.com', 'kamu@email.com')}
                     className="input-field"
                   />
                 </div>
@@ -309,7 +310,7 @@ export default function Contact() {
                     textTransform: 'uppercase',
                     marginBottom: '8px',
                   }}>
-                    Message
+                    {t('Message', 'Pesan')}
                   </label>
                   <textarea
                     id="contact-message"
@@ -318,7 +319,7 @@ export default function Contact() {
                     maxLength={5000}
                     value={form.message}
                     onChange={handleChange}
-                    placeholder="Tell me about the role or project..."
+                    placeholder={t('Tell me about the role or project...', 'Ceritakan soal posisi atau proyeknya...')}
                     rows={5}
                     className="input-field"
                     style={{ resize: 'vertical', minHeight: '110px' }}
@@ -353,9 +354,9 @@ export default function Contact() {
                   disabled={loading}
                 >
                   {loading ? (
-                    <><FiLoader className="animate-spin" size={15} /> <span>Sending...</span></>
+                    <><FiLoader className="animate-spin" size={15} /> <span>{t('Sending...', 'Mengirim...')}</span></>
                   ) : (
-                    <><FiSend size={13} /> <span>Send Message</span></>
+                    <><FiSend size={13} /> <span>{t('Send Message', 'Kirim Pesan')}</span></>
                   )}
                 </button>
               </form>

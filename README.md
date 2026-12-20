@@ -39,11 +39,15 @@ Project fields worth knowing:
 - Preview images are `public/og/<slug>.jpg` (1200×630). They are not made during the build: after adding a case study or changing a title, subtitle or screenshot, run `npm run og-images` (uses the local Chrome; set `CHROME_PATH` if it isn't in the default macOS location) and commit the images. A case study without one falls back to `og-image.png`.
 - Screenshots live in `public/previews/<github-repo-name>.webp` (1000×625). Use `image` for a custom path, or `screenshot: false` if there's no real screenshot yet. A featured card without one can show `highlight: { value, label }` instead.
 
-The resume is `public/Sultan_CV.pdf` (English) and `public/Sultan_CV_ID.pdf` (Indonesian); replace the files to update the downloads. Both are linked from the Contact section, and the Hero button opens the English one.
+The resume is `public/Sultan_CV.pdf` (English) and `public/Sultan_CV_ID.pdf` (Indonesian); replace the files to update the downloads. Both are linked from the Contact section, and the Hero button opens the one in the page's language.
+
+## Indonesian page
+
+The site has an Indonesian copy at `/id/`, with an **EN / ID** switch in the navbar that keeps the open section or case study. English in `src/data.js` is the source; `src/data.id.js` holds the Indonesian text and is laid over it (projects match by `id`, other lists by position). Anything left out there, such as the case studies, stays in English, and an Indonesian case study page says so. Month names and "Present" in `period` and `date` are translated by themselves. Interface text in components uses `t('English', 'Indonesia')` from `src/lib/lang.js`. When you change text in `data.js`, change it in `data.id.js` too.
 
 ## Prerendering
 
-`npm run build` also renders the home page to HTML at build time (`src/entry-server.jsx`, `scripts/prerender.mjs`), so search engines and slow phones see the content before the JavaScript loads, and `main.jsx` hydrates it. Code that runs while rendering must not touch `window` or `document`; keep that inside effects. A certificate can be `{ name, url }` instead of a plain name to link to its verification page.
+`npm run build` also renders the home page to HTML at build time, once per language (`src/entry-server.jsx`, `scripts/prerender.mjs` writes `dist/index.html` and `dist/id/index.html` with Indonesian meta tags and hreflang links), so search engines and slow phones see the content before the JavaScript loads, and `main.jsx` hydrates it. Code that runs while rendering must not touch `window` or `document`; keep that inside effects. A certificate can be `{ name, url }` instead of a plain name to link to its verification page.
 
 ## Contact form setup
 

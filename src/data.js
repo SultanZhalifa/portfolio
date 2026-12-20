@@ -1,8 +1,10 @@
-// The PANRB internship ends in January 2027. From February the page switches to the
-// after-internship wording by itself, so nothing goes stale if nobody edits it in time.
-const internshipOver = new Date() >= new Date('2027-02-01T00:00:00+07:00');
+import { internshipOver } from './lib/internship.js';
+import { isId } from './lib/lang.js';
+import { idText, localize } from './data.id.js';
 
-export const data = {
+// English is the source. The Indonesian page (/id/) lays the text in data.id.js over it;
+// anything that file leaves out, such as the case studies, stays in English.
+const base = {
   name: "Sultan Zhalifunnas Musyaffa",
   nameShort: "Sultan",
   location: "Kab. Bekasi, Jawa Barat",
@@ -600,7 +602,7 @@ export const data = {
       result: "8 unit tests on the streak logic. GitHub Actions runs typecheck, lint, and tests on every push.",
       tech: ["Next.js 16", "TypeScript", "Prisma", "PostgreSQL", "Supabase", "Auth.js", "Tailwind CSS", "shadcn/ui", "Recharts", "Vitest"],
       github: "https://github.com/SultanZhalifa/devlog",
-      demo: "https://devlog-sultanzhalifa.vercel.app",
+      demo: null, // Supabase database paused (free plan allows 2 active projects)
       caseStudy: {
         problem: "It's hard to stay consistent when your daily learning isn't visible to anyone, including you.",
         approach: [
@@ -609,7 +611,7 @@ export const data = {
           "The streak calculation is kept in one function with 8 edge-case tests (empty logs, gaps, duplicates).",
         ],
         result: [
-          "Live at devlog-sultanzhalifa.vercel.app.",
+          "Ran on Vercel with a Supabase database. The live demo is offline for now because the free Supabase plan keeps only 2 projects active.",
           "GitHub Actions runs typecheck, lint, and tests on every push.",
         ],
       },
@@ -808,3 +810,5 @@ export const data = {
     },
   ],
 };
+
+export const data = isId ? localize(base, idText) : base;

@@ -6,6 +6,7 @@ import { previewOf } from '../lib/preview';
 import { caseHref, rememberOrigin } from '../lib/route';
 import { matchesQuery, usesSkill, SHOW_PROJECTS_EVENT } from '../lib/projectSearch';
 import Reveal from './Reveal';
+import { t as tr, isId } from '../lib/lang';
 
 const MAX_CARD_TAGS = 5;
 
@@ -15,17 +16,17 @@ function ProjectLinks({ project, size = 'md' }) {
     <div className="project-action-links">
       {project.demo && (
         <a href={project.demo} target="_blank" rel="noreferrer" className="btn btn-primary" style={{ padding: pad, fontSize: '0.78rem', gap: '6px' }}>
-          <FiExternalLink size={13} /> Live demo
+          <FiExternalLink size={13} /> {tr('Live demo', 'Demo live')}
         </a>
       )}
       {project.github && (
         <a href={project.github} target="_blank" rel="noreferrer" className="btn btn-ghost" style={{ padding: pad, fontSize: '0.78rem', gap: '6px' }}>
-          <FiGithub size={13} /> Source
+          <FiGithub size={13} /> {tr('Source', 'Kode')}
         </a>
       )}
       {project.caseStudy && (
         <a href={caseHref(project)} onClick={rememberOrigin} className="btn btn-ghost" style={{ padding: pad, fontSize: '0.78rem', gap: '6px' }}>
-          <FiLayers size={13} /> Case study
+          <FiLayers size={13} /> {tr('Case study', 'Studi kasus')}
         </a>
       )}
     </div>
@@ -48,7 +49,7 @@ function Preview({ project, className, allowHighlight = false }) {
   const img = (
     <img
       src={src}
-      alt={`Screenshot of ${project.title}: ${project.subtitle}`}
+      alt={tr(`Screenshot of ${project.title}: ${project.subtitle}`, `Tangkapan layar ${project.title}: ${project.subtitle}`)}
       loading="lazy"
       width="1000"
       height="625"
@@ -59,14 +60,14 @@ function Preview({ project, className, allowHighlight = false }) {
   // Clicking the screenshot opens the case study when there is one, otherwise the live demo.
   if (project.caseStudy) {
     return (
-      <a href={caseHref(project)} onClick={rememberOrigin} className={`project-preview-frame ${className || ''}`} aria-label={`Open the ${project.title} case study`}>
+      <a href={caseHref(project)} onClick={rememberOrigin} className={`project-preview-frame ${className || ''}`} aria-label={tr(`Open the ${project.title} case study`, `Buka studi kasus ${project.title}`)}>
         {img}
       </a>
     );
   }
   if (project.demo) {
     return (
-      <a href={project.demo} target="_blank" rel="noreferrer" className={`project-preview-frame ${className || ''}`} aria-label={`Open the ${project.title} live demo`}>
+      <a href={project.demo} target="_blank" rel="noreferrer" className={`project-preview-frame ${className || ''}`} aria-label={tr(`Open the ${project.title} live demo`, `Buka demo live ${project.title}`)}>
         {img}
       </a>
     );
@@ -94,7 +95,7 @@ function FeaturedCard({ project, index, lead }) {
         <p className="project-summary">{project.summary}</p>
         {project.result && (
           <p className="project-result">
-            <span className="project-result-label">Result</span>
+            <span className="project-result-label">{tr('Result', 'Hasil')}</span>
             {project.result}
           </p>
         )}
@@ -160,7 +161,7 @@ function ProjectRow({ project, index }) {
                 <p className="project-summary">{project.summary}</p>
                 {project.result && (
                   <p className="project-result">
-                    <span className="project-result-label">Result</span>
+                    <span className="project-result-label">{tr('Result', 'Hasil')}</span>
                     {project.result}
                   </p>
                 )}
@@ -177,10 +178,10 @@ function ProjectRow({ project, index }) {
 }
 
 const CATEGORIES = [
-  { id: 'All', label: 'All', match: () => true },
+  { id: 'All', label: tr('All', 'Semua'), match: () => true },
   { id: 'AI & Vision', label: 'AI & Vision', match: (p) => Boolean(p.ai) },
   { id: 'Web & Full-Stack', label: 'Web & Full-Stack', match: (p) => p.tech.some(t => /Next\.js|React|Node\.js|Express|FastAPI|HTML|Vite/i.test(t)) },
-  { id: 'Mobile', label: 'Mobile Apps', match: (p) => p.tech.some(t => /Kotlin|Flutter|Android|Dart|Swift/i.test(t)) },
+  { id: 'Mobile', label: tr('Mobile Apps', 'Aplikasi Mobile'), match: (p) => p.tech.some(t => /Kotlin|Flutter|Android|Dart|Swift/i.test(t)) },
   { id: 'TypeScript', label: 'TypeScript', match: (p) => p.tech.some(t => /TypeScript/i.test(t)) },
   { id: 'Python', label: 'Python', match: (p) => p.tech.some(t => /Python/i.test(t)) },
 ];
@@ -205,17 +206,17 @@ export default function Projects() {
   const filtering = filter !== 'All' || query !== '' || skill !== null;
 
   return (
-    <section id="projects" aria-label="Projects" className="section" style={{ zIndex: 1, position: 'relative' }}>
+    <section id="projects" aria-label={tr('Projects', 'Proyek')} className="section" style={{ zIndex: 1, position: 'relative' }}>
       <div className="container">
         <Reveal>
-          <h2 className="section-title">Projects</h2>
-          <p className="section-sub">I build these on my own, with AI coding tools along the way. Where a project had a team, its case study says so.</p>
+          <h2 className="section-title">{tr('Projects', 'Proyek')}</h2>
+          <p className="section-sub">{tr('I build these on my own, with AI coding tools along the way. Where a project had a team, its case study says so.', 'Saya membangun semua ini sendiri, dibantu tools AI untuk coding. Kalau sebuah proyek dikerjakan bareng tim, studi kasusnya menyebutkan itu.')}</p>
         </Reveal>
 
         {/* Filters + search apply to both the cards and the list */}
         <Reveal delay={0.1}
           className="projects-toolbar">
-          <div className="projects-filter-track" role="group" aria-label="Filter projects">
+          <div className="projects-filter-track" role="group" aria-label={tr('Filter projects', 'Filter proyek')}>
             {CATEGORIES.map(({ id, label, match }) => {
               const count = data.projects.filter(match).length;
               const isSelected = filter === id;
@@ -238,14 +239,14 @@ export default function Projects() {
             <FiSearch size={13} style={{ color: '#808080', flexShrink: 0 }} aria-hidden="true" />
             <input
               type="search"
-              placeholder="Search tech, title, or keywords…"
+              placeholder={tr('Search tech, title, or keywords…', 'Cari teknologi, judul, atau kata kunci…')}
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               className="projects-search-input"
-              aria-label="Search projects by technology, keyword, or title"
+              aria-label={tr('Search projects by technology, keyword, or title', 'Cari proyek berdasarkan teknologi, kata kunci, atau judul')}
             />
             {searchQuery && (
-              <button type="button" onClick={() => setSearchQuery('')} className="projects-search-clear-btn" aria-label="Clear search">
+              <button type="button" onClick={() => setSearchQuery('')} className="projects-search-clear-btn" aria-label={tr('Clear search', 'Hapus pencarian')}>
                 <FiX size={12} />
               </button>
             )}
@@ -254,24 +255,24 @@ export default function Projects() {
 
         {skill && (
           <div className="projects-skill-active">
-            <span>Projects that use <strong>{skill}</strong></span>
-            <button type="button" onClick={() => setSkill(null)} className="projects-search-clear-btn" aria-label={`Stop showing only ${skill} projects`}>
+            <span>{tr('Projects that use', 'Proyek yang memakai')} <strong>{skill}</strong></span>
+            <button type="button" onClick={() => setSkill(null)} className="projects-search-clear-btn" aria-label={tr(`Stop showing only ${skill} projects`, `Tampilkan lagi semua proyek, bukan hanya ${skill}`)}>
               <FiX size={12} />
             </button>
           </div>
         )}
 
         <p className="sr-only" aria-live="polite">
-          {filtering ? `${visible.length} project${visible.length === 1 ? '' : 's'} shown` : ''}
+          {filtering ? (isId ? `${visible.length} proyek ditampilkan` : `${visible.length} project${visible.length === 1 ? '' : 's'} shown`) : ''}
         </p>
 
         {visible.length === 0 && (
           <div style={{ padding: '48px 0', textAlign: 'center', borderTop: '1px solid #212121' }}>
             <p style={{ color: '#a0a0a0', fontFamily: 'var(--font-mono)', fontSize: '0.82rem', marginBottom: '12px' }}>
-              No projects match that filter.
+              {tr('No projects match that filter.', 'Tidak ada proyek yang cocok dengan filter itu.')}
             </p>
             <button type="button" onClick={() => { setFilter('All'); setSearchQuery(''); setSkill(null); }} className="btn btn-ghost" style={{ padding: '6px 14px', fontSize: '0.78rem' }}>
-              Reset filters and search
+              {tr('Reset filters and search', 'Reset filter dan pencarian')}
             </button>
           </div>
         )}
@@ -293,7 +294,7 @@ export default function Projects() {
           <div style={{ marginTop: featured.length > 0 ? 'clamp(40px, 6vw, 64px)' : 0 }}>
             {featured.length > 0 && (
               <div className="projects-subhead">
-                <span>More projects</span>
+                <span>{tr('More projects', 'Proyek lainnya')}</span>
                 <span className="projects-subhead-line" />
               </div>
             )}

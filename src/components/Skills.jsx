@@ -1,8 +1,9 @@
 import { data } from '../data';
 import Reveal from './Reveal';
+import { t, isId } from '../lib/lang';
 import { projectsUsing, showProjectsFor } from '../lib/projectSearch';
 
-const groups = [...data.skills, { category: 'Languages', items: data.languages, plain: true }];
+const groups = [...data.skills, { category: t('Languages', 'Bahasa'), items: data.languages, plain: true }];
 
 function SkillChip({ item, plain }) {
   const used = plain ? [] : projectsUsing(item);
@@ -12,8 +13,8 @@ function SkillChip({ item, plain }) {
       type="button"
       className="tag skill-link"
       onClick={() => showProjectsFor(item)}
-      title={`Used in ${used.map(p => p.title).join(', ')}`}
-      aria-label={`${item}: show the ${used.length} project${used.length === 1 ? '' : 's'} that use it`}
+      title={t('Used in ', 'Dipakai di ') + used.map(p => p.title).join(', ')}
+      aria-label={isId ? `${item}: tampilkan ${used.length} proyek yang memakainya` : `${item}: show the ${used.length} project${used.length === 1 ? '' : 's'} that use it`}
     >
       {item}<span className="skill-link-count" aria-hidden="true">{used.length}</span>
     </button>
@@ -22,11 +23,11 @@ function SkillChip({ item, plain }) {
 
 export default function Skills() {
   return (
-    <section id="skills" aria-label="Skills" className="section" style={{ zIndex: 1, position: 'relative' }}>
+    <section id="skills" aria-label={t('Skills', 'Keahlian')} className="section" style={{ zIndex: 1, position: 'relative' }}>
       <div className="container">
         <Reveal>
-          <h2 className="section-title">Skills</h2>
-          <p className="section-sub">The number is how many projects above use it. Click one to see them.</p>
+          <h2 className="section-title">{t('Skills', 'Keahlian')}</h2>
+          <p className="section-sub">{t('The number is how many projects above use it. Click one to see them.', 'Angkanya adalah jumlah proyek di atas yang memakainya. Klik untuk melihat proyeknya.')}</p>
         </Reveal>
 
         <div className="skills-grid">
