@@ -1,7 +1,8 @@
 // Indonesian text for the /id/ page. localize() lays it over the English data in data.js:
 // objects merge key by key, `projects` matches by id, and other arrays are replaced whole.
-// Whatever is left out here (case studies, certificate names, tech names) stays in English.
+// Case studies are in data.id.cases.js. Whatever is left out (certificate names, tech names) stays in English.
 import { internshipOver } from './lib/internship.js';
+import { idCases } from './data.id.cases.js';
 
 const MONTHS = { May: 'Mei', Aug: 'Agu', Oct: 'Okt', Dec: 'Des' };
 
@@ -232,3 +233,7 @@ export const idText = {
     },
   },
 };
+
+for (const [id, caseStudy] of Object.entries(idCases)) {
+  idText.projects[id] = { ...idText.projects[id], caseStudy };
+}

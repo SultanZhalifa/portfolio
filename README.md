@@ -43,7 +43,7 @@ The resume is `public/Sultan_CV.pdf` (English) and `public/Sultan_CV_ID.pdf` (In
 
 ## Indonesian page
 
-The site has an Indonesian copy at `/id/`, with an **EN / ID** switch in the navbar that keeps the open section or case study. English in `src/data.js` is the source; `src/data.id.js` holds the Indonesian text and is laid over it (projects match by `id`, other lists by position). Anything left out there, such as the case studies, stays in English, and an Indonesian case study page says so. Month names and "Present" in `period` and `date` are translated by themselves. Interface text in components uses `t('English', 'Indonesia')` from `src/lib/lang.js`. When you change text in `data.js`, change it in `data.id.js` too.
+The site has an Indonesian copy at `/id/`, with an **EN / ID** switch in the navbar that keeps the open section or case study. English in `src/data.js` is the source; `src/data.id.js` holds the Indonesian text and is laid over it (projects match by `id`, other lists by position). Case studies are translated in `src/data.id.cases.js`. Anything left out, such as certificate and tech names, stays in English. Month names and "Present" in `period` and `date` are translated by themselves. Interface text in components uses `t('English', 'Indonesia')` from `src/lib/lang.js`. When you change text in `data.js`, change it in `data.id.js` or `data.id.cases.js` too.
 
 ## Prerendering
 

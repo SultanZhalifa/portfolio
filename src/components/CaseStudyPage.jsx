@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { FiArrowLeft, FiArrowRight, FiGithub, FiExternalLink, FiLink, FiCheck } from 'react-icons/fi';
 import { previewOf } from '../lib/preview';
 import { caseHref, caseProjects, leaveCase, replaceWith, shareUrl } from '../lib/route';
-import { t as tr, isId } from '../lib/lang';
+import { t as tr } from '../lib/lang';
 
 function Bullets({ items }) {
   return (
@@ -41,7 +41,7 @@ function Decisions({ items }) {
 function MetricsTable({ metrics }) {
   return (
     <div>
-      <div className="cs-table-wrap">
+      <div className="cs-table-wrap" tabIndex={0} role="region" aria-label={metrics.caption}>
         <table className="cs-metrics">
           <caption className="sr-only">{metrics.caption}</caption>
           <thead>
@@ -215,16 +215,13 @@ export default function CaseStudyPage({ project }) {
           </nav>
 
           <div>
-            {isId && (
-              <p className="cs-lang-note">Studi kasus ini baru tersedia dalam bahasa Inggris.</p>
-            )}
             {items.map(({ id, label }, i) => (
               <section key={id} id={`cs-${id}`} aria-labelledby={`cs-h-${id}`} className="cs-section">
                 <div className="cs-section-head">
                   <span aria-hidden="true" className="cs-index">{String(i + 1).padStart(2, '0')}</span>
                   <h2 id={`cs-h-${id}`}>{label}</h2>
                 </div>
-                <div lang={isId ? 'en' : undefined}>{body[id]}</div>
+                {body[id]}
               </section>
             ))}
 
@@ -258,10 +255,6 @@ export default function CaseStudyPage({ project }) {
           transition: color 0.2s ease;
         }
         .cs-back:hover { color: #ededed; }
-        .cs-lang-note {
-          font: 0.82rem/1.6 var(--font-mono); color: #8a8a8a;
-          border-left: 2px solid #2b2b2b; padding: 2px 0 2px 12px; margin: 0 0 28px;
-        }
         .cs-back:focus-visible, .cs-toc button:focus-visible { outline: 2px solid #ededed; outline-offset: 4px; border-radius: 4px; }
 
         .cs-eyebrow {
