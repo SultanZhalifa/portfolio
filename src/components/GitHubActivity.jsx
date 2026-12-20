@@ -1,6 +1,7 @@
 import { FiGithub, FiArrowUpRight } from 'react-icons/fi';
 import Reveal from './Reveal';
 import { data } from '../data';
+import { isId } from '../lib/lang';
 
 // A plain pointer to the code. It used to list "recently updated" repos from the GitHub API,
 // but bulk Dependabot pushes made every repo look updated "today", which said nothing.
@@ -14,8 +15,9 @@ export default function GitHubActivity() {
         <FiGithub size={14} aria-hidden="true" /> github.com/SultanZhalifa <FiArrowUpRight size={12} aria-hidden="true" />
       </a>
       <p className="gh-note-text">
-        Source for {withSource.length} of these {data.projects.length} projects is public, each linked from its card.
-        {privateCount > 0 && ` The other ${privateCount} are in private repos.`}
+        {isId
+          ? `Kode ${withSource.length} dari ${data.projects.length} proyek ini terbuka untuk umum, dan link-nya ada di masing-masing kartu.${privateCount > 0 ? ` ${privateCount} lainnya ada di repo private.` : ''}`
+          : `Source for ${withSource.length} of these ${data.projects.length} projects is public, each linked from its card.${privateCount > 0 ? ` The other ${privateCount} are in private repos.` : ''}`}
       </p>
 
       <style>{`

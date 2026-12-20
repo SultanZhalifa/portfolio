@@ -1,5 +1,6 @@
 import { FiGithub, FiLinkedin, FiMail, FiArrowRight, FiFileText } from 'react-icons/fi';
 import { data } from '../data';
+import { t, isId } from '../lib/lang';
 
 // Short facts under the hero, from data.glance.
 function GlanceItem({ label, value, detail }) {
@@ -36,7 +37,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      aria-label="Introduction and Overview"
+      aria-label={t('Introduction', 'Perkenalan')}
       style={{
         minHeight: '100vh',
         display: 'flex',
@@ -110,19 +111,19 @@ export default function Hero() {
             {/* Action Buttons & Social Links */}
             <div className="hero-actions hero-rise" style={{ '--d': '0.2s', '--rise': '12px' }}>
               <a href="#projects" className="btn btn-primary" id="hero-view-projects-btn">
-                <span>View Projects</span> <FiArrowRight size={13} />
+                <span>{t('View Projects', 'Lihat Proyek')}</span> <FiArrowRight size={13} />
               </a>
               <a
-                href="/Sultan_CV.pdf"
+                href={isId ? '/Sultan_CV_ID.pdf' : '/Sultan_CV.pdf'}
                 target="_blank"
                 rel="noreferrer"
                 className="btn btn-ghost"
                 id="hero-download-cv-btn"
               >
-                <FiFileText size={13} /> <span>Resume (CV)</span>
+                <FiFileText size={13} /> <span>{t('Resume (CV)', 'CV')}</span>
               </a>
               <a href="#contact" className="btn btn-ghost" id="hero-contact-btn">
-                <span>Get in Touch</span>
+                <span>{t('Get in Touch', 'Hubungi Saya')}</span>
               </a>
 
               <div className="hero-social-divider" />
@@ -140,7 +141,7 @@ export default function Hero() {
                     rel="noreferrer"
                     id={`hero-${label.toLowerCase()}-link`}
                     title={label}
-                    aria-label={`Visit Sultan's ${label}`}
+                    aria-label={t(`Visit Sultan's ${label}`, `Buka ${label} Sultan`)}
                     className="icon-box"
                     style={{ textDecoration: 'none' }}
                   >

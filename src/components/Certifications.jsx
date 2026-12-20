@@ -1,13 +1,14 @@
 import { FiArrowUpRight } from 'react-icons/fi';
 import Reveal from './Reveal';
 import { data } from '../data';
+import { t } from '../lib/lang';
 
 export default function Certifications() {
 
   return (
     <section
       id="certifications"
-      aria-label="Certifications"
+      aria-label={t('Certifications', 'Sertifikat')}
       className="section"
       style={{
         borderTop: '1px solid #212121',
@@ -20,8 +21,8 @@ export default function Certifications() {
       <div className="container">
         {/* Section Header */}
         <Reveal>
-          <h2 className="section-title">Certifications</h2>
-          <p className="section-sub">Courses and certificates I have finished.</p>
+          <h2 className="section-title">{t('Certifications', 'Sertifikat')}</h2>
+          <p className="section-sub">{t('Courses and certificates I have finished.', 'Kursus dan sertifikat yang sudah saya selesaikan.')}</p>
         </Reveal>
 
         {/* Credentials Table / List */}
@@ -60,7 +61,7 @@ export default function Certifications() {
                   return (
                     <li key={name} className="cert-item">
                       {url ? (
-                        <a href={url} target="_blank" rel="noreferrer" className="cert-link" aria-label={`${name}: verify the certificate`}>
+                        <a href={url} target="_blank" rel="noreferrer" className="cert-link" aria-label={t(`${name}: verify the certificate`, `${name}: cek keaslian sertifikat`)}>
                           {name} <FiArrowUpRight size={11} aria-hidden="true" />
                         </a>
                       ) : name}

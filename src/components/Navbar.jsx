@@ -3,6 +3,8 @@ import { FiMenu, FiX, FiGithub } from 'react-icons/fi';
 import { data } from '../data';
 import { sections, useActiveSection } from '../hooks/useActiveSection';
 import { useCaseStudy } from '../lib/route';
+import { t } from '../lib/lang';
+import LangSwitch from './LangSwitch';
 
 const links = sections.map(({ id, label }) => ({ label, href: `#${id}`, id }));
 
@@ -40,7 +42,7 @@ export default function Navbar() {
   return (
     <nav
       id="navbar"
-      aria-label="Main Navigation"
+      aria-label={t('Main navigation', 'Navigasi utama')}
       className="nav-enter"
       style={{
         position: 'fixed',
@@ -107,6 +109,9 @@ export default function Navbar() {
             );
           })}
           <li>
+            <LangSwitch />
+          </li>
+          <li>
             <a
               href={data.github}
               target="_blank"
@@ -123,10 +128,11 @@ export default function Navbar() {
 
         {/* Mobile Hamburger */}
         <div className="mobile-nav-actions">
+          <LangSwitch />
           <button
             id="mobile-menu-btn"
             onClick={() => setMenuOpen(!menuOpen)}
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-label={menuOpen ? t('Close menu', 'Tutup menu') : t('Open menu', 'Buka menu')}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu-drawer"
             className="mobile-menu-btn"
@@ -213,7 +219,24 @@ export default function Navbar() {
         }
         .mobile-nav-actions {
           display: none;
+          align-items: center;
+          gap: 10px;
         }
+        .lang-switch {
+          font-family: var(--font-mono);
+          font-size: 0.78rem;
+          letter-spacing: 0.04em;
+          color: #8a8a8a;
+          text-decoration: none;
+          padding: 6px 4px;
+          display: inline-flex;
+          gap: 4px;
+          transition: color 0.2s;
+        }
+        .lang-switch .is-current { color: #ededed; }
+        @media (max-width: 768px) { .lang-switch { min-height: 40px; align-items: center; padding: 0 6px; } }
+        .lang-switch-sep { color: #555; }
+        .lang-switch:hover { color: #bdbdbd; }
         .mobile-menu-btn {
           background: #121212;
           border: 1px solid #2b2b2b;

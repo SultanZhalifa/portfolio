@@ -12,6 +12,7 @@ import SideNav        from './components/SideNav';
 import BackToTop      from './components/BackToTop';
 import CaseStudyPage  from './components/CaseStudyPage';
 import { useCaseStudy, savedOrigin } from './lib/route';
+import { t } from './lib/lang';
 
 const siteTitle = typeof document !== 'undefined' ? document.title : '';
 
@@ -39,7 +40,7 @@ export default function App() {
         className="skip-link"
         onClick={(e) => { e.preventDefault(); document.getElementById('main-content')?.focus(); }}
       >
-        Skip to content
+        {t('Skip to content', 'Langsung ke konten')}
       </a>
       {!project && <SideNav />}
       <BackToTop />

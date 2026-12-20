@@ -1,6 +1,7 @@
 import Reveal from './Reveal';
 import { FiBriefcase, FiBook, FiUsers, FiExternalLink } from 'react-icons/fi';
 import { data } from '../data';
+import { t } from '../lib/lang';
 
 function TimelineItem({ item, index, type, isLast }) {
   const Icon = type === 'work' ? FiBriefcase : FiBook;
@@ -119,7 +120,7 @@ export default function Experience() {
   return (
     <section
       id="experience"
-      aria-label="Experience and Education Background"
+      aria-label={t('Experience and education', 'Pengalaman dan pendidikan')}
       className="section"
       style={{
         borderTop: '1px solid #212121',
@@ -131,8 +132,8 @@ export default function Experience() {
     >
       <div className="container">
         <Reveal>
-          <h2 className="section-title">Experience & Education</h2>
-          <p className="section-sub">An internship at Kementerian PANRB, freelance work since 2025, and Informatics at President University.</p>
+          <h2 className="section-title">{t('Experience & Education', 'Pengalaman & Pendidikan')}</h2>
+          <p className="section-sub">{t('An internship at Kementerian PANRB, freelance work since 2025, and Informatics at President University.', 'Magang di Kementerian PANRB, kerja freelance sejak 2025, dan kuliah Informatika di President University.')}</p>
                   </Reveal>
 
         <div className="exp-grid">
@@ -148,7 +149,7 @@ export default function Experience() {
                 textTransform: 'uppercase',
                 fontWeight: 600,
               }}>
-                Work Experience
+                {t('Work Experience', 'Pengalaman Kerja')}
               </span>
               <div style={{ flex: 1, height: '1px', background: '#212121' }} />
             </div>
@@ -175,7 +176,7 @@ export default function Experience() {
                 textTransform: 'uppercase',
                 fontWeight: 600,
               }}>
-                Education
+                {t('Education', 'Pendidikan')}
               </span>
               <div style={{ flex: 1, height: '1px', background: '#212121' }} />
             </div>
@@ -204,7 +205,7 @@ export default function Experience() {
                 textTransform: 'uppercase',
                 fontWeight: 600,
               }}>
-                Organizations & Activities
+                {t('Organizations & Activities', 'Organisasi & Kegiatan')}
               </span>
               <div style={{ flex: 1, height: '1px', background: '#212121' }} />
             </div>

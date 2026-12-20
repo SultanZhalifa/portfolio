@@ -1,13 +1,14 @@
 import { useState, useEffect } from 'react';
+import { t } from '../lib/lang';
 
 // Single source of truth for page sections — used by Navbar and SideNav.
 export const sections = [
-  { id: 'hero',           label: 'About'          },
-  { id: 'projects',       label: 'Projects'       },
-  { id: 'experience',     label: 'Experience'     },
-  { id: 'skills',         label: 'Skills'         },
-  { id: 'certifications', label: 'Certifications' },
-  { id: 'contact',        label: 'Contact'        },
+  { id: 'hero',           label: t('About', 'Tentang')            },
+  { id: 'projects',       label: t('Projects', 'Proyek')          },
+  { id: 'experience',     label: t('Experience', 'Pengalaman')    },
+  { id: 'skills',         label: t('Skills', 'Keahlian')          },
+  { id: 'certifications', label: t('Certifications', 'Sertifikat') },
+  { id: 'contact',        label: t('Contact', 'Kontak')           },
 ];
 
 export function useActiveSection(threshold = 0.3) {

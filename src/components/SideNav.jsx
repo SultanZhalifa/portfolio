@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { sections, useActiveSection } from '../hooks/useActiveSection';
+import { t } from '../lib/lang';
 
 export default function SideNav() {
   const [visible, setVisible] = useState(false);
@@ -23,7 +24,7 @@ export default function SideNav() {
 
   return (
     <nav
-      aria-label="Section Quick Navigation"
+      aria-label={t('Section navigation', 'Navigasi bagian')}
       style={{
         position: 'fixed',
         right: '28px',
@@ -72,7 +73,7 @@ export default function SideNav() {
             <a
               href={`#${id}`}
               title={label}
-              aria-label={`Jump to ${label} section`}
+              aria-label={t(`Jump to ${label}`, `Ke bagian ${label}`)}
               aria-current={isActive ? 'true' : undefined}
               style={{
                 width: isActive ? '9px' : '5px',
