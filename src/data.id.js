@@ -43,7 +43,7 @@ export const idText = {
   subtitle: internshipOver ? 'Full-Stack & AI Developer' : 'Magang Software Engineer · Full-Stack & AI Developer',
   availability: 'Terbuka untuk part-time & remote',
   summary:
-    'Saya membuat aplikasi web, mobile, dan AI dari perencanaan sampai rilis, sebagian besar sendiri. Yang terbaru: pendeteksi hama gudang yang terpilih di AI challenge Kawan Lama Group, pengecek hoaks open source dengan sekitar 200 tes otomatis, sebelas game browser (enam bisa dimainkan online), dan habit tracker untuk iPhone dan Mac.',
+    'Saya membuat aplikasi web, mobile, dan AI dari perencanaan sampai rilis, sebagian besar sendiri. Yang terbaru: pendeteksi hama gudang untuk AI challenge Kawan Lama Group, pengecek hoaks open source dengan sekitar 200 tes otomatis, sebelas game browser (enam bisa dimainkan online), dan habit tracker untuk iPhone dan Mac.',
 
   glance: [
     internshipOver
@@ -81,7 +81,7 @@ export const idText = {
       role: 'Dikerjakan sendiri (dibantu AI)',
       summary:
         'Deteksi hama gudang dengan model YOLO11 yang saya latih sendiri. Notifikasi masuk lewat WebSocket dalam waktu kurang dari 1 detik, rekaman gelap diperjelas dengan CLAHE, dan ada asisten RAG berbasis Gemini.',
-      result: 'Proyek terpilih di AI Open Innovation Challenge 2026 (PT Kawan Lama Group).',
+      result: 'Dibuat untuk AI Open Innovation Challenge 2026 (PT Kawan Lama Group), kategori Logistik.',
     },
     14: {
       subtitle: 'Mini Game dengan Leaderboard Mingguan',
