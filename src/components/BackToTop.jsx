@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { FiArrowUp } from 'react-icons/fi';
+import { t } from '../lib/lang';
 
 export default function BackToTop() {
   const [visible, setVisible] = useState(false);
@@ -23,8 +24,8 @@ export default function BackToTop() {
     <button
       id="back-to-top-btn"
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-      title="Back to top"
-      aria-label="Scroll back to top of page"
+      title={t('Back to top', 'Kembali ke atas')}
+      aria-label={t('Scroll back to top of page', 'Gulir kembali ke atas halaman')}
       style={{
         position: 'fixed',
         bottom: 'max(20px, env(safe-area-inset-bottom, 20px))',

@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { FiArrowLeft, FiArrowRight, FiGithub, FiExternalLink, FiLink, FiCheck } from 'react-icons/fi';
 import { previewOf } from '../lib/preview';
 import { caseHref, caseProjects, leaveCase, replaceWith, shareUrl } from '../lib/route';
+import { t as tr } from '../lib/lang';
 
 function Bullets({ items }) {
   return (
@@ -40,7 +41,7 @@ function Decisions({ items }) {
 function MetricsTable({ metrics }) {
   return (
     <div>
-      <div className="cs-table-wrap">
+      <div className="cs-table-wrap" tabIndex={0} role="region" aria-label={metrics.caption}>
         <table className="cs-metrics">
           <caption className="sr-only">{metrics.caption}</caption>
           <thead>
@@ -64,13 +65,13 @@ function MetricsTable({ metrics }) {
 
 // Only the blocks a project actually has are shown, so shorter case studies stay short.
 function outlineOf(cs) {
-  const list = [{ id: 'problem', label: 'The Problem' }];
-  if (cs.flow) list.push({ id: 'how-it-works', label: 'How It Works' });
-  else if (cs.approach) list.push({ id: 'what-i-built', label: 'What I Built' });
-  if (cs.decisions) list.push({ id: 'decisions', label: 'Decisions' });
-  if (cs.metrics) list.push({ id: 'model-results', label: 'Model Results' });
-  list.push({ id: 'results', label: 'Results' });
-  if (cs.limits) list.push({ id: 'known-limits', label: 'Known Limits' });
+  const list = [{ id: 'problem', label: tr('The Problem', 'Masalahnya') }];
+  if (cs.flow) list.push({ id: 'how-it-works', label: tr('How It Works', 'Cara Kerjanya') });
+  else if (cs.approach) list.push({ id: 'what-i-built', label: tr('What I Built', 'Yang Saya Bangun') });
+  if (cs.decisions) list.push({ id: 'decisions', label: tr('Decisions', 'Keputusan') });
+  if (cs.metrics) list.push({ id: 'model-results', label: tr('Model Results', 'Hasil Model') });
+  list.push({ id: 'results', label: tr('Results', 'Hasil') });
+  if (cs.limits) list.push({ id: 'known-limits', label: tr('Known Limits', 'Keterbatasan') });
   return list;
 }
 
@@ -111,8 +112,8 @@ export default function CaseStudyPage({ project }) {
   const index = caseProjects.findIndex((p) => p.id === project.id);
   const neighbours = caseProjects.length > 2
     ? [
-        { label: 'Previous', project: caseProjects[(index - 1 + caseProjects.length) % caseProjects.length] },
-        { label: 'Next', project: caseProjects[(index + 1) % caseProjects.length] },
+        { dir: 'prev', label: tr('Previous', 'Sebelumnya'), project: caseProjects[(index - 1 + caseProjects.length) % caseProjects.length] },
+        { dir: 'next', label: tr('Next', 'Berikutnya'), project: caseProjects[(index + 1) % caseProjects.length] },
       ]
     : [];
 
@@ -151,7 +152,7 @@ export default function CaseStudyPage({ project }) {
     <article className="cs-page" aria-labelledby="cs-title">
       <div className="container">
         <button type="button" className="cs-back" onClick={leaveCase}>
-          <FiArrowLeft size={14} aria-hidden="true" /> All projects
+          <FiArrowLeft size={14} aria-hidden="true" /> {tr('All projects', 'Semua proyek')}
         </button>
 
         <header>
@@ -160,9 +161,9 @@ export default function CaseStudyPage({ project }) {
           <p className="cs-subtitle">{project.subtitle}</p>
 
           <dl className="cs-facts">
-            <Fact label="Role">{project.role}</Fact>
-            <Fact label="Team">{cs.team}</Fact>
-            <Fact label="Period">{project.period}</Fact>
+            <Fact label={tr('Role', 'Peran')}>{project.role}</Fact>
+            <Fact label={tr('Team', 'Tim')}>{cs.team}</Fact>
+            <Fact label={tr('Period', 'Periode')}>{project.period}</Fact>
           </dl>
 
           <div className="cs-tags">
@@ -172,17 +173,17 @@ export default function CaseStudyPage({ project }) {
           <div className="cs-actions">
             {project.demo && (
               <a href={project.demo} target="_blank" rel="noreferrer" className="btn btn-primary">
-                <FiExternalLink size={14} /> Live demo
+                <FiExternalLink size={14} /> {tr('Live demo', 'Demo live')}
               </a>
             )}
             {project.github && (
               <a href={project.github} target="_blank" rel="noreferrer" className="btn btn-ghost">
-                <FiGithub size={14} /> Source code
+                <FiGithub size={14} /> {tr('Source code', 'Kode sumber')}
               </a>
             )}
             <button type="button" onClick={copyLink} className="btn btn-ghost" aria-live="polite">
               {copy === 'done' ? <FiCheck size={14} /> : <FiLink size={14} />}
-              {copy === 'done' ? 'Link copied' : copy === 'failed' ? "Couldn't copy" : 'Copy link'}
+              {copy === 'done' ? tr('Link copied', 'Link tersalin') : copy === 'failed' ? tr("Couldn't copy", 'Gagal menyalin') : tr('Copy link', 'Salin link')}
             </button>
           </div>
         </header>
@@ -191,7 +192,7 @@ export default function CaseStudyPage({ project }) {
           <figure className="cs-figure">
             <img
               src={src}
-              alt={`Screenshot of ${project.title}: ${project.subtitle}`}
+              alt={tr(`Screenshot of ${project.title}: ${project.subtitle}`, `Tangkapan layar ${project.title}: ${project.subtitle}`)}
               width="1000"
               height="625"
               onError={() => setImageOk(false)}
@@ -200,8 +201,8 @@ export default function CaseStudyPage({ project }) {
         )}
 
         <div className="cs-layout">
-          <nav className="cs-toc" aria-label="On this page">
-            <p className="cs-toc-title">On this page</p>
+          <nav className="cs-toc" aria-label={tr('On this page', 'Di halaman ini')}>
+            <p className="cs-toc-title">{tr('On this page', 'Di halaman ini')}</p>
             <ol>
               {items.map(({ id, label }) => (
                 <li key={id}>
@@ -225,13 +226,13 @@ export default function CaseStudyPage({ project }) {
             ))}
 
             {neighbours.length > 0 && (
-              <nav className="cs-more" aria-label="More case studies">
-                {neighbours.map(({ label, project: p }) => (
-                  <a key={label} href={caseHref(p)} onClick={replaceWith(caseHref(p))}>
+              <nav className="cs-more" aria-label={tr('More case studies', 'Studi kasus lainnya')}>
+                {neighbours.map(({ dir, label, project: p }) => (
+                  <a key={dir} href={caseHref(p)} onClick={replaceWith(caseHref(p))}>
                     <span className="cs-more-label">
-                      {label === 'Previous' && <FiArrowLeft size={12} aria-hidden="true" />}
+                      {dir === 'prev' && <FiArrowLeft size={12} aria-hidden="true" />}
                       {label}
-                      {label === 'Next' && <FiArrowRight size={12} aria-hidden="true" />}
+                      {dir === 'next' && <FiArrowRight size={12} aria-hidden="true" />}
                     </span>
                     <span className="cs-more-title">{p.title}</span>
                     <span className="cs-more-sub">{p.subtitle}</span>
@@ -257,7 +258,7 @@ export default function CaseStudyPage({ project }) {
         .cs-back:focus-visible, .cs-toc button:focus-visible { outline: 2px solid #ededed; outline-offset: 4px; border-radius: 4px; }
 
         .cs-eyebrow {
-          font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.14em;
+          font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.14em;
           text-transform: uppercase; color: #808080; margin-bottom: 16px;
         }
         .cs-title {
@@ -269,7 +270,7 @@ export default function CaseStudyPage({ project }) {
 
         .cs-facts { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 0 0 24px; }
         .cs-facts dt {
-          font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+          font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.12em;
           text-transform: uppercase; color: #808080; margin-bottom: 4px;
         }
         .cs-facts dd { margin: 0; color: #e6e6e6; font-size: 0.92rem; }
@@ -286,7 +287,7 @@ export default function CaseStudyPage({ project }) {
         .cs-layout { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: clamp(40px, 6vw, 72px); }
         .cs-toc { display: none; }
         .cs-toc-title {
-          font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em;
+          font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.12em;
           text-transform: uppercase; color: #808080; margin-bottom: 14px;
         }
         .cs-toc ol { list-style: none; margin: 0; padding: 0; }
@@ -304,7 +305,7 @@ export default function CaseStudyPage({ project }) {
 
         .cs-section { padding-top: 28px; margin-bottom: clamp(36px, 5vw, 56px); border-top: 1px solid #212121; scroll-margin-top: 88px; }
         .cs-section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 18px; }
-        .cs-index { font-family: var(--font-mono); font-size: 0.72rem; color: #808080; }
+        .cs-index { font-family: var(--font-mono); font-size: 0.78rem; color: #808080; }
         .cs-section h2 { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; color: #ededed; }
 
         .cs-text { font-size: 0.98rem; line-height: 1.85; color: #b4b4b4; max-width: 68ch; }
@@ -318,7 +319,7 @@ export default function CaseStudyPage({ project }) {
         .cs-step-num {
           flex-shrink: 0; width: 24px; height: 24px; margin-top: 2px; border-radius: 6px; border: 1px solid #323232;
           display: inline-flex; align-items: center; justify-content: center;
-          font-family: var(--font-mono); font-size: 0.72rem; color: #c4c4c4;
+          font-family: var(--font-mono); font-size: 0.78rem; color: #c4c4c4;
         }
 
         .cs-decisions { display: grid; gap: 12px; }
@@ -329,7 +330,7 @@ export default function CaseStudyPage({ project }) {
         .cs-table-wrap { overflow-x: auto; border: 1px solid #272727; border-radius: 10px; }
         .cs-metrics { width: 100%; min-width: 520px; border-collapse: collapse; font-family: var(--font-mono); font-size: 0.78rem; color: #b0b0b0; }
         .cs-metrics th, .cs-metrics td { padding: 10px 14px; border-bottom: 1px solid #232323; white-space: nowrap; }
-        .cs-metrics thead th { color: #8a8a8a; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.72rem; background: #141414; }
+        .cs-metrics thead th { color: #8a8a8a; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.78rem; background: #141414; }
         .cs-metrics tbody th { color: #ededed; font-weight: 600; }
         .cs-metrics tbody tr:last-child th, .cs-metrics tbody tr:last-child td { border-bottom: none; }
         .cs-caption { font-size: 0.76rem; color: #8a8a8a; margin-top: 10px; font-family: var(--font-mono); }
@@ -344,7 +345,7 @@ export default function CaseStudyPage({ project }) {
         .cs-more a:last-child { text-align: right; align-items: flex-end; }
         .cs-more-label {
           display: inline-flex; align-items: center; gap: 6px; margin-bottom: 6px;
-          font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: #808080;
+          font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: #808080;
         }
         .cs-more-title { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: #ededed; }
         .cs-more-sub { font-size: 0.85rem; color: #8a8a8a; }

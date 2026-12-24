@@ -1,5 +1,6 @@
 import { FiGithub, FiLinkedin, FiMail, FiArrowRight, FiFileText } from 'react-icons/fi';
 import { data } from '../data';
+import { t, isId } from '../lib/lang';
 
 // Short facts under the hero, from data.glance.
 function GlanceItem({ label, value, detail }) {
@@ -7,7 +8,7 @@ function GlanceItem({ label, value, detail }) {
     <div className="hero-stat-cell">
       <div style={{
         fontFamily: 'JetBrains Mono',
-        fontSize: '0.72rem',
+        fontSize: '0.78rem',
         color: '#888888',
         letterSpacing: '0.08em',
         textTransform: 'uppercase',
@@ -36,7 +37,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      aria-label="Introduction and Overview"
+      aria-label={t('Introduction', 'Perkenalan')}
       style={{
         minHeight: '100vh',
         display: 'flex',
@@ -103,46 +104,26 @@ export default function Hero() {
 
             {/* Role & Bio Overview */}
             <div className="hero-role-row hero-rise" style={{ '--d': '0.12s', '--rise': '14px' }}>
-              <div className="hero-role-badge">
-                <div style={{
-                  fontSize: '0.72rem', fontFamily: 'JetBrains Mono',
-                  color: '#808080', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: '4px',
-                }}>
-                  Role
-                </div>
-                <div style={{ fontSize: '0.92rem', color: '#ededed', fontWeight: 600 }}>
-                  {data.subtitle}
-                </div>
-              </div>
-              <div className="hero-role-desc">
-                <div style={{
-                  fontSize: '0.72rem', fontFamily: 'JetBrains Mono',
-                  color: '#808080', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: '4px',
-                }}>
-                  About
-                </div>
-                <p style={{ color: '#9a9a9a', fontSize: 'clamp(0.95rem, 1.2vw, 1rem)', lineHeight: 1.75 }}>
-                  {data.summary}
-                </p>
-              </div>
+              <p className="hero-role">{data.subtitle}</p>
+              <p className="hero-summary">{data.summary}</p>
             </div>
 
             {/* Action Buttons & Social Links */}
             <div className="hero-actions hero-rise" style={{ '--d': '0.2s', '--rise': '12px' }}>
               <a href="#projects" className="btn btn-primary" id="hero-view-projects-btn">
-                <span>View Projects</span> <FiArrowRight size={13} />
+                <span>{t('View Projects', 'Lihat Proyek')}</span> <FiArrowRight size={13} />
               </a>
               <a
-                href="/Sultan_CV.pdf"
+                href={isId ? '/Sultan_CV_ID.pdf' : '/Sultan_CV.pdf'}
                 target="_blank"
                 rel="noreferrer"
                 className="btn btn-ghost"
                 id="hero-download-cv-btn"
               >
-                <FiFileText size={13} /> <span>Resume (CV)</span>
+                <FiFileText size={13} /> <span>{t('Resume (CV)', 'CV')}</span>
               </a>
               <a href="#contact" className="btn btn-ghost" id="hero-contact-btn">
-                <span>Get in Touch</span>
+                <span>{t('Get in Touch', 'Hubungi Saya')}</span>
               </a>
 
               <div className="hero-social-divider" />
@@ -160,7 +141,7 @@ export default function Hero() {
                     rel="noreferrer"
                     id={`hero-${label.toLowerCase()}-link`}
                     title={label}
-                    aria-label={`Visit Sultan's ${label}`}
+                    aria-label={t(`Visit Sultan's ${label}`, `Buka ${label} Sultan`)}
                     className="icon-box"
                     style={{ textDecoration: 'none' }}
                   >
@@ -226,7 +207,7 @@ export default function Hero() {
         .hero-name { font-size: clamp(2.6rem, 6vw, 5.8rem); }
         .hero-main-grid {
           display: flex;
-          align-items: flex-start;
+          align-items: center;
           justify-content: space-between;
           gap: clamp(28px, 4.5vw, 60px);
         }
@@ -245,7 +226,7 @@ export default function Hero() {
           gap: 8px;
           padding: 6px 14px;
           border-radius: 6px;
-          font-size: 0.72rem;
+          font-size: 0.78rem;
           font-family: var(--font-mono);
           font-weight: 500;
           background: #121212;
@@ -299,14 +280,20 @@ export default function Hero() {
           display: block;
         }
         .hero-role-row {
-          display: flex;
-          align-items: flex-start;
-          gap: 32px;
-          margin-bottom: clamp(28px, 4vw, 44px);
-          flex-wrap: wrap;
+          max-width: 620px;
+          margin-bottom: clamp(28px, 4vw, 40px);
         }
-        .hero-role-badge { flex-shrink: 0; }
-        .hero-role-desc { flex: 1; min-width: 240px; max-width: 520px; }
+        .hero-role {
+          font-size: clamp(1.02rem, 1.4vw, 1.15rem);
+          color: #ededed;
+          font-weight: 600;
+          margin-bottom: 12px;
+        }
+        .hero-summary {
+          color: #a0a0a0;
+          font-size: clamp(0.95rem, 1.2vw, 1.02rem);
+          line-height: 1.75;
+        }
 
         .hero-actions {
           display: flex;
@@ -368,9 +355,7 @@ export default function Hero() {
           .hero-actions { gap: 10px; width: 100%; }
           .hero-actions .btn { flex: 1 1 calc(50% - 6px); }
           .hero-social-group { width: 100%; justify-content: flex-start; margin-top: 6px; }
-          .hero-role-row { gap: 16px; margin-bottom: 24px; }
-          .hero-role-badge { flex: 1 1 100%; min-width: 0; }
-          .hero-role-desc { min-width: 100%; }
+          .hero-role-row { margin-bottom: 24px; }
         }
 
         @media (max-width: 380px) {

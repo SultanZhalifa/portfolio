@@ -1,17 +1,15 @@
-import { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { FiArrowUpRight } from 'react-icons/fi';
+import Reveal from './Reveal';
 import { data } from '../data';
+import { t } from '../lib/lang';
 
 export default function Certifications() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-60px' });
 
   return (
     <section
       id="certifications"
-      aria-label="Certifications"
+      aria-label={t('Certifications', 'Sertifikat')}
       className="section"
-      ref={ref}
       style={{
         borderTop: '1px solid #212121',
         borderBottom: '1px solid #212121',
@@ -22,28 +20,17 @@ export default function Certifications() {
     >
       <div className="container">
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
-        >
-          <div className="section-eyebrow">
-            <span className="section-label">Credentials</span>
-          </div>
-          <h2 className="section-title">Certifications</h2>
-          <p className="section-sub">Courses and certificates I have completed.</p>
-        </motion.div>
+        <Reveal>
+          <h2 className="section-title">{t('Certifications', 'Sertifikat')}</h2>
+          <p className="section-sub">{t('Courses and certificates I have finished.', 'Kursus dan sertifikat yang sudah saya selesaikan.')}</p>
+        </Reveal>
 
         {/* Credentials Table / List */}
         <div style={{ borderTop: '1px solid #212121' }}>
           {data.certifications.map((cert, i) => (
-            <motion.div
+            <Reveal delay={i * 0.06}
               key={i}
-              initial={{ opacity: 0, y: 14 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.4, delay: i * 0.06 }}
-              className="cert-row"
-            >
+              className="cert-row">
               {/* Issuer + Date Column */}
               <div className="cert-left">
                 <div style={{
@@ -58,7 +45,7 @@ export default function Certifications() {
                 </div>
                 <div style={{
                   fontFamily: 'var(--font-mono)',
-                  fontSize: '0.72rem',
+                  fontSize: '0.78rem',
                   color: '#808080',
                   letterSpacing: '0.06em',
                 }}>
@@ -68,16 +55,34 @@ export default function Certifications() {
 
               {/* Items, inline so 17 certificates don't take a whole screen */}
               <ul className="cert-right">
-                {cert.items.map((item) => (
-                  <li key={item} className="cert-item">{item}</li>
-                ))}
+                {cert.items.map((item) => {
+                  // An item is a name, or { name, url } when the certificate has a public verification page.
+                  const { name, url } = typeof item === 'string' ? { name: item } : item;
+                  return (
+                    <li key={name} className="cert-item">
+                      {url ? (
+                        <a href={url} target="_blank" rel="noreferrer" className="cert-link" aria-label={t(`${name}: verify the certificate`, `${name}: cek keaslian sertifikat`)}>
+                          {name} <FiArrowUpRight size={11} aria-hidden="true" />
+                        </a>
+                      ) : name}
+                    </li>
+                  );
+                })}
               </ul>
-            </motion.div>
+            </Reveal>
           ))}
         </div>
       </div>
 
       <style>{`
+        .cert-link {
+          color: inherit;
+          text-decoration: none;
+          display: inline-flex;
+          align-items: center;
+          gap: 4px;
+        }
+        .cert-link:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
         .cert-row {
           display: flex;
           align-items: flex-start;

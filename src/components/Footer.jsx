@@ -1,5 +1,6 @@
 import { FiGithub, FiLinkedin, FiMail } from 'react-icons/fi';
 import { data } from '../data';
+import { t } from '../lib/lang';
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -7,7 +8,7 @@ export default function Footer() {
   return (
     <footer
       role="contentinfo"
-      aria-label="Site Footer"
+      aria-label={t('Site footer', 'Footer situs')}
       style={{
         borderTop: '1px solid #1e1e1e',
         background: '#0b0b0b',
@@ -43,11 +44,11 @@ export default function Footer() {
         }}>
           <span style={{
             fontFamily: 'var(--font-mono)',
-            fontSize: '0.72rem',
+            fontSize: '0.78rem',
             color: '#808080',
             letterSpacing: '0.06em',
           }}>
-            &copy; {year} Sultan Zhalifunnas Musyaffa · Built with React 19 + Framer Motion
+            &copy; {year} Sultan Zhalifunnas Musyaffa · {t('Built with React 19 and Vite', 'Dibuat dengan React 19 dan Vite')}
           </span>
 
           <div style={{ display: 'flex', gap: '8px' }}>
@@ -62,7 +63,7 @@ export default function Footer() {
                 target={label !== 'Email' ? '_blank' : undefined}
                 rel="noreferrer"
                 title={label}
-                aria-label={`Visit Sultan's ${label}`}
+                aria-label={t(`Visit Sultan's ${label}`, `Buka ${label} Sultan`)}
                 className="icon-box"
                 style={{ textDecoration: 'none', width: '36px', height: '36px' }}
               >

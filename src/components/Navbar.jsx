@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { FiMenu, FiX, FiGithub } from 'react-icons/fi';
 import { data } from '../data';
 import { sections, useActiveSection } from '../hooks/useActiveSection';
 import { useCaseStudy } from '../lib/route';
+import { t } from '../lib/lang';
+import LangSwitch from './LangSwitch';
 
 const links = sections.map(({ id, label }) => ({ label, href: `#${id}`, id }));
 
@@ -39,13 +40,10 @@ export default function Navbar() {
   }, [menuOpen]);
 
   return (
-    <motion.nav
+    <nav
       id="navbar"
-      role="navigation"
-      aria-label="Main Navigation"
-      initial={{ y: -60, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+      aria-label={t('Main navigation', 'Navigasi utama')}
+      className="nav-enter"
       style={{
         position: 'fixed',
         top: 0,
@@ -93,8 +91,8 @@ export default function Navbar() {
                 >
                   {label}
                   {isActive && (
-                    <motion.span
-                      layoutId="active-nav-underline"
+                    <span
+                      className="nav-underline"
                       style={{
                         position: 'absolute',
                         bottom: 0,
@@ -104,13 +102,15 @@ export default function Navbar() {
                         background: '#ededed',
                         borderRadius: '2px',
                       }}
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                     />
                   )}
                 </a>
               </li>
             );
           })}
+          <li>
+            <LangSwitch />
+          </li>
           <li>
             <a
               href={data.github}
@@ -128,10 +128,11 @@ export default function Navbar() {
 
         {/* Mobile Hamburger */}
         <div className="mobile-nav-actions">
+          <LangSwitch />
           <button
             id="mobile-menu-btn"
             onClick={() => setMenuOpen(!menuOpen)}
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-label={menuOpen ? t('Close menu', 'Tutup menu') : t('Open menu', 'Buka menu')}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu-drawer"
             className="mobile-menu-btn"
@@ -142,14 +143,10 @@ export default function Navbar() {
       </div>
 
       {/* Mobile Drawer Menu */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
+      {menuOpen && (
+          <div
             id="mobile-menu-drawer"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            className="mobile-drawer"
             style={{
               background: '#101010',
               borderTop: '1px solid #232323',
@@ -207,14 +204,39 @@ export default function Navbar() {
                 </div>
               </div>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+      )}
 
       <style>{`
+        .nav-enter { animation: nav-in 0.5s var(--ease-out); }
+        @keyframes nav-in { from { transform: translateY(-60px); opacity: 0; } }
+        .nav-underline { animation: underline-in 0.25s var(--ease-out); transform-origin: left; }
+        @keyframes underline-in { from { transform: scaleX(0); } }
+        .mobile-drawer { animation: drawer-in 0.25s var(--ease-out); }
+        @keyframes drawer-in { from { opacity: 0; transform: translateY(-8px); } }
+        @media (prefers-reduced-motion: reduce) {
+          .nav-enter, .nav-underline, .mobile-drawer { animation: none; }
+        }
         .mobile-nav-actions {
           display: none;
+          align-items: center;
+          gap: 10px;
         }
+        .lang-switch {
+          font-family: var(--font-mono);
+          font-size: 0.78rem;
+          letter-spacing: 0.04em;
+          color: #8a8a8a;
+          text-decoration: none;
+          padding: 6px 4px;
+          display: inline-flex;
+          gap: 4px;
+          transition: color 0.2s;
+        }
+        .lang-switch .is-current { color: #ededed; }
+        @media (max-width: 768px) { .lang-switch { min-height: 40px; align-items: center; padding: 0 6px; } }
+        .lang-switch-sep { color: #555; }
+        .lang-switch:hover { color: #bdbdbd; }
         .mobile-menu-btn {
           background: #121212;
           border: 1px solid #2b2b2b;
@@ -237,6 +259,6 @@ export default function Navbar() {
           .mobile-nav-actions { display: inline-flex !important; }
         }
       `}</style>
-    </motion.nav>
+    </nav>
   );
 }

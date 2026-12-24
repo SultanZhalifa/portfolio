@@ -12,7 +12,8 @@ const PREFIX = '#/work/';
 // title and preview image (scripts/share-pages.mjs), because link previews never see the
 // part after '#'. The app still routes on the hash, so move the path into the hash before
 // anything reads it.
-const sharedPath = window.location.pathname.match(/^\/work\/([a-z0-9-]+)\/?$/);
+// (Skipped when the page is prerendered at build time, where there is no window.)
+const sharedPath = typeof window !== 'undefined' && window.location.pathname.match(/^\/work\/([a-z0-9-]+)\/?$/);
 if (sharedPath) window.history.replaceState(null, '', `/${PREFIX}${sharedPath[1]}`);
 
 export const caseHref = (project) => `${PREFIX}${slugOf(project)}`;

@@ -1,5 +1,4 @@
 import { useLayoutEffect } from 'react';
-import { MotionConfig } from 'framer-motion';
 import './index.css';
 import Navbar         from './components/Navbar';
 import Hero           from './components/Hero';
@@ -14,8 +13,9 @@ import SideNav        from './components/SideNav';
 import BackToTop      from './components/BackToTop';
 import CaseStudyPage  from './components/CaseStudyPage';
 import { useCaseStudy, savedOrigin } from './lib/route';
+import { t } from './lib/lang';
 
-const siteTitle = document.title;
+const siteTitle = typeof document !== 'undefined' ? document.title : '';
 
 export default function App() {
   const project = useCaseStudy();
@@ -34,15 +34,14 @@ export default function App() {
   }, [project]);
 
   return (
-    // reducedMotion="user": skip transform/layout animations for people who ask the OS for less motion
-    <MotionConfig reducedMotion="user">
+    <>
       {/* Moves focus instead of changing the hash, which would leave an open case study. */}
       <a
         href="#main-content"
         className="skip-link"
         onClick={(e) => { e.preventDefault(); document.getElementById('main-content')?.focus(); }}
       >
-        Skip to content
+        {t('Skip to content', 'Langsung ke konten')}
       </a>
       {!project && <SideNav />}
       <BackToTop />
@@ -61,6 +60,6 @@ export default function App() {
         </div>
       </main>
       <Footer />
-    </MotionConfig>
+    </>
   );
 }

@@ -1,17 +1,13 @@
-import { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
+import Reveal from './Reveal';
 import { FiBriefcase, FiBook, FiUsers, FiExternalLink } from 'react-icons/fi';
 import { data } from '../data';
+import { t } from '../lib/lang';
 
-function TimelineItem({ item, index, inView, type, isLast }) {
+function TimelineItem({ item, index, type, isLast }) {
   const Icon = type === 'work' ? FiBriefcase : FiBook;
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 18 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.45, delay: index * 0.08 }}
-      style={{ display: 'flex', gap: '18px' }}
-    >
+    <Reveal delay={index * 0.08}
+      style={{ display: 'flex', gap: '18px' }}>
       {/* Timeline indicator */}
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', flexShrink: 0 }}>
         <div style={{
@@ -64,7 +60,7 @@ function TimelineItem({ item, index, inView, type, isLast }) {
           <div className="exp-meta" style={{ textAlign: 'right', flexShrink: 0 }}>
             <div style={{
               fontFamily: 'var(--font-mono)',
-              fontSize: '0.72rem',
+              fontSize: '0.78rem',
               color: '#808080',
               letterSpacing: '0.04em',
               marginBottom: '2px',
@@ -73,7 +69,7 @@ function TimelineItem({ item, index, inView, type, isLast }) {
             </div>
             <div style={{
               fontFamily: 'var(--font-mono)',
-              fontSize: '0.72rem',
+              fontSize: '0.78rem',
               color: '#808080',
               letterSpacing: '0.02em',
             }}>
@@ -92,7 +88,7 @@ function TimelineItem({ item, index, inView, type, isLast }) {
         }}>
           {(item.points || []).map((pt, pi) => (
             <li key={pi} style={{ display: 'flex', gap: '10px', fontSize: '0.94rem', color: '#9a9a9a', lineHeight: 1.75 }}>
-              <span style={{ color: '#808080', flexShrink: 0, marginTop: '3px', fontFamily: 'var(--font-mono)', fontSize: '0.72rem' }}>—</span>
+              <span style={{ color: '#808080', flexShrink: 0, marginTop: '3px', fontFamily: 'var(--font-mono)', fontSize: '0.78rem' }}>—</span>
               <span className="text-break">{pt}</span>
             </li>
           ))}
@@ -115,20 +111,17 @@ function TimelineItem({ item, index, inView, type, isLast }) {
           </div>
         )}
       </div>
-    </motion.div>
+    </Reveal>
   );
 }
 
 export default function Experience() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-60px' });
 
   return (
     <section
       id="experience"
-      aria-label="Experience and Education Background"
+      aria-label={t('Experience and education', 'Pengalaman dan pendidikan')}
       className="section"
-      ref={ref}
       style={{
         borderTop: '1px solid #212121',
         borderBottom: '1px solid #212121',
@@ -138,17 +131,10 @@ export default function Experience() {
       }}
     >
       <div className="container">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
-        >
-          <div className="section-eyebrow">
-            <span className="section-label">Background</span>
-          </div>
-          <h2 className="section-title">Experience & Education</h2>
-          <p className="section-sub">Where I work, where I study, and what I help out with.</p>
-        </motion.div>
+        <Reveal>
+          <h2 className="section-title">{t('Experience & Education', 'Pengalaman & Pendidikan')}</h2>
+          <p className="section-sub">{t('An internship at Kementerian PANRB, freelance work since 2025, and Informatics at President University.', 'Magang di Kementerian PANRB, kerja freelance sejak 2025, dan kuliah Informatika di President University.')}</p>
+                  </Reveal>
 
         <div className="exp-grid">
           {/* Work Experience */}
@@ -157,13 +143,13 @@ export default function Experience() {
               <FiBriefcase size={14} style={{ color: '#888888' }} />
               <span style={{
                 fontFamily: 'var(--font-mono)',
-                fontSize: '0.72rem',
+                fontSize: '0.78rem',
                 color: '#a0a0a0',
                 letterSpacing: '0.12em',
                 textTransform: 'uppercase',
                 fontWeight: 600,
               }}>
-                Work Experience
+                {t('Work Experience', 'Pengalaman Kerja')}
               </span>
               <div style={{ flex: 1, height: '1px', background: '#212121' }} />
             </div>
@@ -172,7 +158,6 @@ export default function Experience() {
                 key={i}
                 item={exp}
                 index={i}
-                inView={inView}
                 type="work"
                 isLast={i === data.experience.length - 1}
               />
@@ -185,13 +170,13 @@ export default function Experience() {
               <FiBook size={14} style={{ color: '#888888' }} />
               <span style={{
                 fontFamily: 'var(--font-mono)',
-                fontSize: '0.72rem',
+                fontSize: '0.78rem',
                 color: '#a0a0a0',
                 letterSpacing: '0.12em',
                 textTransform: 'uppercase',
                 fontWeight: 600,
               }}>
-                Education
+                {t('Education', 'Pendidikan')}
               </span>
               <div style={{ flex: 1, height: '1px', background: '#212121' }} />
             </div>
@@ -200,7 +185,6 @@ export default function Experience() {
                 key={i}
                 item={edu}
                 index={i}
-                inView={inView}
                 type="edu"
                 isLast={i === data.education.length - 1}
               />
@@ -215,24 +199,20 @@ export default function Experience() {
               <FiUsers size={14} style={{ color: '#888888' }} />
               <span style={{
                 fontFamily: 'var(--font-mono)',
-                fontSize: '0.72rem',
+                fontSize: '0.78rem',
                 color: '#a0a0a0',
                 letterSpacing: '0.12em',
                 textTransform: 'uppercase',
                 fontWeight: 600,
               }}>
-                Organizations & Activities
+                {t('Organizations & Activities', 'Organisasi & Kegiatan')}
               </span>
               <div style={{ flex: 1, height: '1px', background: '#212121' }} />
             </div>
             {data.activities.map((act, i) => (
-              <motion.div
+              <Reveal delay={i * 0.1}
                 key={i}
-                initial={{ opacity: 0, y: 18 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.45, delay: i * 0.1 }}
-                style={{ display: 'flex', gap: '18px', marginBottom: i === data.activities.length - 1 ? 0 : '28px' }}
-              >
+                style={{ display: 'flex', gap: '18px', marginBottom: i === data.activities.length - 1 ? 0 : '28px' }}>
                 <div style={{ flexShrink: 0 }}>
                   <div style={{
                     width: '34px',
@@ -277,7 +257,7 @@ export default function Experience() {
                     <div className="exp-meta" style={{ textAlign: 'right', flexShrink: 0 }}>
                       <div style={{
                         fontFamily: 'var(--font-mono)',
-                        fontSize: '0.72rem',
+                        fontSize: '0.78rem',
                         color: '#808080',
                         letterSpacing: '0.04em',
                       }}>
@@ -295,13 +275,13 @@ export default function Experience() {
                   }}>
                     {(act.points || []).map((pt, pi) => (
                       <li key={pi} style={{ display: 'flex', gap: '10px', fontSize: '0.94rem', color: '#9a9a9a', lineHeight: 1.75 }}>
-                        <span style={{ color: '#808080', flexShrink: 0, marginTop: '3px', fontFamily: 'var(--font-mono)', fontSize: '0.72rem' }}>—</span>
+                        <span style={{ color: '#808080', flexShrink: 0, marginTop: '3px', fontFamily: 'var(--font-mono)', fontSize: '0.78rem' }}>—</span>
                         <span className="text-break">{pt}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
-              </motion.div>
+              </Reveal>
             ))}
           </div>
         )}

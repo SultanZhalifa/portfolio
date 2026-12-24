@@ -1,6 +1,6 @@
 # Portfolio — Sultan Zhalifunnas Musyaffa
 
-> Personal portfolio website built with React + Framer Motion. Monochrome, modern, fully responsive.
+> Personal portfolio website built with React and Vite. Monochrome, fully responsive, no animation library.
 
 **Live:** [sultanzhalifunnas.pages.dev](https://sultanzhalifunnas.pages.dev) &nbsp;|&nbsp; **CV:** [Download PDF](https://sultanzhalifunnas.pages.dev/Sultan_CV.pdf)
 
@@ -11,21 +11,22 @@
 - **Hero** — Introduction, stats, social links
 - **Now** — Current status band
 - **Projects** — Featured projects as cards with screenshots, the rest in a compact list; filters, search, and a case-study page per project
+- **Aquarium** — 3D tank drawn in code (three.js, loaded only when opened); each kind of fish opens a project
 - **Experience & Education** — Timeline layout with activities
-- **Skills** — Grouped tags in two columns
+- **Skills** — Grouped tags in two columns; a skill used in a project is a button that filters Projects to it
 - **Certifications** — Grouped by issuer
-- **Contact** — EmailJS form (with honeypot) + direct contact links; the Projects section ends with a small live GitHub block
+- **Contact** — EmailJS form (with honeypot) + direct contact links; the Projects section ends with a short note on how many projects have public source
 
 ## Tech Stack
 
 | Layer | Tech |
 |-------|------|
 | Framework | React 19 + Vite 8 |
-| Animations | Framer Motion |
+| Animations | CSS (`.reveal` in `src/index.css`, driven by `components/Reveal.jsx`) |
 | Icons | React Icons (Feather) |
 | Email | EmailJS (`@emailjs/browser`) |
 | Fonts | Inter · Space Grotesk · JetBrains Mono |
-| Deploy | Vercel |
+| Deploy | Cloudflare Pages (GitHub Actions) |
 
 ## Content
 
@@ -40,11 +41,19 @@ Project fields worth knowing:
 - The aquarium fish are shaped and coloured in `src/aquarium/fish.js`. After changing one, run `npm run fish-skins` (also uses the local Chrome) and commit `fish-skin.webp` and `fish-relief.webp`.
 - Screenshots live in `public/previews/<github-repo-name>.webp` (1000×625). Use `image` for a custom path, or `screenshot: false` if there's no real screenshot yet. A featured card without one can show `highlight: { value, label }` instead.
 
-The resume is `public/Sultan_CV.pdf` (English) and `public/Sultan_CV_ID.pdf` (Indonesian); replace the files to update the downloads. Both are linked from the Contact section, and the Hero button opens the English one.
+The resume is `public/Sultan_CV.pdf` (English) and `public/Sultan_CV_ID.pdf` (Indonesian); replace the files to update the downloads. Both are linked from the Contact section, and the Hero button opens the one in the page's language.
+
+## Indonesian page
+
+The site has an Indonesian copy at `/id/`, with an **EN / ID** switch in the navbar that keeps the open section or case study. English in `src/data.js` is the source; `src/data.id.js` holds the Indonesian text and is laid over it (projects match by `id`, other lists by position). Case studies are translated in `src/data.id.cases.js`. Anything left out, such as certificate and tech names, stays in English. Month names and "Present" in `period` and `date` are translated by themselves. Interface text in components uses `t('English', 'Indonesia')` from `src/lib/lang.js`. When you change text in `data.js`, change it in `data.id.js` or `data.id.cases.js` too.
+
+## Prerendering
+
+`npm run build` also renders the home page to HTML at build time, once per language (`src/entry-server.jsx`, `scripts/prerender.mjs` writes `dist/index.html` and `dist/id/index.html` with Indonesian meta tags and hreflang links), so search engines and slow phones see the content before the JavaScript loads, and `main.jsx` hydrates it. Code that runs while rendering must not touch `window` or `document`; keep that inside effects. A certificate can be `{ name, url }` instead of a plain name to link to its verification page.
 
 ## Contact form setup
 
-The form only works if these are set in Vercel (Project Settings → Environment Variables) and the site is redeployed. Without them the form says it can't send and shows the email address instead.
+The form only works if these are set as repository secrets in GitHub (Settings → Secrets and variables → Actions), because the site is built in GitHub Actions. The deploy workflow stops with an error if any of them is missing. Without them the form says it can't send and shows the email address instead.
 
 ```
 VITE_EMAILJS_SERVICE_ID
@@ -65,10 +74,14 @@ Open `http://localhost:5173`
 
 ## Deploy
 
-```bash
-npm run build
-# Push to GitHub, then import on vercel.com
+Every push to `main` runs `.github/workflows/deploy.yml`: lint, build, then upload `dist/` to Cloudflare Pages (project `sultanzhalifunnas`). Besides the three EmailJS values above, it needs two more repository secrets:
+
 ```
+CLOUDFLARE_API_TOKEN
+CLOUDFLARE_ACCOUNT_ID
+```
+
+`vercel.json` only redirects the old Vercel address to the Cloudflare one, so old links keep working.
 
 ---
 

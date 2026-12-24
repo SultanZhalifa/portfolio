@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/share-pages.mjs",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/share-pages.mjs && node scripts/prerender.mjs",
     "og-images": "node scripts/og-images.mjs",
     "fish-skins": "node scripts/fish-skins.mjs",
     "lint": "eslint .",
@@ -13,7 +13,6 @@
   },
   "dependencies": {
     "@emailjs/browser": "^5.0.2",
-    "framer-motion": "^12.38.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "react-icons": "^5.6.0"

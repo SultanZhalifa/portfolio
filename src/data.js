@@ -1,22 +1,29 @@
-export const data = {
+import { internshipOver } from './lib/internship.js';
+import { isId } from './lib/lang.js';
+import { idText, localize } from './data.id.js';
+
+// English is the source. The Indonesian page (/id/) lays the text in data.id.js over it;
+// anything that file leaves out, such as the case studies, stays in English.
+const base = {
   name: "Sultan Zhalifunnas Musyaffa",
   nameShort: "Sultan",
   location: "Kab. Bekasi, Jawa Barat",
-  phone: "+62 851 1051 1140",
   title: "Full-Stack & AI Developer",
-  subtitle: "Software Engineer Intern · Full-Stack & AI Developer",
+  subtitle: internshipOver ? "Full-Stack & AI Developer" : "Software Engineer Intern · Full-Stack & AI Developer",
   availability: "Open to part-time & remote roles",
   summary:
-    "I build web, mobile, and AI apps from planning to deployment, mostly on my own. Recent work: a warehouse pest detector selected in Kawan Lama Group's AI challenge, an open-source hoax checker with about 200 automated tests, and ten browser games, five of them playable online.",
+    "I build web, mobile, and AI apps from planning to deployment, mostly on my own. Recent work: a warehouse pest detector selected in Kawan Lama Group's AI challenge, an open-source hoax checker with about 200 automated tests, eleven browser games (six playable online), and a habit tracker for iPhone and Mac.",
   email: "sultanzhalifunnasmusyaffa@gmail.com",
   github: "https://github.com/SultanZhalifa",
   linkedin: "https://linkedin.com/in/sultanzhalifunnasmusyaffa",
 
   // The strip under the hero: what a recruiter checks first.
   glance: [
-    { label: "Now", value: "Software Engineer Intern", detail: "Kementerian PANRB, Jul 2026 to Jan 2027" },
+    internshipOver
+      ? { label: "Now", value: "Freelance developer", detail: "After an internship at Kementerian PANRB, Jul 2026 to Jan 2027" }
+      : { label: "Now", value: "Software Engineer Intern", detail: "Kementerian PANRB, Jul 2026 to Jan 2027" },
     { label: "Education", value: "Informatics, Cyber Security", detail: "President University, graduating Dec 2027" },
-    { label: "Main stack", value: "TypeScript, React, Next.js", detail: "Also Node.js, Python and Kotlin" },
+    { label: "Main stack", value: "TypeScript, React, Next.js", detail: "Also Node.js, Python, Kotlin and Swift" },
     { label: "Available", value: "Part-time or remote", detail: "Full-time after Dec 2027" },
   ],
 
@@ -36,13 +43,13 @@ export const data = {
   skills: [
     {
       category: "Programming",
-      items: ["TypeScript", "JavaScript", "Python", "Kotlin", "Dart", "Java", "SQL"],
+      items: ["TypeScript", "JavaScript", "Python", "Kotlin", "Swift", "Dart", "Java", "SQL"],
     },
     {
       category: "Web & Mobile",
       items: [
         "React", "Next.js", "Node.js", "Express", "FastAPI", "Tailwind CSS", "REST API",
-        "Android (MVVM, Room, Coroutines)", "Flutter", "PWA",
+        "Android (MVVM, Room, Coroutines)", "SwiftUI", "Flutter", "PWA",
       ],
     },
     {
@@ -83,7 +90,8 @@ export const data = {
         "Warehouse pest detection with a custom-trained YOLO11 model. It sends WebSocket alerts in under 1 second, handles low-light footage with CLAHE, and has a Gemini-based RAG assistant.",
       result: "Selected project in the AI Open Innovation Challenge 2026 (PT Kawan Lama Group).",
       tech: ["Python", "FastAPI", "React", "YOLO11", "OpenCV", "Gemini AI", "WebSocket", "SQLite", "Docker"],
-      github: "https://github.com/SultanZhalifa/PestGuard-AI",
+      github: null, // repo is private now
+      image: "/previews/pestguard-ai.webp",
       demo: "https://pestguard-ai.vercel.app/login",
       ai: true,
       // Case study sourced from the PestGuard-AI repo: README, backend/routes/camera.py,
@@ -137,15 +145,15 @@ export const data = {
       period: "Oct 2026 — Present",
       context: "Personal project, link in my Instagram bio",
       summary:
-        "Ten browser mini games: five score games with weekly leaderboards and a daily challenge, plus chess, a stickman fighter, soccer, a samurai duel and 8-ball that can be played online with the server as referee.",
-      result: "Live, installable as a PWA, with other players' scores on the weekly leaderboard.",
+        "Eleven browser mini games: five score games with weekly leaderboards and a daily challenge, plus chess, a stickman fighter, soccer, a samurai duel, 8-ball and a co-op puzzle platformer for two, all playable online with the server as referee.",
+      result: "Live and installable as a PWA. 34 different player names have put 170 scores on the leaderboards since launch in October 2026.",
       tech: ["JavaScript", "Canvas", "Cloudflare Workers", "Supabase", "PWA", "Durable Objects", "WebSocket", "PostgreSQL"],
       github: null, // repo is private
       image: "/previews/sultan-arcade.webp",
       demo: "https://sultan-arcade.pages.dev",
       // Case study sourced from the sultan-arcade repo: README, supabase/setup.sql, server/worker.js,
       // server/shared.js, server/realtime-room.js, server/wrangler.toml, keepalive/worker.js,
-      // scripts/check-precache.mjs, public/_headers, public/sw.js and the commit history (Oct 2026).
+      // scripts/check-precache.mjs, public/_headers, public/sw.js, docs/games.md, tests/ and the commit history (Oct to Dec 2026).
       caseStudy: {
         problem:
           "The games sit behind a link in an Instagram bio, so they have to open at once, work on a phone with nothing to install, and give people a reason to come back. Leaderboards reset every Monday, so everyone starts from zero each week.",
@@ -155,6 +163,7 @@ export const data = {
           "Names are claimed per phone: the first phone to use a name keeps it, proven by a random token that only exists on that phone. The database stores a hash of the token.",
           "Each day one of the five games is the daily challenge. The date seeds the level, so everyone gets the same one, and the database decides which game counts for that day.",
           "Chess, the stickman fighter, soccer, the samurai duel and 8-ball can be played against a bot, online, or (all but the samurai duel) on one phone. In the real-time games the server runs the match at 60 simulation steps a second and sends snapshots 30 times a second, and phones only send their inputs. Chess moves and 8-ball shots are run on the server too.",
+          "Gotong, added in November, is a puzzle platformer for two: a light character that jumps high and a heavy one that pushes crates and breaks weak floors, and both have to reach the exit. It has five levels and can be played online, by two people on one phone, or alone by switching between them.",
           "The site can be installed and works offline for the score games and for chess against a bot or on one phone. Scores and online play need a connection.",
         ],
         decisions: [
@@ -184,14 +193,15 @@ export const data = {
           },
         ],
         result: [
-          "Ten games from one link: five score games, and five that can be played against a bot, online or, for most of them, on one phone.",
-          "Live at sultan-arcade.pages.dev, with other players' scores on the weekly leaderboard.",
+          "Eleven games from one link: five score games, and six that can be played online, plus against a bot or on one phone for most of them.",
+          "Live at sultan-arcade.pages.dev. From launch on 16 October to the end of November 2026, 34 different player names put 170 scores on the leaderboards (counted from the database in December 2026).",
           "Weekly and all-time leaderboards, a daily challenge, score cards sized for Instagram stories, and a link that challenges a friend to beat a score.",
-          "The repository's 19 commits run from 17 to 19 October 2026.",
+          "20 test files check the simulations, bots, puzzles and progress backups in about 15 seconds without a server, and a second suite starts the game server locally and plays matches against it.",
+          "A stamp book of 16 hard achievements that unlock colours, and a backup code for progress that merges instead of overwriting.",
         ],
         limits: [
           "Scores come from the player's phone, so someone technical can still submit a fake score under their own name. The database caps the score per game and limits submissions, but it can't replay the game.",
-          "There are no automated tests. The simulations are deterministic, so they would be easy to test, but nothing does it yet.",
+          "The tests cover game logic and the server, not what is drawn on screen, so layout problems on unusual phone sizes are still found by hand.",
           "Name ownership is only checked for the leaderboard. In chess and the real-time games anyone can use any name.",
           "Online matches draw the server's picture without prediction on the phone, so a weak connection shows up as a short delay or the opponent jumping.",
           "Moderation is manual: removing a score or freeing a name means running SQL in the Supabase dashboard.",
@@ -336,71 +346,36 @@ export const data = {
       },
     },
     {
-      id: 6,
+      id: 15,
       featured: true,
-      title: "MiniBookLibrary",
-      subtitle: "Offline-First Android Book App",
-      role: "Sole developer (AI-assisted)",
-      period: "Dec 2025 — Present",
-      context: "Android app",
+      title: "Streaky",
+      subtitle: "Habit Tracker for iPhone and Mac",
+      period: "Dec 2026",
+      context: "Personal project",
       summary:
-        "Offline-first book management app with reading progress, ISBN auto-fill from the Google Books API, and PDF/JSON export.",
-      result: "Works without a connection; only the ISBN lookup needs internet. Tested with JUnit 4, MockK and Turbine.",
-      screenshot: false,
-      highlight: { value: "51", label: "unit tests on every push" },
-      tech: ["Kotlin", "MVVM", "Room", "Coroutines", "Flow", "JUnit 4", "MockK", "Turbine", "GitHub Actions CI"],
-      github: "https://github.com/SultanZhalifa/MiniBookLibrary",
+        "Native habit tracker in SwiftUI and SwiftData, one codebase for iPhone, iPad and Mac. Streaks that respect chosen weekdays, a month calendar to fix missed days, statistics with Swift Charts, reminders, and Home Screen widgets with a check button.",
+      result: "30 unit tests (Swift Testing) on the streak and schedule logic. Version 1.0 released, open source (MIT).",
+      tech: ["Swift", "SwiftUI", "SwiftData", "Swift Charts", "WidgetKit", "App Intents", "Swift Testing"],
+      github: "https://github.com/SultanZhalifa/Streaky",
       demo: null,
-      // Case study sourced from the MiniBookLibrary repo: README, app/build.gradle.kts, the data,
-      // domain, ui and util packages, app/src/test and .github/workflows/android.yml.
+      // Case study sourced from the Streaky repo: README, CHANGELOG (1.0.0) and StreakyTests/.
       caseStudy: {
         problem:
-          "A reading list should keep working without a connection, and adding a book shouldn't mean typing everything in. The app began as a class project in Java with raw SQLite, then was rewritten from scratch in Kotlin with MVVM, Room and Material 3.",
-        flow: [
-          "Sign up or sign in. Passwords are stored as a salted SHA-256 hash, and the session is kept in SharedPreferences so the app opens straight to the dashboard.",
-          "Add a book by hand, or type or scan an ISBN. The scanner uses CameraX and ML Kit, and the lookup asks the Google Books API for the title, author, year, category and page count. It only fills fields that are still empty, and gives up after 8 seconds.",
-          "Covers come from the system photo picker, which needs no permission on Android 13 and later. The image is copied into the app's own storage so it survives a reinstall.",
-          "The library list searches as you type, sorts by title, date added or rating, and filters by reading status (want to read, reading, finished). The sort and filter choices are remembered.",
-          "Every screen reads from Room through Flow, so the dashboard, the list and the counters update by themselves when a book changes.",
-          "The library can be exported to PDF or JSON, and a JSON backup can be imported. Importing adds the books instead of replacing the existing ones. A home screen widget shows what is currently being read.",
-        ],
-        decisions: [
-          {
-            title: "Room is the source of truth",
-            text: "Room emits data, a ViewModel turns it into a StateFlow of UI state, and the fragment collects it. Nothing is pushed into the screens; everything shown is derived from the database.",
-          },
-          {
-            title: "Only the repository knows about Room",
-            text: "ViewModels talk to repositories, and only the repositories know about the database. If the books ever came from a remote API, no ViewModel would need to change.",
-          },
-          {
-            title: "A small hand-written service locator instead of Hilt",
-            text: "Hilt would have worked, but it felt heavy for a single module, and a small container can be read in half a minute.",
-          },
-          {
-            title: "Parse the lookup result separately from the network call",
-            text: "The Google Books parser is its own class, so it can be tested on the JVM with JSON fixtures and no network. The lookup itself uses HttpURLConnection and org.json, which are already on the platform, so it adds no libraries.",
-          },
-          {
-            title: "Never overwrite what the user typed",
-            text: "The ISBN lookup fills a field only if it is blank, and a unit test checks that existing input is left alone.",
-          },
-          {
-            title: "Say how far the password hashing goes",
-            text: "The hasher uses a random salt per user with SHA-256, and the code's own comment explains why: bcrypt or Argon2 would add a dependency, and this is an offline app where the realistic threat is a leaked database file. The same comment says real production code should use a memory-hard function.",
-          },
+          "Most habit apps break your streak on a day the habit wasn't even due, and the widget is only a picture: you still open the app to check something off. Streaky is a small native app where streaks follow the days you chose and the widget itself has the button.",
+        approach: [
+          "SwiftUI and SwiftData from one codebase, running natively on iPhone, iPad and Mac. All data stays on the device.",
+          "The streak logic is a pure Swift type, separate from SwiftData and the UI. A habit can repeat every day or on chosen weekdays, and days it isn't due never break the streak. A streak stays alive until the day ends.",
+          "Check-ins are matched by calendar day, so they stay on the right day across time zone and daylight saving changes.",
+          "The widget reads the same store through an App Group, and its check button runs an App Intent, so a habit can be checked off from the Home Screen.",
         ],
         result: [
-          "51 unit tests with JUnit 4, MockK, Turbine and the coroutines test library. They cover the ISBN parser, both repositories, enum storage, the password hasher and three ViewModels (sign-in, add or edit a book, and the book list).",
-          "GitHub Actions runs the unit tests and builds a debug APK on every push and pull request, and keeps the APK for 14 days.",
-          "Works on Android 5.0 and later and targets Android 14.",
-          "Three reading states, page progress, a 1 to 5 rating, a dashboard with the average rating and a status breakdown, a three-slide onboarding and a light, dark or system theme.",
+          "Home Screen widgets (small and medium, with check buttons) and Lock Screen widgets.",
+          "Statistics for 7, 30 or 90 days, a 12-week chart and a month calendar per habit, and optional reminders only on the days a habit is due.",
+          "30 unit tests with Swift Testing for streaks, schedules, day keys, check-ins and statistics.",
         ],
         limits: [
-          "The 51 tests are JVM unit tests. There are no instrumented tests, so the screens, the camera scanner and the widget aren't tested automatically.",
-          "Passwords use a single round of salted SHA-256, which the code itself says is not suited for production. The account exists only on the device, so it guards the local library and not an online account.",
-          "Books are kept in an unencrypted Room database, and there is no cloud sync. Moving a library to another phone means exporting and importing JSON.",
-          "The ISBN lookup depends on the public Google Books API, and finds nothing when there is no connection or no match.",
+          "Not on the App Store. It runs from Xcode, and a real iPhone needs your own signing team.",
+          "No iCloud sync yet. The models are ready for CloudKit, but it isn't switched on.",
         ],
       },
     },
@@ -481,6 +456,72 @@ export const data = {
       },
     },
     {
+      id: 6,
+      title: "MiniBookLibrary",
+      subtitle: "Offline-First Android Book App",
+      role: "Sole developer (AI-assisted)",
+      period: "Dec 2025 — Present",
+      context: "Android app",
+      summary:
+        "Offline-first book management app with reading progress, ISBN auto-fill from the Google Books API, and PDF/JSON export.",
+      result: "Works without a connection; only the ISBN lookup needs internet. Tested with JUnit 4, MockK and Turbine.",
+      tech: ["Kotlin", "MVVM", "Room", "Coroutines", "Flow", "JUnit 4", "MockK", "Turbine", "GitHub Actions CI"],
+      github: "https://github.com/SultanZhalifa/MiniBookLibrary",
+      demo: null,
+      // Case study sourced from the MiniBookLibrary repo: README, app/build.gradle.kts, the data,
+      // domain, ui and util packages, app/src/test and .github/workflows/android.yml.
+      caseStudy: {
+        problem:
+          "A reading list should keep working without a connection, and adding a book shouldn't mean typing everything in. The app began as a class project in Java with raw SQLite, then was rewritten from scratch in Kotlin with MVVM, Room and Material 3.",
+        flow: [
+          "Sign up or sign in. Passwords are stored as a salted SHA-256 hash, and the session is kept in SharedPreferences so the app opens straight to the dashboard.",
+          "Add a book by hand, or type or scan an ISBN. The scanner uses CameraX and ML Kit, and the lookup asks the Google Books API for the title, author, year, category and page count. It only fills fields that are still empty, and gives up after 8 seconds.",
+          "Covers come from the system photo picker, which needs no permission on Android 13 and later. The image is copied into the app's own storage so it survives a reinstall.",
+          "The library list searches as you type, sorts by title, date added or rating, and filters by reading status (want to read, reading, finished). The sort and filter choices are remembered.",
+          "Every screen reads from Room through Flow, so the dashboard, the list and the counters update by themselves when a book changes.",
+          "The library can be exported to PDF or JSON, and a JSON backup can be imported. Importing adds the books instead of replacing the existing ones. A home screen widget shows what is currently being read.",
+        ],
+        decisions: [
+          {
+            title: "Room is the source of truth",
+            text: "Room emits data, a ViewModel turns it into a StateFlow of UI state, and the fragment collects it. Nothing is pushed into the screens; everything shown is derived from the database.",
+          },
+          {
+            title: "Only the repository knows about Room",
+            text: "ViewModels talk to repositories, and only the repositories know about the database. If the books ever came from a remote API, no ViewModel would need to change.",
+          },
+          {
+            title: "A small hand-written service locator instead of Hilt",
+            text: "Hilt would have worked, but it felt heavy for a single module, and a small container can be read in half a minute.",
+          },
+          {
+            title: "Parse the lookup result separately from the network call",
+            text: "The Google Books parser is its own class, so it can be tested on the JVM with JSON fixtures and no network. The lookup itself uses HttpURLConnection and org.json, which are already on the platform, so it adds no libraries.",
+          },
+          {
+            title: "Never overwrite what the user typed",
+            text: "The ISBN lookup fills a field only if it is blank, and a unit test checks that existing input is left alone.",
+          },
+          {
+            title: "Say how far the password hashing goes",
+            text: "The hasher uses a random salt per user with SHA-256, and the code's own comment explains why: bcrypt or Argon2 would add a dependency, and this is an offline app where the realistic threat is a leaked database file. The same comment says real production code should use a memory-hard function.",
+          },
+        ],
+        result: [
+          "51 unit tests with JUnit 4, MockK, Turbine and the coroutines test library. They cover the ISBN parser, both repositories, enum storage, the password hasher and three ViewModels (sign-in, add or edit a book, and the book list).",
+          "GitHub Actions runs the unit tests and builds a debug APK on every push and pull request, and keeps the APK for 14 days.",
+          "Works on Android 5.0 and later and targets Android 14.",
+          "Three reading states, page progress, a 1 to 5 rating, a dashboard with the average rating and a status breakdown, a three-slide onboarding and a light, dark or system theme.",
+        ],
+        limits: [
+          "The 51 tests are JVM unit tests. There are no instrumented tests, so the screens, the camera scanner and the widget aren't tested automatically.",
+          "Passwords use a single round of salted SHA-256, which the code itself says is not suited for production. The account exists only on the device, so it guards the local library and not an online account.",
+          "Books are kept in an unencrypted Room database, and there is no cloud sync. Moving a library to another phone means exporting and importing JSON.",
+          "The ISBN lookup depends on the public Google Books API, and finds nothing when there is no connection or no match.",
+        ],
+      },
+    },
+    {
       id: 13,
       title: "UMKM Order Pages",
       subtitle: "WhatsApp Ordering Pages for Small Businesses",
@@ -491,7 +532,7 @@ export const data = {
       result: "5 working demo pages: a noodle shop, a food stall, a motorbike workshop, a laundry, and a boarding house, plus a free selling-price calculator. The business names are made up, but every order button works.",
       tech: ["HTML", "CSS", "JavaScript", "WhatsApp click-to-chat", "Cloudflare Pages"],
       github: null,
-      demo: "https://websultan.pages.dev/",
+      demo: "https://websultan.pages.dev/umkm/#contoh",
       image: "/previews/umkm-wa-order.webp",
     },
     {
@@ -561,7 +602,7 @@ export const data = {
       result: "8 unit tests on the streak logic. GitHub Actions runs typecheck, lint, and tests on every push.",
       tech: ["Next.js 16", "TypeScript", "Prisma", "PostgreSQL", "Supabase", "Auth.js", "Tailwind CSS", "shadcn/ui", "Recharts", "Vitest"],
       github: "https://github.com/SultanZhalifa/devlog",
-      demo: "https://devlog-sultanzhalifa.vercel.app",
+      demo: null, // Supabase database paused (free plan allows 2 active projects)
       caseStudy: {
         problem: "It's hard to stay consistent when your daily learning isn't visible to anyone, including you.",
         approach: [
@@ -570,7 +611,7 @@ export const data = {
           "The streak calculation is kept in one function with 8 edge-case tests (empty logs, gaps, duplicates).",
         ],
         result: [
-          "Live at devlog-sultanzhalifa.vercel.app.",
+          "Ran on Vercel with a Supabase database. The live demo is offline for now because the free Supabase plan keeps only 2 projects active.",
           "GitHub Actions runs typecheck, lint, and tests on every push.",
         ],
       },
@@ -584,7 +625,7 @@ export const data = {
         "Flutter companion app for Naik Kelas. Merchants can see their AstraScore, manage working capital (Modal Jalan), and redeem points to lower fees, with charts and an audit log.",
       tech: ["Flutter", "Dart", "fl_chart", "google_fonts", "smooth_page_indicator", "flutter_svg"],
       github: null, // repo is no longer public
-      screenshot: false,
+      image: "/previews/astrapay-nk.webp",
       demo: "https://astrapay-naik-kelas.vercel.app",
     },
     {
@@ -654,12 +695,19 @@ export const data = {
     {
       company: "Kementerian PANRB",
       role: "Software Engineer Intern, Government Digital Transformation Division",
-      period: "Jul 2026 — Jan 2027 (expected)",
+      period: internshipOver ? "Jul 2026 — Jan 2027" : "Jul 2026 — Jan 2027 (expected)",
       location: "Jakarta",
-      points: [
-        "Help develop and maintain internal web apps used to evaluate and monitor government digital transformation.",
-        "Work on frontend and backend, database design, REST API integration, and testing and bug fixing on existing systems.",
-      ],
+      points: internshipOver
+        ? [
+            "Helped develop and maintain internal web apps used to evaluate and monitor government digital transformation.",
+            "Worked on frontend and backend, database design, REST API integration, and testing and bug fixing on existing systems.",
+            "Built a profile site for government digital work (Pemerintah Digital) in React and TypeScript, on the national INA Digital Design System.",
+          ]
+        : [
+            "Help develop and maintain internal web apps used to evaluate and monitor government digital transformation.",
+            "Work on frontend and backend, database design, REST API integration, and testing and bug fixing on existing systems.",
+            "Building a profile site for government digital work (Pemerintah Digital) in React and TypeScript, on the national INA Digital Design System.",
+          ],
     },
     {
       company: "Freelance",
@@ -670,8 +718,12 @@ export const data = {
         "Build websites (React, Next.js), mobile apps (Flutter, Kotlin), and small AI tools for clients from my campus and school.",
         "Handle each project from figuring out what the client needs to deployment and fixes after launch.",
         "Since Oct 2026, offering landing pages to small businesses around Cikarang (food stalls, motorbike workshops, laundries, boarding houses). Customers pick items or a time slot, and the page sends a ready-to-read order to the owner's WhatsApp.",
+        "Since Nov 2026, taking freelance work through my own services site: websites, web apps, mobile apps, AI features, and basic web security checks.",
       ],
-      links: [{ label: "Demo pages", href: "https://websultan.pages.dev/" }],
+      links: [
+        { label: "Services site", href: "https://websultan.pages.dev/en/" },
+        { label: "Demo pages", href: "https://websultan.pages.dev/umkm/#contoh" },
+      ],
     },
   ],
 
@@ -687,7 +739,22 @@ export const data = {
     {
       issuer: "Google for Education",
       date: "2026",
-      items: ["Gemini Certified Faculty", "Gemini Certified Student"],
+      items: ["Gemini Certified Educator", "Gemini Certified Faculty", "Gemini Certified Student"],
+    },
+    {
+      issuer: "OPSWAT",
+      date: "2026",
+      items: [
+        "Cybersecurity Fundamentals Associate (OCFA)",
+        "Introduction to Critical Infrastructure Protection (ICIP)",
+      ],
+    },
+    {
+      issuer: "EF SET",
+      date: "2026",
+      items: [
+        { name: "English Certificate: 60/100, B2 Upper Intermediate", url: "https://cert.efset.org/dH8kZm" },
+      ],
     },
     {
       issuer: "IBM",
@@ -707,10 +774,13 @@ export const data = {
       items: [
         "Belajar Prinsip Pemrograman SOLID",
         "Memulai Pemrograman dengan Java",
-        "Memulai Pemrograman dengan C",
-        "Memulai Pemrograman dengan Haskell",
         "Belajar Dasar Manajemen Proyek",
       ],
+    },
+    {
+      issuer: "ASEAN Foundation (with LinkedIn)",
+      date: "2026",
+      items: ["AI Career Readiness Training (aseanAHEAD)"],
     },
     {
       issuer: "RevoU",
@@ -740,3 +810,5 @@ export const data = {
     },
   ],
 };
+
+export const data = isId ? localize(base, idText) : base;
