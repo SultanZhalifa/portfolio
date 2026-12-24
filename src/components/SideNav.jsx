@@ -5,7 +5,7 @@ import { t } from '../lib/lang';
 export default function SideNav() {
   const [visible, setVisible] = useState(false);
   const [hovered, setHovered] = useState(null);
-  const active = useActiveSection(0.3);
+  const active = useActiveSection();
 
   useEffect(() => {
     let ticking = false;

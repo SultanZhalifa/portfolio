@@ -11,7 +11,7 @@ const links = sections.map(({ id, label }) => ({ label, href: `#${id}`, id }));
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const observed = useActiveSection(0.25);
+  const observed = useActiveSection();
   // A case study belongs to Projects, and the hidden page list can't report a section.
   const activeSection = useCaseStudy() ? 'projects' : observed;
 

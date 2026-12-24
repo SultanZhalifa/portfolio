@@ -11,22 +11,27 @@ export const sections = [
   { id: 'contact',        label: t('Contact', 'Kontak')           },
 ];
 
-export function useActiveSection(threshold = 0.3) {
+// The aquarium has no menu entry of its own; it counts as part of Projects.
+const watched = [...sections.map(({ id }) => [id, id]), ['aquarium', 'projects']];
+
+export function useActiveSection() {
   const [active, setActive] = useState('hero');
 
   useEffect(() => {
-    const observers = sections.map(({ id }) => {
-      const el = document.getElementById(id);
+    const observers = watched.map(([elementId, id]) => {
+      const el = document.getElementById(elementId);
       if (!el) return null;
       const obs = new IntersectionObserver(
         ([entry]) => { if (entry.isIntersecting) setActive(id); },
-        { threshold }
+        // The section crossing the middle of the screen. A visible-share threshold never
+        // fires for sections much taller than the screen, such as Projects.
+        { rootMargin: '-45% 0px -45% 0px' }
       );
       obs.observe(el);
       return obs;
     });
     return () => observers.forEach(o => o?.disconnect());
-  }, [threshold]);
+  }, []);
 
   return active;
 }
