@@ -1,4 +1,4 @@
-# Portfolio — Sultan Zhalifunnas Musyaffa
+# Portfolio: Sultan Zhalifunnas Musyaffa
 
 > Personal portfolio website built with React and Vite. Monochrome, fully responsive, no animation library.
 
@@ -8,14 +8,14 @@
 
 ## Sections
 
-- **Hero** — Introduction, stats, social links
-- **Now** — Current status band
-- **Projects** — Featured projects as cards with screenshots, the rest in a compact list; filters, search, and a case-study page per project
-- **Aquarium** — 3D tank drawn in code (three.js, loaded only when opened); each kind of fish opens a project
-- **Experience & Education** — Timeline layout with activities
-- **Skills** — Grouped tags in two columns; a skill used in a project is a button that filters Projects to it
-- **Certifications** — Grouped by issuer
-- **Contact** — EmailJS form (with honeypot) + direct contact links; the Projects section ends with a short note on how many projects have public source
+- **Hero**: Introduction, stats, social links
+- **Now**: Current status band
+- **Projects**: Featured projects as cards with screenshots, the rest in a compact list; filters, search, and a case-study page per project
+- **Aquarium**: 3D tank drawn in code (three.js, loaded only when opened); each kind of fish opens a project
+- **Experience & Education**: Timeline layout with activities
+- **Skills**: Grouped tags in two columns; a skill used in a project is a button that filters Projects to it
+- **Certifications**: Grouped by issuer
+- **Contact**: EmailJS form (with honeypot) + direct contact links; the Projects section ends with a short note on how many projects have public source
 
 ## Tech Stack
 
@@ -85,4 +85,8 @@ CLOUDFLARE_ACCOUNT_ID
 
 ---
 
-Made by Sultan Zhalifunnas Musyaffa — [sultanzhalifunnasmusyaffa@gmail.com](mailto:sultanzhalifunnasmusyaffa@gmail.com)
+## License
+
+The code is under the [MIT license](LICENSE). The CV, photos, certificates and written content are mine and are not included.
+
+Made by Sultan Zhalifunnas Musyaffa, [sultanzhalifunnasmusyaffa@gmail.com](mailto:sultanzhalifunnasmusyaffa@gmail.com)

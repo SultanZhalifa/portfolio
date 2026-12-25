@@ -57,7 +57,7 @@ export default function makeFish(T, small) {
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const a = r * (cols + 1) + c, b = a + cols + 1; at(a, a + 1, b, a + 1, b + 1, b); }
   };
 
-  /* ---- body ---- */
+  /* body */
   const dome = (u, from) => (u <= from ? 1 : Math.sqrt(Math.max(0, 1 - ((u - from) / (1 - from)) ** 2)));
   // fuller snout than the drawn points: the last stretch swells before the dome closes it
   function outline(s) {
@@ -101,7 +101,7 @@ export default function makeFish(T, small) {
     return T.merge(parts);
   }
 
-  /* ---- skin: colour and relief ---- */
+  /* skin: colour and relief */
   function skin(s) {
     const W = T.skinWidth || (small ? 320 : 448), H = W / 2, BW = Math.round(W * BODY_U), col = new Uint8Array(W * H * 4), hgt = new Float32Array(W * H);
     const [top, bot] = outline(s), [C, R] = s.scales || [0, 0], [eu, ev, er] = s.eye;
@@ -182,7 +182,7 @@ export default function makeFish(T, small) {
     return [colorTexture(col, W, H, true), colorTexture(nrm, W, H, false)];
   }
 
-  /* ---- fins ---- */
+  /* fins */
   const RAYS = 16; // rays in one repeat of the shared texture
   const finTexture = (() => {
     const W = small ? 256 : 512, H = W / 2, d = new Uint8Array(W * H * 4);
@@ -239,7 +239,7 @@ export default function makeFish(T, small) {
     return { ...s, body: g, tex, nrm, finTex: finTexture, fins: s.fins((a, b, n = 6) => along(s.topAt, a, b, n, -0.012), (a, b, n = 6) => along(s.botAt, a, b, n, 0.012)) };
   }
 
-  /* ---- colours shared by several fish ---- */
+  /* colours shared by several fish */
   const P = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, rgb(v)]));
 
   const betta = (label, hex, finHex) => {
