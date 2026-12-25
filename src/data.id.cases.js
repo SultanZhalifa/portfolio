@@ -30,7 +30,7 @@ export const idCases = {
       ],
     },
     result: [
-      'Proyek terpilih di AI Open Innovation Challenge 2026 PT Kawan Lama Group (kategori Logistik).',
+      'Dibuat untuk AI Open Innovation Challenge 2026 PT Kawan Lama Group, kategori Logistik.',
       'Tes API backend (pytest di database sementara yang terisolasi) plus lint, unit test, dan build frontend berjalan di GitHub Actions di setiap push.',
       'Jalan dengan satu perintah docker-compose.',
     ],

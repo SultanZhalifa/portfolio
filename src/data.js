@@ -12,7 +12,7 @@ const base = {
   subtitle: internshipOver ? "Full-Stack & AI Developer" : "Software Engineer Intern · Full-Stack & AI Developer",
   availability: "Open to part-time & remote roles",
   summary:
-    "I build web, mobile, and AI apps from planning to deployment, mostly on my own. Recent work: a warehouse pest detector selected in Kawan Lama Group's AI challenge, an open-source hoax checker with about 200 automated tests, eleven browser games (six playable online), and a habit tracker for iPhone and Mac.",
+    "I build web, mobile, and AI apps from planning to deployment, mostly on my own. Recent work: a warehouse pest detector built for Kawan Lama Group's AI challenge, an open-source hoax checker with about 200 automated tests, eleven browser games (six playable online), and a habit tracker for iPhone and Mac.",
   email: "sultanzhalifunnasmusyaffa@gmail.com",
   github: "https://github.com/SultanZhalifa",
   linkedin: "https://linkedin.com/in/sultanzhalifunnasmusyaffa",
@@ -88,7 +88,7 @@ const base = {
       context: "AI Open Innovation Challenge 2026 — PT Kawan Lama Group",
       summary:
         "Warehouse pest detection with a custom-trained YOLO11 model. It sends WebSocket alerts in under 1 second, handles low-light footage with CLAHE, and has a Gemini-based RAG assistant.",
-      result: "Selected project in the AI Open Innovation Challenge 2026 (PT Kawan Lama Group).",
+      result: "Built for the AI Open Innovation Challenge 2026 (PT Kawan Lama Group), Logistics track.",
       tech: ["Python", "FastAPI", "React", "YOLO11", "OpenCV", "Gemini AI", "WebSocket", "SQLite", "Docker"],
       github: null, // repo is private now
       image: "/previews/pestguard-ai.webp",
@@ -125,7 +125,7 @@ const base = {
           ],
         },
         result: [
-          "Selected project in PT Kawan Lama Group's AI Open Innovation Challenge 2026 (Logistics).",
+          "Built for PT Kawan Lama Group's AI Open Innovation Challenge 2026, Logistics track.",
           "Backend API tests (pytest on an isolated temporary database) plus frontend lint, unit tests and build run in GitHub Actions on every push.",
           "Runs with one docker-compose command.",
         ],
