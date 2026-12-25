@@ -73,7 +73,7 @@ export const idText = {
     },
   },
 
-  languages: ['Bahasa Indonesia (bahasa ibu)', 'Bahasa Inggris (profesional)'],
+  languages: ['Bahasa Indonesia (bahasa ibu)', 'Bahasa Inggris (B2, EF SET 60/100)'],
 
   projects: {
     7: {
@@ -106,7 +106,7 @@ export const idText = {
       role: 'Dikerjakan sendiri (dibantu AI)',
       summary:
         'Prototipe credit scoring yang transparan: riwayat transaksi QRIS diubah jadi skor (AstraScore) dan pinjaman mikro berjenjang untuk pedagang kecil, yang dicicil otomatis dari penjualan.',
-      result: '41 tes (20 unit test, 21 edge case), dijalankan pada 5 persona uji.',
+      result: '44 tes (23 unit test, 21 edge case), dijalankan pada 5 persona uji.',
     },
     15: {
       subtitle: 'Habit Tracker untuk iPhone dan Mac',
@@ -121,15 +121,15 @@ export const idText = {
       context: 'Mini project mata kuliah Security Risk Management',
       summary:
         'Platform web untuk menjalankan risk assessment OCTAVE Allegro langkah demi langkah. Bisa jalan dalam mode cloud (autentikasi Supabase dengan row-level security) atau sepenuhnya offline (IndexedDB).',
-      result: '83 unit test. CI menjalankan typecheck, lint, tes dan build di setiap push.',
+      result: '93 unit test, plus tes browser dari audit sampai PDF. CI menjalankan typecheck, lint, tes dan build di setiap push.',
     },
     6: {
       subtitle: 'Aplikasi Buku Android yang Offline-First',
       role: 'Dikerjakan sendiri (dibantu AI)',
       context: 'Aplikasi Android',
       summary:
-        'Aplikasi pengelola buku offline-first, dengan progres membaca, isi otomatis dari ISBN lewat Google Books API, dan ekspor PDF/JSON.',
-      result: 'Jalan tanpa koneksi; cuma pencarian ISBN yang butuh internet. Dites dengan JUnit 4, MockK dan Turbine.',
+        'Aplikasi pengelola buku offline-first, dengan progres dan streak membaca, isi otomatis lewat scan barcode ISBN (Google Books API), widget home screen, dan ekspor PDF/JSON. Tersedia dalam bahasa Inggris dan Indonesia.',
+      result: 'Jalan tanpa koneksi; cuma pencarian ISBN yang butuh internet. 83 unit test, plus 6 tes di emulator Android lewat CI.',
     },
     13: {
       title: 'Halaman Order UMKM',
@@ -151,15 +151,15 @@ export const idText = {
       subtitle: 'Alat AI Co-Founder',
       context: 'Proyek pribadi',
       summary:
-        'Alat AI co-founder (Next.js 15, TypeScript, Claude) yang saya buat sendiri, dengan 4 fitur: skor ide 0–100, generator business model canvas, penyusun pitch, dan riset pasar. Jawaban tampil secara streaming.',
-      result: 'Live di Vercel. Husky dan lint-staged menjalankan pengecekan sebelum setiap commit.',
+        'Alat AI co-founder (Next.js 16, TypeScript, Claude) yang saya buat sendiri, dengan 4 fitur: skor ide 0–100, generator business model canvas, penyusun pitch, dan riset pasar. Jawaban tampil secara streaming.',
+      result: 'Live di Vercel. 22 unit test, dan GitHub Actions menjalankan lint, tes, build, dan audit dependency di setiap push.',
     },
     3: {
       subtitle: 'Pencatat Progres Developer',
       context: 'Proyek pribadi',
       summary:
         'Pencatat progres (Next.js 16, Prisma, PostgreSQL di Supabase, login GitHub dengan Auth.js) dengan catatan harian, heatmap streak ala GitHub, dashboard analitik, dan profil publik.',
-      result: '8 unit test untuk logika streak. GitHub Actions menjalankan typecheck, lint, dan tes di setiap push.',
+      result: '29 tes untuk logika streak, pengecekan input, dan kartu catatan. GitHub Actions menjalankan typecheck, lint, dan tes di setiap push.',
     },
     12: {
       subtitle: 'Aplikasi Mobile Pendamping Naik Kelas',
@@ -170,8 +170,8 @@ export const idText = {
       subtitle: 'Aplikasi Keuangan Local-First',
       context: 'Proyek pribadi',
       summary:
-        'Aplikasi keuangan pribadi yang sepenuhnya jalan di browser, tanpa backend dan tanpa akun. Ada skor kesehatan finansial 0–100, perkiraan uang aman dibelanjakan dan saldo akhir bulan, serta insight Gemini opsional.',
-      result: 'PWA yang bisa diinstal dan jalan offline. Tanpa API key, aplikasi bilang apa adanya, tidak pura-pura memberi saran.',
+        'Aplikasi keuangan pribadi yang sepenuhnya jalan di browser, tanpa akun. Ada skor kesehatan finansial 0–100, perkiraan uang aman dibelanjakan dan saldo akhir bulan, serta insight Gemini opsional.',
+      result: 'PWA yang bisa diinstal dan jalan offline. 15 unit test untuk logika uang dan endpoint Gemini, dijalankan di CI. Tanpa API key, aplikasi bilang apa adanya, tidak pura-pura memberi saran.',
     },
     9: {
       subtitle: 'Pencatat Keuangan Lintas Platform',
@@ -185,7 +185,7 @@ export const idText = {
       context: 'Proyek pribadi',
       summary:
         'Task manager dengan HTML, CSS, dan JavaScript murni, tanpa framework dan tanpa build step. Ada prioritas, tenggat, drag-and-drop, pencarian, dan impor/ekspor JSON.',
-      result: 'Logika inti dites dengan Vitest. GitHub Actions menjalankan lint, format, dan tes.',
+      result: '35 unit test dengan Vitest. GitHub Actions menjalankan lint, format, dan tes.',
     },
   },
 
