@@ -69,7 +69,7 @@ const base = {
     },
   ],
 
-  languages: ["Indonesian (native)", "English (professional working)"],
+  languages: ["Indonesian (native)", "English (B2, EF SET 60/100)"],
 
   // Order matters. `featured: true` projects show as cards with a screenshot,
   // the rest go in the compact list below them. `ai: true` means the app calls
@@ -289,7 +289,7 @@ const base = {
       context: "Hackathon — AstraPay 2026",
       summary:
         "Explainable credit-scoring prototype that turns QRIS transaction history into a score (AstraScore) and tiered micro-loans for small merchants, repaid automatically from sales.",
-      result: "41 tests (20 unit, 21 edge cases), run against 5 test personas.",
+      result: "44 tests (23 unit, 21 edge cases), run against 5 test personas.",
       tech: ["Next.js", "TypeScript", "Vitest", "QRIS"],
       github: "https://github.com/SultanZhalifa/naik-kelas",
       demo: null,
@@ -332,7 +332,7 @@ const base = {
         result: [
           "The whole loop works: score, loan, automatic repayment, a higher tier, points, and a second loan with a lower fee.",
           "The five profiles cover the range, from a shop that reaches the top tier to a newcomer with three months of history whose score is too low for a loan. For that profile, the what-if tool shows what would raise it.",
-          "20 unit tests with Vitest (score formula, tier boundaries, limit rule, each profile's tier, repayment and reward logic), plus an API script with 21 checks and a 9-step browser run that saves a screenshot at every screen.",
+          "23 unit tests with Vitest (score formula, tier boundaries, limit rule, each profile's tier, repayment and reward logic), plus an API script with 21 checks and a 9-step browser run that saves a screenshot at every screen.",
           "Built for the AstraPay Hackathon 2026 by Team Andalusia, with a pitch outline and prepared answers for likely questions from the judges.",
         ],
         limits: [
@@ -389,7 +389,7 @@ const base = {
       context: "Security Risk Management mini project",
       summary:
         "Web platform for running OCTAVE Allegro risk assessments step by step. Works in cloud mode (Supabase auth with row-level security) or fully offline (IndexedDB).",
-      result: "83 unit tests. CI runs typecheck, lint, tests and build on every push.",
+      result: "93 unit tests, plus a browser test from audit to PDF. CI runs typecheck, lint, tests and build on every push.",
       tech: ["TypeScript", "Vite", "Supabase", "IndexedDB", "Vitest", "ESLint", "GitHub Actions CI"],
       github: "https://github.com/SultanZhalifa/srmaudit-octave-allegro",
       demo: null,
@@ -435,12 +435,12 @@ const base = {
           },
           {
             title: "Quality gates on every push",
-            text: "Strict TypeScript, ESLint with zero warnings allowed, a Prettier check, the tests and the build all run in CI on every push and pull request. The build works with empty Supabase variables, which is how local mode is built.",
+            text: "Strict TypeScript, ESLint with zero warnings allowed, a Prettier check, the tests, the build and a browser test all run in CI on every push and pull request. The build works with empty Supabase variables, which is how local mode is built.",
           },
         ],
         result: [
           "Fourteen pages: dashboard, users, organisation, assets, threats, risks, audit checklist, evidence, compliance, findings, an assistant, the report, settings and docs.",
-          "83 unit tests in 12 files, run on Node 20 and Node 26: the four engines, rating a risk, HTML escaping, the local storage adapter (including salted passwords and upgrading an old hash) on a fake IndexedDB, the Supabase adapter against a fake client, role-based page access and the assistant.",
+          "93 unit tests in 13 files, plus a Playwright test that goes from the audit to the PDF report in Chromium. The unit tests cover the four engines, rating a risk, HTML escaping, the local storage adapter (including salted passwords and upgrading an old hash) on a fake IndexedDB, the Supabase adapter against a fake client, role-based page access and the assistant.",
           "Each vulnerability category is mapped to real ISO/IEC 27001:2022 Annex A and NIST CSF 2.0 control identifiers.",
           "A later pass fixed what the first version got wrong: a public evidence bucket, unsalted password hashes, the Gemini key sent in a URL, an outdated setup guide, and development dependencies with known vulnerabilities. npm audit now reports none.",
           "Three architecture decision records and an architecture document in the repo.",
@@ -463,8 +463,8 @@ const base = {
       period: "Dec 2025 — Present",
       context: "Android app",
       summary:
-        "Offline-first book management app with reading progress, ISBN auto-fill from the Google Books API, and PDF/JSON export.",
-      result: "Works without a connection; only the ISBN lookup needs internet. Tested with JUnit 4, MockK and Turbine.",
+        "Offline-first book management app with reading progress and streaks, ISBN auto-fill by barcode scan (Google Books API), a home screen widget, and PDF/JSON export. In English and Indonesian.",
+      result: "Works without a connection; only the ISBN lookup needs internet. 83 unit tests, plus 6 tests on an Android emulator in CI.",
       tech: ["Kotlin", "MVVM", "Room", "Coroutines", "Flow", "JUnit 4", "MockK", "Turbine", "GitHub Actions CI"],
       github: "https://github.com/SultanZhalifa/MiniBookLibrary",
       demo: null,
@@ -474,11 +474,11 @@ const base = {
         problem:
           "A reading list should keep working without a connection, and adding a book shouldn't mean typing everything in. The app began as a class project in Java with raw SQLite, then was rewritten from scratch in Kotlin with MVVM, Room and Material 3.",
         flow: [
-          "Sign up or sign in. Passwords are stored as a salted SHA-256 hash, and the session is kept in SharedPreferences so the app opens straight to the dashboard.",
+          "Sign up or sign in. Passwords are stored as a salted PBKDF2 hash, and the session is kept in SharedPreferences so the app opens straight to the dashboard.",
           "Add a book by hand, or type or scan an ISBN. The scanner uses CameraX and ML Kit, and the lookup asks the Google Books API for the title, author, year, category and page count. It only fills fields that are still empty, and gives up after 8 seconds.",
           "Covers come from the system photo picker, which needs no permission on Android 13 and later. The image is copied into the app's own storage so it survives a reinstall.",
           "The library list searches as you type, sorts by title, date added or rating, and filters by reading status (want to read, reading, finished). The sort and filter choices are remembered.",
-          "Every screen reads from Room through Flow, so the dashboard, the list and the counters update by themselves when a book changes.",
+          "Every screen reads from Room through Flow, so the dashboard, the list and the counters update by themselves when a book changes. Moving a book's current page forward is logged per day, which gives the reading streak and the pages per day.",
           "The library can be exported to PDF or JSON, and a JSON backup can be imported. Importing adds the books instead of replacing the existing ones. A home screen widget shows what is currently being read.",
         ],
         decisions: [
@@ -503,19 +503,20 @@ const base = {
             text: "The ISBN lookup fills a field only if it is blank, and a unit test checks that existing input is left alone.",
           },
           {
-            title: "Say how far the password hashing goes",
-            text: "The hasher uses a random salt per user with SHA-256, and the code's own comment explains why: bcrypt or Argon2 would add a dependency, and this is an offline app where the realistic threat is a leaked database file. The same comment says real production code should use a memory-hard function.",
+            title: "Slow password hashing, without a new library",
+            text: "The first version used one round of salted SHA-256, which a graphics card can guess billions of times a second. New hashes use PBKDF2-SHA256 with a random salt and 600,000 iterations. It ships with Android, so it adds no library. An old hash still works and is replaced the next time that user signs in.",
           },
         ],
         result: [
-          "51 unit tests with JUnit 4, MockK, Turbine and the coroutines test library. They cover the ISBN parser, both repositories, enum storage, the password hasher and three ViewModels (sign-in, add or edit a book, and the book list).",
-          "GitHub Actions runs the unit tests and builds a debug APK on every push and pull request, and keeps the APK for 14 days.",
-          "Works on Android 5.0 and later and targets Android 14.",
+          "83 unit tests with JUnit 4, MockK, Turbine and the coroutines test library. They cover the ISBN check and parser, both repositories, reading streaks, backups, a database migration, the password hasher and three ViewModels (sign-in, add or edit a book, and the book list).",
+          "6 tests run on an Android 15 emulator in CI: backup, PDF export, the widget, and a tour that opens every screen in light, dark and Indonesian and saves a screenshot of each.",
+          "GitHub Actions runs the unit tests, Android Lint and both builds on every push and pull request, and keeps the debug APK for 14 days.",
+          "Works on Android 8.0 and later and targets Android 16.",
           "Three reading states, page progress, a 1 to 5 rating, a dashboard with the average rating and a status breakdown, a three-slide onboarding and a light, dark or system theme.",
         ],
         limits: [
-          "The 51 tests are JVM unit tests. There are no instrumented tests, so the screens, the camera scanner and the widget aren't tested automatically.",
-          "Passwords use a single round of salted SHA-256, which the code itself says is not suited for production. The account exists only on the device, so it guards the local library and not an online account.",
+          "The emulator tour checks that every screen opens and draws, not that every button works, and the camera scanner isn't tested automatically.",
+          "The account exists only on the device, so it guards the local library and not an online account.",
           "Books are kept in an unencrypted Room database, and there is no cloud sync. Moving a library to another phone means exporting and importing JSON.",
           "The ISBN lookup depends on the public Google Books API, and finds nothing when there is no connection or no match.",
         ],
@@ -571,9 +572,9 @@ const base = {
       period: "Jun 2026",
       context: "Personal project",
       summary:
-        "Solo-built AI co-founder tool (Next.js 15, TypeScript, Claude) with 4 tools: a 0–100 idea score, a business model canvas generator, a pitch crafter, and market research. Answers stream in real time.",
-      result: "Live on Vercel. Husky and lint-staged run checks before each commit.",
-      tech: ["Next.js 15", "TypeScript", "Tailwind CSS v4", "shadcn/ui", "Framer Motion", "Vercel AI SDK", "Anthropic Claude", "OpenRouter"],
+        "Solo-built AI co-founder tool (Next.js 16, TypeScript, Claude) with 4 tools: a 0–100 idea score, a business model canvas generator, a pitch crafter, and market research. Answers stream in real time.",
+      result: "Live on Vercel. 22 unit tests, and GitHub Actions runs lint, tests, build and a dependency audit on every push.",
+      tech: ["Next.js 16", "TypeScript", "Tailwind CSS v4", "shadcn/ui", "Framer Motion", "Vercel AI SDK", "Anthropic Claude", "OpenRouter"],
       github: "https://github.com/SultanZhalifa/FounderIQ",
       demo: "https://founderiq.vercel.app",
       ai: true,
@@ -585,7 +586,7 @@ const base = {
           "A small provider layer (Anthropic and OpenRouter) so the model can be switched at runtime.",
         ],
         result: [
-          "Live at founderiq.vercel.app, built with Next.js 15 and TypeScript, with Husky and lint-staged pre-commit checks.",
+          "Live at founderiq.vercel.app, built with Next.js 16 and TypeScript. 22 unit tests cover the export, the request checks and the rate limiter.",
           "Gives an idea score (0–100), a 9-box Business Model Canvas, a pitch, and TAM/SAM/SOM market numbers in one flow.",
         ],
       },
@@ -599,7 +600,7 @@ const base = {
       context: "Personal project",
       summary:
         "Progress tracker (Next.js 16, Prisma, PostgreSQL on Supabase, GitHub login with Auth.js) with daily entries, a GitHub-style streak heatmap, an analytics dashboard, and public profiles.",
-      result: "8 unit tests on the streak logic. GitHub Actions runs typecheck, lint, and tests on every push.",
+      result: "29 tests on the streak logic, the input checks and the entry card. GitHub Actions runs typecheck, lint, and tests on every push.",
       tech: ["Next.js 16", "TypeScript", "Prisma", "PostgreSQL", "Supabase", "Auth.js", "Tailwind CSS", "shadcn/ui", "Recharts", "Vitest"],
       github: "https://github.com/SultanZhalifa/devlog",
       demo: null, // Supabase database paused (free plan allows 2 active projects)
@@ -634,8 +635,8 @@ const base = {
       subtitle: "Local-First Finance App",
       context: "Personal project",
       summary:
-        "Personal finance app that runs fully in the browser, with no backend or account. It gives a 0–100 financial health score, safe-to-spend and month-end forecasts, and optional Gemini insights.",
-      result: "Installable offline PWA. Without an API key it says so instead of faking advice.",
+        "Personal finance app that runs fully in the browser, with no account. It gives a 0–100 financial health score, safe-to-spend and month-end forecasts, and optional Gemini insights.",
+      result: "Installable offline PWA. 15 unit tests on the money logic and the Gemini endpoint, run in CI. Without an API key it says so instead of faking advice.",
       tech: ["React 19", "Vite", "Chart.js", "Framer Motion", "Gemini AI", "PWA"],
       github: "https://github.com/SultanZhalifa/fintrack-ai",
       demo: "https://financetrackersultan.vercel.app/",
@@ -643,13 +644,14 @@ const base = {
       caseStudy: {
         problem: "Most finance apps need an account and upload your data to a server, and some show fake \"AI advice\" even when no model is set up.",
         approach: [
-          "Everything runs in the browser (React 19 and Vite). No backend, no account.",
+          "All data stays in the browser (React 19 and Vite), with no account. The only server code is one small function that keeps the Gemini key off the page.",
           "A health score (0–100) from savings rate, budget adherence, expense stability, and emergency buffer, plus safe-to-spend and month-end forecasts.",
           "Multiple accounts, recurring transactions, CSV/JSON backup, and optional Gemini insights.",
         ],
         result: [
           "Installable offline PWA, live at financetrackersultan.vercel.app.",
-          "Without an API key it asks for one instead of faking advice.",
+          "15 unit tests cover the money logic and the Gemini endpoint, and run in GitHub Actions.",
+          "Without an API key it says one is needed instead of faking advice.",
         ],
       },
     },
@@ -684,7 +686,7 @@ const base = {
       context: "Personal project",
       summary:
         "Task manager in plain HTML, CSS, and JavaScript, with no frameworks or build step. It has priorities, due dates, drag-and-drop, search, and JSON import/export.",
-      result: "Core logic is covered by Vitest. GitHub Actions runs lint, format, and tests.",
+      result: "35 unit tests with Vitest. GitHub Actions runs lint, format, and tests.",
       tech: ["HTML5", "CSS3", "JavaScript (ES6+)", "Vitest", "ESLint", "GitHub Actions"],
       github: "https://github.com/SultanZhalifa/TaskFlow",
       demo: null,

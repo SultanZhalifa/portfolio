@@ -186,7 +186,7 @@ export const idCases = {
     result: [
       'Seluruh alurnya jalan: skor, pinjaman, cicilan otomatis, tingkat yang naik, poin, dan pinjaman kedua dengan biaya lebih rendah.',
       'Lima profil mencakup semua kemungkinan, dari toko yang mencapai tingkat tertinggi sampai pendatang baru dengan riwayat tiga bulan yang skornya terlalu rendah untuk pinjaman. Untuk profil itu, alat what-if menunjukkan apa yang bisa menaikkan skornya.',
-      '20 unit test dengan Vitest (rumus skor, batas tingkat, aturan plafon, tingkat tiap profil, logika cicilan dan hadiah), plus skrip API dengan 21 pengecekan dan uji browser 9 langkah yang menyimpan screenshot di setiap layar.',
+      '23 unit test dengan Vitest (rumus skor, batas tingkat, aturan plafon, tingkat tiap profil, logika cicilan dan hadiah), plus skrip API dengan 21 pengecekan dan uji browser 9 langkah yang menyimpan screenshot di setiap layar.',
       'Dibuat untuk AstraPay Hackathon 2026 oleh Team Andalusia, lengkap dengan kerangka pitch dan jawaban yang disiapkan untuk pertanyaan juri.',
     ],
     limits: [
@@ -260,12 +260,12 @@ export const idCases = {
       },
       {
         title: 'Quality gate di setiap push',
-        text: 'TypeScript strict, ESLint tanpa satu warning pun, pengecekan Prettier, tes, dan build semuanya berjalan di CI di setiap push dan pull request. Build tetap jalan dengan variabel Supabase kosong, dan begitu juga cara build mode lokal.',
+        text: 'TypeScript strict, ESLint tanpa satu warning pun, pengecekan Prettier, tes, build, dan satu tes browser semuanya berjalan di CI di setiap push dan pull request. Build tetap jalan dengan variabel Supabase kosong, dan begitu juga cara build mode lokal.',
       },
     ],
     result: [
       'Empat belas halaman: dashboard, pengguna, organisasi, aset, ancaman, risiko, checklist audit, bukti, kepatuhan, temuan, asisten, laporan, pengaturan, dan dokumentasi.',
-      '83 unit test di 12 file, dijalankan di Node 20 dan Node 26: keempat mesin, penilaian risiko, escaping HTML, adapter penyimpanan lokal (termasuk password ber-salt dan pembaruan hash lama) di IndexedDB palsu, adapter Supabase dengan klien palsu, akses halaman berdasarkan role, dan asisten.',
+      '93 unit test di 13 file, plus satu tes Playwright yang berjalan dari audit sampai laporan PDF di Chromium. Unit test-nya mencakup keempat mesin, penilaian risiko, escaping HTML, adapter penyimpanan lokal (termasuk password ber-salt dan pembaruan hash lama) di IndexedDB palsu, adapter Supabase dengan klien palsu, akses halaman berdasarkan role, dan asisten.',
       'Setiap kategori kerentanan dipetakan ke identifier kontrol ISO/IEC 27001:2022 Annex A dan NIST CSF 2.0 yang asli.',
       'Perbaikan berikutnya membereskan kesalahan versi pertama: bucket bukti yang publik, hash password tanpa salt, key Gemini yang dikirim lewat URL, panduan setup yang usang, dan dependency development dengan kerentanan yang diketahui. npm audit sekarang tidak menemukan apa pun.',
       'Tiga architecture decision record dan satu dokumen arsitektur di repo.',
@@ -285,11 +285,11 @@ export const idCases = {
     problem:
       'Daftar bacaan harus tetap jalan tanpa koneksi, dan menambah buku tidak seharusnya berarti mengetik semuanya. Aplikasi ini awalnya proyek kuliah dengan Java dan SQLite mentah, lalu ditulis ulang dari nol dengan Kotlin, MVVM, Room, dan Material 3.',
     flow: [
-      'Daftar atau masuk. Password disimpan sebagai hash SHA-256 ber-salt, dan sesi disimpan di SharedPreferences supaya aplikasi langsung terbuka di dashboard.',
+      'Daftar atau masuk. Password disimpan sebagai hash PBKDF2 ber-salt, dan sesi disimpan di SharedPreferences supaya aplikasi langsung terbuka di dashboard.',
       'Tambah buku secara manual, atau ketik atau scan ISBN. Scanner memakai CameraX dan ML Kit, dan pencarian meminta judul, penulis, tahun, kategori, dan jumlah halaman ke Google Books API. Pencarian hanya mengisi field yang masih kosong, dan menyerah setelah 8 detik.',
       'Sampul diambil dari photo picker sistem, yang tidak butuh izin di Android 13 ke atas. Gambarnya disalin ke penyimpanan aplikasi sendiri supaya tetap ada setelah instal ulang.',
       'Daftar perpustakaan mencari sambil mengetik, mengurutkan berdasarkan judul, tanggal ditambahkan, atau rating, dan menyaring berdasarkan status baca (ingin dibaca, sedang dibaca, selesai). Pilihan urutan dan filter diingat.',
-      'Setiap layar membaca dari Room lewat Flow, jadi dashboard, daftar, dan penghitung ter-update sendiri saat ada buku yang berubah.',
+      'Setiap layar membaca dari Room lewat Flow, jadi dashboard, daftar, dan penghitung ter-update sendiri saat ada buku yang berubah. Setiap kali halaman terakhir sebuah buku maju, selisihnya dicatat per hari, dan dari situ muncul streak membaca dan jumlah halaman per hari.',
       'Perpustakaan bisa diekspor ke PDF atau JSON, dan backup JSON bisa diimpor. Impor menambahkan buku, bukan mengganti yang sudah ada. Widget home screen menampilkan buku yang sedang dibaca.',
     ],
     decisions: [
@@ -314,19 +314,20 @@ export const idCases = {
         text: 'Pencarian ISBN hanya mengisi field yang kosong, dan satu unit test memastikan input yang sudah ada tidak diubah.',
       },
       {
-        title: 'Jujur soal sejauh mana hashing password-nya',
-        text: 'Hasher memakai salt acak per pengguna dengan SHA-256, dan komentar di kodenya menjelaskan alasannya: bcrypt atau Argon2 akan menambah dependency, dan ini aplikasi offline di mana ancaman realistisnya adalah file database yang bocor. Komentar yang sama menyebut kode produksi seharusnya memakai fungsi memory-hard.',
+        title: 'Hashing password yang lambat, tanpa library baru',
+        text: 'Versi pertama memakai satu putaran SHA-256 ber-salt, yang bisa ditebak kartu grafis miliaran kali per detik. Hash baru memakai PBKDF2-SHA256 dengan salt acak dan 600.000 iterasi. Fungsi ini sudah ada di Android, jadi tidak menambah library. Hash lama tetap berlaku dan diganti saat pengguna itu masuk berikutnya.',
       },
     ],
     result: [
-      '51 unit test dengan JUnit 4, MockK, Turbine, dan library tes coroutines. Tesnya mencakup parser ISBN, kedua repository, penyimpanan enum, hasher password, dan tiga ViewModel (login, tambah atau edit buku, dan daftar buku).',
-      'GitHub Actions menjalankan unit test dan membangun APK debug di setiap push dan pull request, dan menyimpan APK-nya selama 14 hari.',
-      'Jalan di Android 5.0 ke atas dan menargetkan Android 14.',
+      '83 unit test dengan JUnit 4, MockK, Turbine, dan library tes coroutines. Tesnya mencakup pengecekan dan parser ISBN, kedua repository, streak membaca, backup, migrasi database, hasher password, dan tiga ViewModel (login, tambah atau edit buku, dan daftar buku).',
+      '6 tes berjalan di emulator Android 15 lewat CI: backup, ekspor PDF, widget, dan tur yang membuka setiap layar dalam mode terang, gelap, dan bahasa Indonesia sambil menyimpan screenshot-nya.',
+      'GitHub Actions menjalankan unit test, Android Lint, dan kedua build di setiap push dan pull request, dan menyimpan APK debug selama 14 hari.',
+      'Jalan di Android 8.0 ke atas dan menargetkan Android 16.',
       'Tiga status baca, progres halaman, rating 1 sampai 5, dashboard dengan rata-rata rating dan rincian status, onboarding tiga slide, dan tema terang, gelap, atau mengikuti sistem.',
     ],
     limits: [
-      '51 tes itu adalah unit test JVM. Tidak ada instrumented test, jadi layar, scanner kamera, dan widget tidak dites otomatis.',
-      'Password memakai satu putaran SHA-256 ber-salt, yang menurut kodenya sendiri tidak cocok untuk produksi. Akunnya hanya ada di perangkat, jadi yang dilindungi adalah perpustakaan lokal, bukan akun online.',
+      'Tur di emulator mengecek bahwa setiap layar terbuka dan tergambar, bukan bahwa setiap tombol berfungsi, dan scanner kamera tidak dites otomatis.',
+      'Akunnya hanya ada di perangkat, jadi yang dilindungi adalah perpustakaan lokal, bukan akun online.',
       'Buku disimpan di database Room tanpa enkripsi, dan tidak ada sinkronisasi cloud. Memindahkan perpustakaan ke HP lain berarti ekspor dan impor JSON.',
       'Pencarian ISBN bergantung pada Google Books API publik, dan tidak menemukan apa pun kalau tidak ada koneksi atau tidak ada yang cocok.',
     ],
@@ -358,7 +359,7 @@ export const idCases = {
       'Lapisan provider kecil (Anthropic dan OpenRouter) supaya model bisa diganti saat aplikasi berjalan.',
     ],
     result: [
-      'Live di founderiq.vercel.app, dibangun dengan Next.js 15 dan TypeScript, dengan pengecekan pre-commit lewat Husky dan lint-staged.',
+      'Live di founderiq.vercel.app, dibangun dengan Next.js 16 dan TypeScript. 22 unit test mencakup ekspor, pengecekan request, dan rate limiter.',
       'Memberi skor ide (0–100), Business Model Canvas 9 kotak, pitch, dan angka pasar TAM/SAM/SOM dalam satu alur.',
     ],
   },
@@ -383,13 +384,14 @@ export const idCases = {
     problem:
       'Kebanyakan aplikasi keuangan butuh akun dan mengunggah datamu ke server, dan sebagian menampilkan "saran AI" palsu walaupun tidak ada model yang terpasang.',
     approach: [
-      'Semuanya berjalan di browser (React 19 dan Vite). Tanpa backend, tanpa akun.',
+      'Semua data tetap di browser (React 19 dan Vite), tanpa akun. Satu-satunya kode server adalah fungsi kecil yang menjaga key Gemini supaya tidak ada di halaman.',
       'Skor kesehatan (0–100) dari rasio tabungan, kepatuhan anggaran, stabilitas pengeluaran, dan dana darurat, plus perkiraan uang aman dibelanjakan dan saldo akhir bulan.',
       'Banyak akun, transaksi berulang, backup CSV/JSON, dan insight Gemini opsional.',
     ],
     result: [
       'PWA yang bisa diinstal dan jalan offline, live di financetrackersultan.vercel.app.',
-      'Tanpa API key, aplikasi meminta key, bukan pura-pura memberi saran.',
+      '15 unit test mencakup logika uang dan endpoint Gemini, dan berjalan di GitHub Actions.',
+      'Tanpa API key, aplikasi bilang key-nya dibutuhkan, bukan pura-pura memberi saran.',
     ],
   },
 
