@@ -1,12 +1,11 @@
-// Runs last in `npm run build`. Renders the home page with the server build from
-// src/entry-server.jsx and puts the HTML inside <div id="root"> of two pages:
-// dist/index.html (English) and dist/id/index.html (Indonesian, with its own meta tags).
-// main.jsx then hydrates that markup instead of drawing the page from scratch.
-// The /work/<slug> share pages are written before this, so they keep an empty root
-// and the app draws the case study there.
+// Runs last in `npm run build`. Renders the site with the server build from src/entry-server.jsx
+// and writes real HTML pages, once per language:
+//   dist/index.html, dist/id/index.html                 the home page
+//   dist/work/<slug>/index.html, dist/id/work/<slug>/…  one page per case study
+// Each page has its own title, description, preview image and text, so link previews and search
+// engines see the project without running JavaScript. main.jsx then hydrates the markup.
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { existsSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 
 const dist = new URL('../dist/', import.meta.url);
 const ssrDir = new URL('../dist-ssr/', import.meta.url);
@@ -14,24 +13,21 @@ const entry = new URL('entry-server.js', ssrDir).href;
 
 // The language is read once when the app's modules load, so each one renders in its own process.
 const renderIn = (lang) =>
-  execFileSync(
+  JSON.parse(execFileSync(
     process.execPath,
-    ['--input-type=module', '-e', `const { render } = await import(${JSON.stringify(entry)}); process.stdout.write(render());`],
-    { env: { ...process.env, SITE_LANG: lang }, maxBuffer: 16 * 1024 * 1024, encoding: 'utf8' },
-  );
+    ['--input-type=module', '-e', `const { renderAll } = await import(${JSON.stringify(entry)}); process.stdout.write(JSON.stringify(renderAll()));`],
+    { env: { ...process.env, SITE_LANG: lang }, maxBuffer: 32 * 1024 * 1024, encoding: 'utf8' },
+  ));
 
 const source = readFileSync(new URL('index.html', dist), 'utf8');
 const site = source.match(/<link rel="canonical" href="([^"]+)"/)[1].replace(/\/$/, '');
 const empty = '<div id="root"></div>';
 if (!source.includes(empty)) throw new Error('prerender: <div id="root"></div> not found in dist/index.html');
 
-const alternates = [
-  `<link rel="alternate" hreflang="en" href="${site}/" />`,
-  `<link rel="alternate" hreflang="id" href="${site}/id/" />`,
-  `<link rel="alternate" hreflang="x-default" href="${site}/" />`,
-].join('\n    ');
+const escape = (text) =>
+  text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-// Replace exactly one match, or fail the build instead of shipping English tags on /id/.
+// Replace exactly one match, or fail the build instead of shipping a page with the wrong tags.
 function swap(page, pattern, value, label) {
   let count = 0;
   const out = page.replace(pattern, (_, before, after) => {
@@ -46,43 +42,71 @@ const meta = (attr, key) => new RegExp(`(<meta ${attr}="${key}" content=")[^"]*(
 const idDescription =
   'Mahasiswa Informatika (Cyber Security) yang membangun proyek web, mobile, dan AI. Magang software engineer di Kementerian PANRB, Jul 2026 sampai Jan 2027. Terbuka untuk kerja paruh waktu atau remote.';
 
-const pages = [
-  { lang: 'en', file: 'index.html', head: (page) => page },
-  {
-    lang: 'id',
-    file: 'id/index.html',
-    head: (page) => {
-      page = swap(page, /(<html lang=")en(">)/g, 'id', '<html lang>');
-      page = swap(page, meta('name', 'description'), idDescription, 'description');
-      page = swap(page, /(<link rel="canonical" href=")[^"]*(")/g, `${site}/id/`, 'canonical');
-      page = swap(page, meta('property', 'og:description'), idDescription, 'og:description');
-      page = swap(page, meta('property', 'og:url'), `${site}/id/`, 'og:url');
-      page = swap(page, meta('name', 'twitter:description'), idDescription, 'twitter:description');
-      return page;
-    },
-  },
-];
+// `path` is the page's address without the language, '' for the home page.
+function writePage({ lang, path, html, title, description, image, imageAlt, type }) {
+  const url = (l) => `${site}/${l === 'id' ? 'id/' : ''}${path}`;
+  let page = source;
+  if (lang === 'id') page = swap(page, /(<html lang=")en(">)/g, 'id', '<html lang>');
+  page = swap(page, /(<link rel="canonical" href=")[^"]*(")/g, url(lang), 'canonical');
+  page = swap(page, meta('property', 'og:url'), url(lang), 'og:url');
+  if (title) {
+    page = swap(page, /(<title>)[^<]*(<\/title>)/g, escape(title), '<title>');
+    page = swap(page, meta('property', 'og:title'), escape(title), 'og:title');
+    page = swap(page, meta('name', 'twitter:title'), escape(title), 'twitter:title');
+  }
+  if (description) {
+    page = swap(page, meta('name', 'description'), escape(description), 'description');
+    page = swap(page, meta('property', 'og:description'), escape(description), 'og:description');
+    page = swap(page, meta('name', 'twitter:description'), escape(description), 'twitter:description');
+  }
+  if (image) {
+    page = swap(page, meta('property', 'og:image'), image, 'og:image');
+    page = swap(page, meta('name', 'twitter:image'), image, 'twitter:image');
+    page = swap(page, meta('property', 'og:image:alt'), escape(imageAlt), 'og:image:alt');
+  }
+  if (type) page = swap(page, meta('property', 'og:type'), type, 'og:type');
 
-for (const { lang, file, head } of pages) {
-  const app = renderIn(lang);
-  if (!app.includes('id="projects"')) throw new Error(`prerender: ${lang} HTML has no projects section`);
-  let page = head(source).replace('</title>', `</title>\n    ${alternates}`);
-  page = page.replace(empty, `<div id="root">${app}</div>`);
-  const target = new URL(file, dist);
-  mkdirSync(new URL('.', target), { recursive: true });
-  writeFileSync(target, page);
-  console.log(`prerender: wrote ${Math.round(app.length / 1024)} KB of ${lang} HTML into ${fileURLToPath(target).split('/dist/')[1]}`);
+  const alternates = [['en', 'en'], ['id', 'id'], ['x-default', 'en']]
+    .map(([hreflang, l]) => `<link rel="alternate" hreflang="${hreflang}" href="${url(l)}" />`)
+    .join('\n    ');
+  page = page.replace('</title>', `</title>\n    ${alternates}`);
+  // A function, so a "$&" in the text can't be read as a replacement pattern.
+  page = page.replace(empty, () => `<div id="root">${html}</div>`);
+
+  const file = new URL(`${lang === 'id' ? 'id/' : ''}${path}${path ? '/' : ''}index.html`, dist);
+  mkdirSync(new URL('.', file), { recursive: true });
+  writeFileSync(file, page);
+  return url(lang);
 }
 
-// Indonesian home in the sitemap, after the English one.
+const caseUrls = [];
+for (const lang of ['en', 'id']) {
+  const { home, cases } = renderIn(lang);
+  if (!home.includes('id="projects"')) throw new Error(`prerender: ${lang} home page has no projects section`);
+  writePage({ lang, path: '', html: home, description: lang === 'id' ? idDescription : undefined });
+
+  for (const { slug, title, subtitle, summary, html } of cases) {
+    if (!html.includes('id="cs-title"')) throw new Error(`prerender: ${lang} page for ${slug} has no case study in it`);
+    const image = existsSync(new URL(`og/${slug}.jpg`, dist)) ? `${site}/og/${slug}.jpg` : `${site}/og-image.png`;
+    caseUrls.push(writePage({
+      lang,
+      path: `work/${slug}`,
+      html,
+      title: `${title}: ${subtitle} | Sultan Zhalifunnas`,
+      description: summary,
+      image,
+      imageAlt: lang === 'id' ? `Studi kasus ${title}` : `${title} case study`,
+      type: 'article',
+    }));
+  }
+  console.log(`prerender: wrote the ${lang} home page and ${cases.length} case studies`);
+}
+
+// The English home page is already in public/sitemap.xml.
 const sitemapFile = new URL('sitemap.xml', dist);
-const sitemap = readFileSync(sitemapFile, 'utf8');
-writeFileSync(
-  sitemapFile,
-  sitemap.replace(
-    '</url>',
-    `</url>\n  <url>\n    <loc>${site}/id/</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.9</priority>\n  </url>`,
-  ),
-);
+const entryFor = (url, priority) =>
+  `  <url>\n    <loc>${url}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>${priority}</priority>\n  </url>\n`;
+const entries = entryFor(`${site}/id/`, '0.9') + caseUrls.map((url) => entryFor(url, '0.8')).join('');
+writeFileSync(sitemapFile, readFileSync(sitemapFile, 'utf8').replace('</urlset>', `${entries}</urlset>`));
 
 rmSync(ssrDir, { recursive: true, force: true });

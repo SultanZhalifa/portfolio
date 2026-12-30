@@ -159,7 +159,7 @@ const base = {
           "The games sit behind a link in an Instagram bio, so they have to open at once, work on a phone with nothing to install, and give people a reason to come back. Leaderboards reset every Monday, so everyone starts from zero each week.",
         flow: [
           "Five score games (stacking blocks, a piano-tiles style game, a gravity flipper, a track runner and a mosquito swatter) run on a canvas in the browser. Sound is made with Web Audio, so there are no sound files.",
-          "When a round ends, the score goes to the database through a function call. The function checks the game, the score range and who owns the name before it saves anything.",
+          "When a round ends, the score goes to the database through a function call. The function checks the game, the score range and who owns the name before it saves anything. For stacking blocks and the gravity flipper it also replays the round from the player's taps, and the score has to match.",
           "Names are claimed per phone: the first phone to use a name keeps it, proven by a random token that only exists on that phone. The database stores a hash of the token.",
           "Each day one of the five games is the daily challenge. The date seeds the level, so everyone gets the same one, and the database decides which game counts for that day.",
           "Chess, the stickman fighter, soccer, the samurai duel and 8-ball can be played against a bot, online, or (all but the samurai duel) on one phone. In the real-time games the server runs the match at 60 simulation steps a second and sends snapshots 30 times a second, and phones only send their inputs. Chess moves and 8-ball shots are run on the server too.",
@@ -196,11 +196,11 @@ const base = {
           "Eleven games from one link: five score games, and six that can be played online, plus against a bot or on one phone for most of them.",
           "Live at sultan-arcade.pages.dev. From launch on 16 October to the end of November 2026, 34 different player names put 170 scores on the leaderboards (counted from the database in December 2026).",
           "Weekly and all-time leaderboards, a daily challenge, score cards sized for Instagram stories, and a link that challenges a friend to beat a score.",
-          "20 test files check the simulations, bots, puzzles and progress backups in about 15 seconds without a server, and a second suite starts the game server locally and plays matches against it.",
+          "More than 20 test files check the simulations, bots, puzzles and progress backups in about 15 seconds without a server, and a second suite starts the game server locally and plays matches against it.",
           "A stamp book of 16 hard achievements that unlock colours, and a backup code for progress that merges instead of overwriting.",
         ],
         limits: [
-          "Scores come from the player's phone, so someone technical can still submit a fake score under their own name. The database caps the score per game and limits submissions, but it can't replay the game.",
+          "The server replays every tap in two of the score games (stacking blocks and the gravity flipper) before it accepts a score. The other three are only checked for a sensible score and round length, so someone technical can still submit a fake one under their own name.",
           "The tests cover game logic and the server, not what is drawn on screen, so layout problems on unusual phone sizes are still found by hand.",
           "Name ownership is only checked for the leaderboard. In chess and the real-time games anyone can use any name.",
           "Online matches draw the server's picture without prediction on the phone, so a weak connection shows up as a short delay or the opponent jumping.",

@@ -36,7 +36,7 @@ Project fields worth knowing:
 - `featured: true` shows the project as a card with its screenshot; the rest go in the list below.
 - `ai: true` marks apps that call an AI model (hero stat and the AI & Vision filter).
 - A project with a `caseStudy` gets its own page at `#/work/<slug>` (the slug is the title in lower case with dashes, e.g. `#/work/pestguard-ai`). It shows The Problem, then How It Works (`flow`) or What I Built (`approach`), then Decisions, Model Results (`metrics`), Results and Known Limits (`limits`), and skips any block the project doesn't have. Hash routes need no server rewrite rules.
-- Share links use `/work/<slug>` (the **Copy link** button on a case study gives this form). After `vite build`, `scripts/share-pages.mjs` writes `dist/work/<slug>/index.html` for every case study with that project's title, description and preview image, so LinkedIn and WhatsApp show the project instead of the home page, and adds those addresses to `sitemap.xml`. The app moves `/work/<slug>` into `#/work/<slug>` on load.
+- Share links use `/work/<slug>` (the **Copy link** button on a case study gives this form). On the Indonesian page the form is `/id/work/<slug>`. The build writes a real page for each one (see Prerendering), so LinkedIn, WhatsApp and Google show the project instead of the home page. The app moves `/work/<slug>` into `#/work/<slug>` on load.
 - Preview images are `public/og/<slug>.jpg` (1200×630). They are not made during the build: after adding a case study or changing a title, subtitle or screenshot, run `npm run og-images` (uses the local Chrome; set `CHROME_PATH` if it isn't in the default macOS location) and commit the images. A case study without one falls back to `og-image.png`.
 - The aquarium fish are shaped and coloured in `src/aquarium/fish.js`. After changing one, run `npm run fish-skins` (also uses the local Chrome) and commit `fish-skin.webp` and `fish-relief.webp`.
 - Screenshots live in `public/previews/<github-repo-name>.webp` (1000×625). Use `image` for a custom path, or `screenshot: false` if there's no real screenshot yet. A featured card without one can show `highlight: { value, label }` instead.
@@ -49,7 +49,7 @@ The site has an Indonesian copy at `/id/`, with an **EN / ID** switch in the nav
 
 ## Prerendering
 
-`npm run build` also renders the home page to HTML at build time, once per language (`src/entry-server.jsx`, `scripts/prerender.mjs` writes `dist/index.html` and `dist/id/index.html` with Indonesian meta tags and hreflang links), so search engines and slow phones see the content before the JavaScript loads, and `main.jsx` hydrates it. Code that runs while rendering must not touch `window` or `document`; keep that inside effects. A certificate can be `{ name, url }` instead of a plain name to link to its verification page.
+`npm run build` also renders the home page and every case study to HTML, once per language (`src/entry-server.jsx` and `scripts/prerender.mjs`). Each page gets its own title, description, preview image and hreflang links, and is added to `sitemap.xml`, so search engines and slow phones see the content before the JavaScript loads. `main.jsx` then hydrates it. Code that runs while rendering must not touch `window` or `document`; keep that inside effects. A certificate can be `{ name, url }` instead of a plain name to link to its verification page.
 
 ## Contact form setup
 
@@ -74,7 +74,7 @@ Open `http://localhost:5173`
 
 ## Deploy
 
-Every push to `main` runs `.github/workflows/deploy.yml`: lint, build, then upload `dist/` to Cloudflare Pages (project `sultanzhalifunnas`). Besides the three EmailJS values above, it needs two more repository secrets:
+Every pull request runs lint and build (`.github/workflows/check.yml`). Every push to `main` runs `.github/workflows/deploy.yml`: lint, build, then upload `dist/` to Cloudflare Pages (project `sultanzhalifunnas`). Besides the three EmailJS values above, it needs two more repository secrets:
 
 ```
 CLOUDFLARE_API_TOKEN
