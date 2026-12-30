@@ -15,7 +15,8 @@ import CaseStudyPage  from './components/CaseStudyPage';
 import { useCaseStudy, savedOrigin } from './lib/route';
 import { t } from './lib/lang';
 
-const siteTitle = typeof document !== 'undefined' ? document.title : '';
+// Same as <title> in index.html. A share link opens with the project's title, so it can't be read from the page.
+const siteTitle = 'Sultan Zhalifunnas | Full-Stack & AI Developer';
 
 export default function App() {
   const project = useCaseStudy();

@@ -47,7 +47,7 @@ export const idCases = {
       'Game-game ini ada di balik link bio Instagram, jadi harus langsung terbuka, jalan di HP tanpa instal apa pun, dan memberi alasan untuk kembali. Leaderboard direset setiap Senin, jadi semua orang mulai dari nol tiap minggu.',
     flow: [
       'Lima game skor (menumpuk balok, game ala piano tiles, gravity flipper, pelari lintasan, dan tepuk nyamuk) berjalan di canvas browser. Suara dibuat dengan Web Audio, jadi tidak ada file suara.',
-      'Saat satu ronde selesai, skor dikirim ke database lewat pemanggilan fungsi. Fungsi itu mengecek game, rentang skor, dan pemilik nama sebelum menyimpan apa pun.',
+      'Saat satu ronde selesai, skor dikirim ke database lewat pemanggilan fungsi. Fungsi itu mengecek game, rentang skor, dan pemilik nama sebelum menyimpan apa pun. Untuk game menumpuk balok dan pembalik gravitasi, rondenya juga diputar ulang dari tap pemain, dan skornya harus sama persis.',
       'Nama diklaim per HP: HP pertama yang memakai sebuah nama jadi pemiliknya, dibuktikan dengan token acak yang cuma ada di HP itu. Database hanya menyimpan hash token-nya.',
       'Setiap hari salah satu dari lima game jadi tantangan harian. Tanggal dipakai sebagai seed level, jadi semua orang dapat level yang sama, dan database yang menentukan game mana yang dihitung hari itu.',
       'Catur, stickman fighter, sepak bola, duel samurai, dan biliar 8-ball bisa dimainkan melawan bot, online, atau (semua kecuali duel samurai) berdua di satu HP. Di game real-time, server menjalankan pertandingan 60 langkah simulasi per detik dan mengirim snapshot 30 kali per detik, sementara HP hanya mengirim input. Langkah catur dan pukulan biliar juga dijalankan di server.',
@@ -84,11 +84,11 @@ export const idCases = {
       'Sebelas game dari satu link: lima game skor, dan enam yang bisa dimainkan online, ditambah melawan bot atau berdua di satu HP untuk sebagian besarnya.',
       'Live di sultan-arcade.pages.dev. Dari rilis 16 Oktober sampai akhir November 2026, 34 nama pemain berbeda mencatat 170 skor di leaderboard (dihitung dari database pada Desember 2026).',
       'Leaderboard mingguan dan sepanjang masa, tantangan harian, kartu skor seukuran Instagram story, dan link untuk menantang teman mengalahkan skor.',
-      '20 file tes mengecek simulasi, bot, puzzle, dan backup progres dalam sekitar 15 detik tanpa server, dan rangkaian tes kedua menyalakan server game secara lokal lalu memainkan pertandingan melawannya.',
+      'Lebih dari 20 file tes mengecek simulasi, bot, puzzle, dan backup progres dalam sekitar 15 detik tanpa server, dan rangkaian tes kedua menyalakan server game secara lokal lalu memainkan pertandingan melawannya.',
       'Buku stempel berisi 16 achievement sulit yang membuka warna baru, dan kode backup progres yang menggabungkan data, bukan menimpanya.',
     ],
     limits: [
-      'Skor datang dari HP pemain, jadi orang yang paham teknis masih bisa mengirim skor palsu atas namanya sendiri. Database membatasi skor per game dan jumlah pengiriman, tapi tidak bisa memutar ulang permainannya.',
+      'Di dua game skor (menumpuk balok dan pembalik gravitasi), server memutar ulang semua tap sebelum menerima skor. Tiga game lainnya hanya dicek kewajaran skor dan lama rondenya, jadi orang yang paham teknis masih bisa mengirim skor palsu atas namanya sendiri.',
       'Tes mencakup logika game dan server, bukan apa yang digambar di layar, jadi masalah tata letak di ukuran HP yang tidak biasa masih ditemukan secara manual.',
       'Kepemilikan nama hanya dicek untuk leaderboard. Di catur dan game real-time, siapa pun bisa memakai nama apa pun.',
       'Pertandingan online menggambar posisi dari server tanpa prediksi di HP, jadi koneksi lemah terlihat sebagai jeda singkat atau lawan yang melompat.',

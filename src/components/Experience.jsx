@@ -293,6 +293,8 @@ export default function Experience() {
           grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
           gap: clamp(36px, 5vw, 64px);
         }
+        /* The two columns are too narrow for a date beside the title, so it goes under it. */
+        .exp-grid .exp-meta { text-align: left !important; flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 0 14px; }
         @media (max-width: 640px) {
           .exp-grid { gap: 36px; }
           .exp-meta { text-align: left !important; flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 0 10px; }
