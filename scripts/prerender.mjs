@@ -44,7 +44,7 @@ function swap(page, pattern, value, label) {
 const meta = (attr, key) => new RegExp(`(<meta ${attr}="${key}" content=")[^"]*(")`, 'g');
 
 const idDescription =
-  'Mahasiswa Informatika (Cyber Security) yang membangun proyek web, mobile, dan AI. Magang software engineer di Kementerian PANRB, Jul 2026 sampai Jan 2027. Terbuka untuk kerja paruh waktu atau remote.';
+  'Mahasiswa Informatika (Cyber Security) yang membangun proyek web, mobile, dan AI. Magang software engineer di Kementerian PANRB, Jul 2026 sampai Jan 2027. Terbuka untuk magang dan kerja paruh waktu.';
 
 const pages = [
   { lang: 'en', file: 'index.html', head: (page) => page },

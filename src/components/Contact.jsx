@@ -126,7 +126,7 @@ export default function Contact() {
         {/* Header */}
         <Reveal>
           <h2 className="section-title">{t('Contact', 'Kontak')}</h2>
-          <p className="section-sub">{t('Open to part-time and remote roles, and to working on projects together. Full-time after I graduate (Dec 2027). Based in Kab. Bekasi, Jawa Barat (UTC+7).', 'Terbuka untuk kerja paruh waktu dan remote, juga untuk kolaborasi proyek. Full-time setelah saya lulus (Des 2027). Domisili Kab. Bekasi, Jawa Barat (WIB).')}</p>
+          <p className="section-sub">{t('Open to internships (on-site, hybrid or remote), part-time work, and projects together. Full-time after I graduate (Dec 2027). Based in Kab. Bekasi, Jawa Barat (UTC+7).', 'Terbuka untuk magang (onsite, hybrid, atau remote), kerja paruh waktu, dan kolaborasi proyek. Full-time setelah saya lulus (Des 2027). Domisili Kab. Bekasi, Jawa Barat (WIB).')}</p>
         </Reveal>
 
         <div className="contact-grid">
