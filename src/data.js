@@ -10,7 +10,7 @@ const base = {
   location: "Kab. Bekasi, Jawa Barat",
   title: "Full-Stack & AI Developer",
   subtitle: internshipOver ? "Full-Stack & AI Developer" : "Software Engineer Intern · Full-Stack & AI Developer",
-  availability: "Open to part-time & remote roles",
+  availability: internshipOver ? "Open to internships" : "Open to internships from Feb 2027",
   summary:
     "I build web, mobile, and AI apps from planning to deployment, mostly on my own. Recent work: a warehouse pest detector built for Kawan Lama Group's AI challenge, an open-source hoax checker with about 200 automated tests, eleven browser games (six playable online), and a habit tracker for iPhone and Mac.",
   email: "sultanzhalifunnasmusyaffa@gmail.com",
@@ -24,7 +24,7 @@ const base = {
       : { label: "Now", value: "Software Engineer Intern", detail: "Kementerian PANRB, Jul 2026 to Jan 2027" },
     { label: "Education", value: "Informatics, Cyber Security", detail: "President University, graduating Dec 2027" },
     { label: "Main stack", value: "TypeScript, React, Next.js", detail: "Also Node.js, Python, Kotlin and Swift" },
-    { label: "Available", value: "Part-time or remote", detail: "Full-time after Dec 2027" },
+    { label: "Available", value: internshipOver ? "Internship" : "Internship from Feb 2027", detail: "On-site, hybrid or remote. Full-time after Dec 2027" },
   ],
 
   education: [

@@ -235,6 +235,9 @@ export default function Hero() {
           letter-spacing: 0.08em;
           text-transform: uppercase;
         }
+        @media (max-width: 480px) {
+          .hero-status-pill { font-size: 0.73rem; letter-spacing: 0; padding: 6px 12px; }
+        }
 
         .hero-status-dot {
           width: 6px;

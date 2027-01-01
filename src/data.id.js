@@ -41,7 +41,7 @@ export const localize = (base, over) => merge(base, over);
 export const idText = {
   location: 'Kab. Bekasi, Jawa Barat',
   subtitle: internshipOver ? 'Full-Stack & AI Developer' : 'Magang Software Engineer · Full-Stack & AI Developer',
-  availability: 'Terbuka untuk part-time & remote',
+  availability: internshipOver ? 'Terbuka untuk magang' : 'Terbuka untuk magang mulai Feb 2027',
   summary:
     'Saya membuat aplikasi web, mobile, dan AI dari perencanaan sampai rilis, sebagian besar sendiri. Yang terbaru: pendeteksi hama gudang untuk AI challenge Kawan Lama Group, pengecek hoaks open source dengan sekitar 200 tes otomatis, sebelas game browser (enam bisa dimainkan online), dan habit tracker untuk iPhone dan Mac.',
 
@@ -51,7 +51,7 @@ export const idText = {
       : { label: 'Sekarang', value: 'Magang Software Engineer', detail: 'Kementerian PANRB, Jul 2026 sampai Jan 2027' },
     { label: 'Pendidikan', value: 'Informatika, Cyber Security', detail: 'President University, lulus Des 2027' },
     { label: 'Stack utama', value: 'TypeScript, React, Next.js', detail: 'Juga Node.js, Python, Kotlin dan Swift' },
-    { label: 'Tersedia', value: 'Paruh waktu atau remote', detail: 'Full-time setelah Des 2027' },
+    { label: 'Tersedia', value: internshipOver ? 'Magang' : 'Magang mulai Feb 2027', detail: 'Onsite, hybrid, atau remote. Full-time setelah Des 2027' },
   ],
 
   education: {
