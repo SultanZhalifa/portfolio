@@ -12,7 +12,7 @@ const base = {
   subtitle: internshipOver ? "Full-Stack & AI Developer" : "Software Engineer Intern · Full-Stack & AI Developer",
   availability: internshipOver ? "Open to internships" : "Open to internships from Feb 2027",
   summary:
-    "I build web, mobile, and AI apps from planning to deployment, mostly on my own. Recent work: a warehouse pest detector built for Kawan Lama Group's AI challenge, an open-source hoax checker with about 200 automated tests, eleven browser games (six playable online), and a habit tracker for iPhone and Mac.",
+    "Informatics student, cyber security concentration. I build web, mobile, and AI apps, mostly on my own. Recent work: a pest detector for Kawan Lama Group's AI challenge, a hoax checker, eleven browser games, and a security risk assessment tool (OCTAVE Allegro).",
   email: "sultanzhalifunnasmusyaffa@gmail.com",
   github: "https://github.com/SultanZhalifa",
   linkedin: "https://linkedin.com/in/sultanzhalifunnasmusyaffa",
