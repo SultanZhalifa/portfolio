@@ -43,7 +43,7 @@ export const idText = {
   subtitle: internshipOver ? 'Full-Stack & AI Developer' : 'Magang Software Engineer · Full-Stack & AI Developer',
   availability: internshipOver ? 'Terbuka untuk magang' : 'Terbuka untuk magang mulai Feb 2027',
   summary:
-    'Saya membuat aplikasi web, mobile, dan AI dari perencanaan sampai rilis, sebagian besar sendiri. Yang terbaru: pendeteksi hama gudang untuk AI challenge Kawan Lama Group, pengecek hoaks open source dengan sekitar 200 tes otomatis, sebelas game browser (enam bisa dimainkan online), dan habit tracker untuk iPhone dan Mac.',
+    'Mahasiswa Informatika, konsentrasi cyber security. Saya membuat aplikasi web, mobile, dan AI, kebanyakan sendiri. Yang terbaru: pendeteksi hama untuk AI challenge Kawan Lama Group, pengecek hoaks, sebelas game browser, dan alat penilaian risiko keamanan (OCTAVE Allegro).',
 
   glance: [
     internshipOver
