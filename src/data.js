@@ -34,7 +34,7 @@ const base = {
       period: "Sep 2024 — Dec 2027 (expected)",
       location: "Cikarang, Indonesia",
       points: [
-        "GPA 3.23 / 4.00. Jababeka Scholarship recipient (Aug 2024 — present).",
+        "GPA 3.03 / 4.00. Jababeka Scholarship recipient (Aug 2024 — present).",
         "Relevant coursework: Algorithms, Data Structures, Database Systems, Software Engineering, Computer Networks.",
       ],
     },

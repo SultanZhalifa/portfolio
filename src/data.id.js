@@ -58,7 +58,7 @@ export const idText = {
     0: {
       degree: 'Sarjana Informatika (S.Kom.), Konsentrasi Cyber Security',
       points: [
-        'IPK 3,23 / 4,00. Penerima Beasiswa Jababeka (Agu 2024 sampai sekarang).',
+        'IPK 3,03 / 4,00. Penerima Beasiswa Jababeka (Agu 2024 sampai sekarang).',
         'Mata kuliah terkait: Algoritma, Struktur Data, Sistem Basis Data, Rekayasa Perangkat Lunak, Jaringan Komputer.',
       ],
     },
